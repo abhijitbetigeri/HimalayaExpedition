@@ -1,0 +1,5429 @@
+{
+ "game": "Snowfield Rescue",
+ "robots": 6,
+ "clock_s": 180.0,
+ "beacons": 3,
+ "dig_s": 5.0,
+ "points": {
+  "rescue": 100,
+  "second_left_if_all_rescued": 1,
+  "robot_lost": -30
+ },
+ "field": [
+  0.0,
+  12.0,
+  0.0,
+  14.0
+ ],
+ "sense_range": 2.0,
+ "ice_mu": 0.08,
+ "snow_mu": 0.4,
+ "reflex": true,
+ "flush": false,
+ "v_sweep": 0.5,
+ "seed_start": 540,
+ "seeds": 20,
+ "kinematic": false,
+ "summary": {
+  "solo": {
+   "rounds": 20,
+   "score_mean": 29.5,
+   "score_median": 0.0,
+   "rescues": 8,
+   "rescues_of": 60,
+   "rescues_0_1_2_3": [
+    14,
+    4,
+    2,
+    0
+   ],
+   "all_rescued": 0,
+   "robots_lost_per_round": 0.35,
+   "robots_lost": 7,
+   "lost_by_phase": {
+    "sweep": 7,
+    "search": 0,
+    "converging": 0,
+    "dig": 0
+   },
+   "t_rescue_median_s": [
+    45.0,
+    64.4,
+    null
+   ],
+   "t_rescue_n": [
+    6,
+    2,
+    0
+   ],
+   "round_mean_s": 180.0,
+   "round_median_s": 180.0,
+   "ice_events": 50,
+   "ice_events_on_mapped_ice": 1,
+   "contact_standing_s": 1389.2,
+   "contact_standing_episodes": 61,
+   "contact_near_beacon_standing_s": 1348.5,
+   "contact_near_beacon_standing_episodes": 61,
+   "rounds_with_standing_contact": 20,
+   "contact_all_s": 1414.5,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0
+  }
+ },
+ "rows": [
+  {
+   "seed": 540,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 77.5,
+   "ended": "stalled",
+   "beacons": [
+    [
+     1.22,
+     8.6
+    ],
+    [
+     2.48,
+     12.45
+    ],
+    [
+     6.93,
+     8.26
+    ]
+   ],
+   "t_heard_s": [
+    17.9,
+    null,
+    17.1
+   ],
+   "t_found_s": [
+    22.6,
+    null,
+    21.7
+   ],
+   "found_error_m": [
+    0.03,
+    null,
+    0.06
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 4,
+   "ice_events_on_mapped_ice": 1,
+   "contact_s": 77.84,
+   "contact_episodes": 3,
+   "contact_standing_s": 77.84,
+   "contact_standing_episodes": 3,
+   "contact_near_beacon_s": 77.84,
+   "contact_near_beacon_standing_s": 77.84,
+   "contact_near_beacon_standing_episodes": 3,
+   "min_sep_m": 0.43,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 90.7,
+   "coverage": 0.853,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 14.3,
+     "ev": "ice",
+     "robot": 1,
+     "x": 3.12,
+     "y": 5.15,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 15.2,
+     "ev": "ice",
+     "robot": 5,
+     "x": 11.12,
+     "y": 5.52,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 17.08,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 3
+    },
+    {
+     "t_s": 17.12,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 17.92,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 0
+    },
+    {
+     "t_s": 17.96,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      0
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 21.46,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 21.7,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 3,
+     "error_m": 0.06
+    },
+    {
+     "t_s": 22.56,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 0,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 27.62,
+     "ev": "ice",
+     "robot": 5,
+     "x": 9.6,
+     "y": 5.5,
+     "knew_hazard": true,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 29.74,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 30.58,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 35.26,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 40.5,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 53.36,
+     "ev": "ice",
+     "robot": 5,
+     "x": 11.42,
+     "y": 9.67,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 151.8
+  },
+  {
+   "seed": 541,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 10,
+   "rescues": 1,
+   "time_bonus": 0,
+   "robots_lost": 3,
+   "t_rescues_s": [
+    53.5
+   ],
+   "round_s": 180.0,
+   "simulated_s": 63.6,
+   "ended": "stalled",
+   "beacons": [
+    [
+     8.07,
+     10.42
+    ],
+    [
+     8.68,
+     6.23
+    ],
+    [
+     2.29,
+     8.19
+    ]
+   ],
+   "t_heard_s": [
+    null,
+    12.4,
+    17.2
+   ],
+   "t_found_s": [
+    null,
+    17.1,
+    22.0
+   ],
+   "found_error_m": [
+    null,
+    0.01,
+    0.02
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    53.5
+   ],
+   "rescued_by": [
+    null,
+    null,
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "falls": [
+    {
+     "t_s": 57.9,
+     "robot": 1,
+     "x": 2.16,
+     "y": 9.38,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": null,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.29,
+     "touching": [
+      0,
+      2
+     ]
+    },
+    {
+     "t_s": 58.2,
+     "robot": 2,
+     "x": 2.25,
+     "y": 9.15,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": null,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.33,
+     "touching": [
+      0,
+      1
+     ]
+    },
+    {
+     "t_s": 58.6,
+     "robot": 0,
+     "x": 1.89,
+     "y": 9.85,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": null,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.49,
+     "touching": [
+      1,
+      2
+     ]
+    }
+   ],
+   "ice_events": 5,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 90.54,
+   "contact_episodes": 5,
+   "contact_standing_s": 81.0,
+   "contact_standing_episodes": 5,
+   "contact_near_beacon_s": 90.54,
+   "contact_near_beacon_standing_s": 81.0,
+   "contact_near_beacon_standing_episodes": 5,
+   "min_sep_m": 0.26,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 73.2,
+   "coverage": 0.763,
+   "messages": 0,
+   "task_switches": 8,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 9.34,
+     "ev": "ice",
+     "robot": 2,
+     "x": 5.13,
+     "y": 3.01,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 12.4,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 4
+    },
+    {
+     "t_s": 12.44,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 14.78,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 17.14,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 4,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 17.2,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 1
+    },
+    {
+     "t_s": 17.24,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 18.22,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 20.46,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 21.96,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 1,
+     "error_m": 0.02
+    },
+    {
+     "t_s": 23.12,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 31.66,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.56,
+     "y": 6.82,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 35.64,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 43.44,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      0,
+      1,
+      2
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 47.82,
+     "ev": "contact",
+     "robots": [
+      0,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 48.8,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 53.54,
+     "ev": "rescued",
+     "beacon": 2,
+     "robots": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "t_s": 57.24,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.29,
+     "y": 8.66,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 57.32,
+     "ev": "ice",
+     "robot": 2,
+     "x": 2.47,
+     "y": 8.6,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 57.88,
+     "ev": "fall",
+     "robot": 1,
+     "x": 2.16,
+     "y": 9.38,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": null,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.29,
+     "touching": [
+      0,
+      2
+     ]
+    },
+    {
+     "t_s": 58.24,
+     "ev": "fall",
+     "robot": 2,
+     "x": 2.25,
+     "y": 9.15,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": null,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.33,
+     "touching": [
+      0,
+      1
+     ]
+    },
+    {
+     "t_s": 58.36,
+     "ev": "ice",
+     "robot": 0,
+     "x": 2.17,
+     "y": 9.38,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 58.56,
+     "ev": "fall",
+     "robot": 0,
+     "x": 1.89,
+     "y": 9.85,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": null,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.49,
+     "touching": [
+      1,
+      2
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 137.9
+  },
+  {
+   "seed": 542,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 200,
+   "rescues": 2,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [
+    33.3,
+    68.2
+   ],
+   "round_s": 180.0,
+   "simulated_s": 88.2,
+   "ended": "stalled",
+   "beacons": [
+    [
+     9.92,
+     12.27
+    ],
+    [
+     5.2,
+     5.7
+    ],
+    [
+     6.58,
+     9.78
+    ]
+   ],
+   "t_heard_s": [
+    27.0,
+    11.2,
+    40.3
+   ],
+   "t_found_s": [
+    31.8,
+    15.9,
+    45.5
+   ],
+   "found_error_m": [
+    0.06,
+    0.03,
+    0.04
+   ],
+   "t_rescued_s": [
+    null,
+    33.3,
+    68.2
+   ],
+   "rescued_by": [
+    null,
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 101.34,
+   "contact_episodes": 7,
+   "contact_standing_s": 101.34,
+   "contact_standing_episodes": 7,
+   "contact_near_beacon_s": 101.34,
+   "contact_near_beacon_standing_s": 101.34,
+   "contact_near_beacon_standing_episodes": 7,
+   "min_sep_m": 0.41,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 108.3,
+   "coverage": 1.0,
+   "messages": 0,
+   "task_switches": 14,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 7.58,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.84,
+     "y": 2.29,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 11.16,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 2
+    },
+    {
+     "t_s": 11.2,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 13.6,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 15.76,
+     "ev": "ice",
+     "robot": 0,
+     "x": 0.8,
+     "y": 5.77,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 15.86,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 2,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 19.28,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 21.9,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1,
+      2,
+      3
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 26.54,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 27.0,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 4
+    },
+    {
+     "t_s": 27.04,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 27.08,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 31.84,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 4,
+     "error_m": 0.06
+    },
+    {
+     "t_s": 32.06,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 33.34,
+     "ev": "rescued",
+     "beacon": 1,
+     "robots": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 40.26,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 40.3,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 40.78,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 43.82,
+     "ev": "ice",
+     "robot": 1,
+     "x": 3.26,
+     "y": 9.11,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 45.4,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 45.5,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 57.62,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 62.6,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 68.0,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 68.22,
+     "ev": "rescued",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 69.0,
+     "ev": "contact",
+     "robots": [
+      1,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "sweep",
+      "sweep"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 144.8
+  },
+  {
+   "seed": 543,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 39.4,
+   "ended": "stalled",
+   "beacons": [
+    [
+     8.5,
+     7.71
+    ],
+    [
+     2.0,
+     5.1
+    ],
+    [
+     4.03,
+     11.06
+    ]
+   ],
+   "t_heard_s": [
+    15.9,
+    10.3,
+    24.1
+   ],
+   "t_found_s": [
+    20.7,
+    15.2,
+    29.0
+   ],
+   "found_error_m": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 0,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 34.28,
+   "contact_episodes": 2,
+   "contact_standing_s": 34.28,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 34.28,
+   "contact_near_beacon_standing_s": 34.28,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.44,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 60.8,
+   "coverage": 0.798,
+   "messages": 0,
+   "task_switches": 5,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 10.3,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 1
+    },
+    {
+     "t_s": 10.34,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 10.46,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 15.16,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 1,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 15.46,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 15.94,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 4
+    },
+    {
+     "t_s": 15.98,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 17.56,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 20.7,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 4,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 22.56,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 24.12,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 24.16,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 29.04,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.04
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 107.6
+  },
+  {
+   "seed": 544,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 48.3,
+   "ended": "stalled",
+   "beacons": [
+    [
+     4.14,
+     12.34
+    ],
+    [
+     10.13,
+     9.68
+    ],
+    [
+     6.52,
+     5.78
+    ]
+   ],
+   "t_heard_s": [
+    38.1,
+    20.8,
+    11.5
+   ],
+   "t_found_s": [
+    42.9,
+    25.5,
+    16.2
+   ],
+   "found_error_m": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 1,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 46.04,
+   "contact_episodes": 2,
+   "contact_standing_s": 46.04,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 46.04,
+   "contact_near_beacon_standing_s": 46.04,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.45,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 70.7,
+   "coverage": 0.878,
+   "messages": 0,
+   "task_switches": 5,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 11.48,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 3
+    },
+    {
+     "t_s": 11.52,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 13.12,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 16.24,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 3,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 18.14,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 18.64,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.82,
+     "y": 7.02,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 20.76,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 5
+    },
+    {
+     "t_s": 20.8,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 21.32,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 25.5,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 5,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 26.26,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 38.1,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 1
+    },
+    {
+     "t_s": 38.14,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 42.92,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 1,
+     "error_m": 0.02
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 114.0
+  },
+  {
+   "seed": 545,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 65.3,
+   "ended": "stalled",
+   "beacons": [
+    [
+     5.83,
+     12.77
+    ],
+    [
+     3.62,
+     5.11
+    ],
+    [
+     1.53,
+     12.56
+    ]
+   ],
+   "t_heard_s": [
+    28.3,
+    10.0,
+    27.2
+   ],
+   "t_found_s": [
+    33.4,
+    14.8,
+    32.0
+   ],
+   "found_error_m": [
+    0.01,
+    0.03,
+    0.02
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 51.4,
+   "contact_episodes": 2,
+   "contact_standing_s": 51.4,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 51.4,
+   "contact_near_beacon_standing_s": 51.4,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.41,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 86.4,
+   "coverage": 0.945,
+   "messages": 0,
+   "task_switches": 5,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 9.1,
+     "ev": "ice",
+     "robot": 4,
+     "x": 9.13,
+     "y": 2.9,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 10.04,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 1
+    },
+    {
+     "t_s": 10.08,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 10.98,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 14.84,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 1,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 15.98,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 20.64,
+     "ev": "ice",
+     "robot": 5,
+     "x": 11.11,
+     "y": 7.85,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 27.24,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 0
+    },
+    {
+     "t_s": 27.28,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      0
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 28.34,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 3
+    },
+    {
+     "t_s": 28.38,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 32.0,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 0,
+     "error_m": 0.02
+    },
+    {
+     "t_s": 33.36,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 3,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 41.06,
+     "ev": "ice",
+     "robot": 4,
+     "x": 9.04,
+     "y": 10.98,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 54.96,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 60.7,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 126.9
+  },
+  {
+   "seed": 546,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 49.7,
+   "ended": "stalled",
+   "beacons": [
+    [
+     9.85,
+     7.02
+    ],
+    [
+     4.16,
+     7.07
+    ],
+    [
+     4.74,
+     12.87
+    ]
+   ],
+   "t_heard_s": [
+    14.7,
+    15.3,
+    null
+   ],
+   "t_found_s": [
+    19.5,
+    20.2,
+    null
+   ],
+   "found_error_m": [
+    0.06,
+    0.03,
+    null
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 2,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 43.74,
+   "contact_episodes": 2,
+   "contact_standing_s": 43.74,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 43.74,
+   "contact_near_beacon_standing_s": 43.74,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.49,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 72.9,
+   "coverage": 0.878,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 10.1,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.82,
+     "y": 3.33,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 14.7,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 4
+    },
+    {
+     "t_s": 14.74,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 15.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 15.28,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 1
+    },
+    {
+     "t_s": 15.32,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 19.48,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 4,
+     "error_m": 0.06
+    },
+    {
+     "t_s": 19.8,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 20.22,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 1,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 27.6,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 28.98,
+     "ev": "ice",
+     "robot": 3,
+     "x": 6.81,
+     "y": 11.48,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 32.32,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 113.2
+  },
+  {
+   "seed": 547,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 100,
+   "rescues": 1,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [
+    61.6
+   ],
+   "round_s": 180.0,
+   "simulated_s": 86.4,
+   "ended": "stalled",
+   "beacons": [
+    [
+     6.17,
+     9.97
+    ],
+    [
+     10.9,
+     8.72
+    ],
+    [
+     2.08,
+     8.89
+    ]
+   ],
+   "t_heard_s": [
+    21.4,
+    18.2,
+    19.0
+   ],
+   "t_found_s": [
+    26.2,
+    22.9,
+    23.7
+   ],
+   "found_error_m": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "t_rescued_s": [
+    61.6,
+    null,
+    null
+   ],
+   "rescued_by": [
+    [
+     2,
+     3,
+     4
+    ],
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 105.84,
+   "contact_episodes": 4,
+   "contact_standing_s": 105.84,
+   "contact_standing_episodes": 4,
+   "contact_near_beacon_s": 91.68,
+   "contact_near_beacon_standing_s": 91.68,
+   "contact_near_beacon_standing_episodes": 4,
+   "min_sep_m": 0.44,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 98.5,
+   "coverage": 0.89,
+   "messages": 0,
+   "task_switches": 9,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 6.28,
+     "ev": "ice",
+     "robot": 4,
+     "x": 9.14,
+     "y": 1.7,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 12.86,
+     "ev": "ice",
+     "robot": 0,
+     "x": 1.12,
+     "y": 4.51,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 18.16,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 5
+    },
+    {
+     "t_s": 18.2,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 18.98,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 1
+    },
+    {
+     "t_s": 19.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 21.42,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 3
+    },
+    {
+     "t_s": 21.46,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 22.06,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 22.88,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 5,
+     "error_m": 0.02
+    },
+    {
+     "t_s": 23.68,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 1,
+     "error_m": 0.05
+    },
+    {
+     "t_s": 26.22,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 3,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 26.92,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 29.92,
+     "ev": "ice",
+     "robot": 4,
+     "x": 8.71,
+     "y": 6.17,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 34.6,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 40.24,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 49.14,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      2,
+      3,
+      4
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 55.02,
+     "ev": "contact",
+     "robots": [
+      2,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 59.84,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 61.62,
+     "ev": "rescued",
+     "beacon": 0,
+     "robots": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 136.4
+  },
+  {
+   "seed": 548,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 10,
+   "rescues": 1,
+   "time_bonus": 0,
+   "robots_lost": 3,
+   "t_rescues_s": [
+    35.1
+   ],
+   "round_s": 180.0,
+   "simulated_s": 46.9,
+   "ended": "stalled",
+   "beacons": [
+    [
+     9.7,
+     9.28
+    ],
+    [
+     3.03,
+     10.55
+    ],
+    [
+     4.15,
+     5.83
+    ]
+   ],
+   "t_heard_s": [
+    19.8,
+    null,
+    11.8
+   ],
+   "t_found_s": [
+    24.5,
+    null,
+    16.6
+   ],
+   "found_error_m": [
+    0.03,
+    null,
+    0.04
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    35.1
+   ],
+   "rescued_by": [
+    null,
+    null,
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "falls": [
+    {
+     "t_s": 38.9,
+     "robot": 3,
+     "x": 4.31,
+     "y": 6.77,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": false,
+     "patch": null,
+     "knew_hazard": false,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.55,
+     "touching": [
+      1
+     ]
+    },
+    {
+     "t_s": 40.6,
+     "robot": 1,
+     "x": 4.32,
+     "y": 7.19,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": false,
+     "patch": null,
+     "knew_hazard": false,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.2,
+     "touching": [
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 41.9,
+     "robot": 2,
+     "x": 4.28,
+     "y": 7.59,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": false,
+     "patch": null,
+     "knew_hazard": false,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.32,
+     "touching": [
+      3
+     ]
+    }
+   ],
+   "ice_events": 1,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 62.14,
+   "contact_episodes": 6,
+   "contact_standing_s": 46.38,
+   "contact_standing_episodes": 4,
+   "contact_near_beacon_s": 62.14,
+   "contact_near_beacon_standing_s": 46.38,
+   "contact_near_beacon_standing_episodes": 4,
+   "min_sep_m": 0.38,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 68.3,
+   "coverage": 0.781,
+   "messages": 0,
+   "task_switches": 8,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 10.3,
+     "ev": "ice",
+     "robot": 3,
+     "x": 7.12,
+     "y": 3.43,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 11.8,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 11.84,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 12.4,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 16.64,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 17.22,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 19.8,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 4
+    },
+    {
+     "t_s": 19.84,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 20.5,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 24.54,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 4,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 24.78,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 25.42,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 30.08,
+     "ev": "contact",
+     "robots": [
+      1,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 33.12,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 35.14,
+     "ev": "rescued",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 38.86,
+     "ev": "fall",
+     "robot": 3,
+     "x": 4.31,
+     "y": 6.77,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": false,
+     "patch": null,
+     "knew_hazard": false,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.55,
+     "touching": [
+      1
+     ]
+    },
+    {
+     "t_s": 40.6,
+     "ev": "fall",
+     "robot": 1,
+     "x": 4.32,
+     "y": 7.19,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": false,
+     "patch": null,
+     "knew_hazard": false,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.2,
+     "touching": [
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 40.66,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": false,
+     "near_beacon": true,
+     "roles": [
+      "sweep",
+      "down"
+     ]
+    },
+    {
+     "t_s": 41.9,
+     "ev": "fall",
+     "robot": 2,
+     "x": 4.28,
+     "y": 7.59,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": false,
+     "patch": null,
+     "knew_hazard": false,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.32,
+     "touching": [
+      3
+     ]
+    },
+    {
+     "t_s": 42.02,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": false,
+     "near_beacon": true,
+     "roles": [
+      "down",
+      "down"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 112.8
+  },
+  {
+   "seed": 549,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 45.7,
+   "ended": "stalled",
+   "beacons": [
+    [
+     6.82,
+     10.28
+    ],
+    [
+     2.58,
+     11.36
+    ],
+    [
+     8.29,
+     6.14
+    ]
+   ],
+   "t_heard_s": [
+    34.8,
+    24.4,
+    13.4
+   ],
+   "t_found_s": [
+    40.3,
+    29.1,
+    18.4
+   ],
+   "found_error_m": [
+    0.04,
+    0.01,
+    0.01
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 2,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 27.74,
+   "contact_episodes": 2,
+   "contact_standing_s": 27.74,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 27.74,
+   "contact_near_beacon_standing_s": 27.74,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.33,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 75.1,
+   "coverage": 0.899,
+   "messages": 0,
+   "task_switches": 5,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 7.84,
+     "ev": "ice",
+     "robot": 4,
+     "x": 9.15,
+     "y": 2.4,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 10.86,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.82,
+     "y": 3.65,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 13.4,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 3
+    },
+    {
+     "t_s": 13.44,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 18.44,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 3,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 24.38,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 1
+    },
+    {
+     "t_s": 24.42,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 25.0,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 26.3,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 29.08,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 1,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 29.6,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 31.5,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 34.76,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 2
+    },
+    {
+     "t_s": 34.8,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 40.34,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 2,
+     "error_m": 0.04
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 109.3
+  },
+  {
+   "seed": 550,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 51.3,
+   "ended": "stalled",
+   "beacons": [
+    [
+     9.21,
+     12.32
+    ],
+    [
+     1.83,
+     7.83
+    ],
+    [
+     9.86,
+     5.51
+    ]
+   ],
+   "t_heard_s": [
+    null,
+    16.9,
+    11.2
+   ],
+   "t_found_s": [
+    null,
+    21.7,
+    16.1
+   ],
+   "found_error_m": [
+    null,
+    0.05,
+    0.02
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 2,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 51.44,
+   "contact_episodes": 2,
+   "contact_standing_s": 51.44,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 51.44,
+   "contact_near_beacon_standing_s": 51.44,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.44,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 70.9,
+   "coverage": 0.801,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 9.44,
+     "ev": "ice",
+     "robot": 0,
+     "x": 0.83,
+     "y": 3.07,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 11.2,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 4
+    },
+    {
+     "t_s": 11.24,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 11.48,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 16.08,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 4,
+     "error_m": 0.02
+    },
+    {
+     "t_s": 16.48,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 16.86,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 1
+    },
+    {
+     "t_s": 16.9,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 21.66,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 1,
+     "error_m": 0.05
+    },
+    {
+     "t_s": 26.4,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.8,
+     "y": 10.33,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 27.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 32.1,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 106.0
+  },
+  {
+   "seed": 551,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 70,
+   "rescues": 1,
+   "time_bonus": 0,
+   "robots_lost": 1,
+   "t_rescues_s": [
+    118.8
+   ],
+   "round_s": 180.0,
+   "simulated_s": 147.7,
+   "ended": "stalled",
+   "beacons": [
+    [
+     9.9,
+     8.96
+    ],
+    [
+     1.49,
+     12.37
+    ],
+    [
+     5.38,
+     7.85
+    ]
+   ],
+   "t_heard_s": [
+    19.3,
+    26.8,
+    16.3
+   ],
+   "t_found_s": [
+    24.1,
+    31.6,
+    21.1
+   ],
+   "found_error_m": [
+    0.01,
+    0.01,
+    0.06
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    118.8
+   ],
+   "rescued_by": [
+    null,
+    null,
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "falls": [
+    {
+     "t_s": 125.9,
+     "robot": 1,
+     "x": 4.75,
+     "y": 9.84,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": 2,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.5,
+     "touching": [
+      2
+     ]
+    }
+   ],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 307.98,
+   "contact_episodes": 3,
+   "contact_standing_s": 307.98,
+   "contact_standing_episodes": 3,
+   "contact_near_beacon_s": 307.98,
+   "contact_near_beacon_standing_s": 307.98,
+   "contact_near_beacon_standing_episodes": 3,
+   "min_sep_m": 0.42,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 104.5,
+   "coverage": 0.945,
+   "messages": 0,
+   "task_switches": 9,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 16.28,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 16.32,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 17.96,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 19.26,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 4
+    },
+    {
+     "t_s": 19.3,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 19.44,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 21.06,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.06
+    },
+    {
+     "t_s": 23.26,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 23.78,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.79,
+     "y": 9.22,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 24.1,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 4,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 24.26,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 26.8,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 0
+    },
+    {
+     "t_s": 26.84,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      0
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 29.72,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 31.58,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 0,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 33.84,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 118.78,
+     "ev": "rescued",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 124.64,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.93,
+     "y": 9.87,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 124.74,
+     "ev": "ice",
+     "robot": 1,
+     "x": 4.88,
+     "y": 9.47,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 125.86,
+     "ev": "fall",
+     "robot": 1,
+     "x": 4.75,
+     "y": 9.84,
+     "role": "sweep",
+     "phase": "sweep",
+     "task": null,
+     "reflex_active": true,
+     "patch": 2,
+     "knew_hazard": true,
+     "to_task_beacon_m": null,
+     "nearest_mate_m": 0.5,
+     "touching": [
+      2
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 160.5
+  },
+  {
+   "seed": 552,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 42.1,
+   "ended": "stalled",
+   "beacons": [
+    [
+     8.76,
+     9.52
+    ],
+    [
+     3.62,
+     8.61
+    ],
+    [
+     5.17,
+     12.52
+    ]
+   ],
+   "t_heard_s": [
+    22.8,
+    19.1,
+    null
+   ],
+   "t_found_s": [
+    28.6,
+    24.1,
+    null
+   ],
+   "found_error_m": [
+    0.03,
+    0.07,
+    null
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 2,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 10.2,
+   "contact_episodes": 2,
+   "contact_standing_s": 10.2,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 10.2,
+   "contact_near_beacon_standing_s": 10.2,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.39,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 78.1,
+   "coverage": 0.89,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 8.52,
+     "ev": "ice",
+     "robot": 4,
+     "x": 8.8,
+     "y": 2.64,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 13.72,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.83,
+     "y": 4.88,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 19.08,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 2
+    },
+    {
+     "t_s": 19.12,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 22.78,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 3
+    },
+    {
+     "t_s": 22.82,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 24.1,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 2,
+     "error_m": 0.07
+    },
+    {
+     "t_s": 28.64,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 3,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 29.3,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 31.5,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 33.86,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 35.9,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 87.2
+  },
+  {
+   "seed": 553,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 50.8,
+   "ended": "stalled",
+   "beacons": [
+    [
+     3.83,
+     10.6
+    ],
+    [
+     10.76,
+     6.98
+    ],
+    [
+     9.51,
+     12.92
+    ]
+   ],
+   "t_heard_s": [
+    23.3,
+    14.1,
+    null
+   ],
+   "t_found_s": [
+    28.2,
+    18.9,
+    null
+   ],
+   "found_error_m": [
+    0.04,
+    0.03,
+    null
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 27.9,
+   "contact_episodes": 2,
+   "contact_standing_s": 27.9,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 27.9,
+   "contact_near_beacon_standing_s": 27.9,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.43,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 81.4,
+   "coverage": 0.894,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 9.44,
+     "ev": "ice",
+     "robot": 3,
+     "x": 6.79,
+     "y": 3.04,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 11.08,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.84,
+     "y": 3.78,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 14.14,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 5
+    },
+    {
+     "t_s": 14.18,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 16.86,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 18.88,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 5,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 22.88,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 23.28,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 2
+    },
+    {
+     "t_s": 23.32,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 26.48,
+     "ev": "ice",
+     "robot": 1,
+     "x": 3.65,
+     "y": 6.79,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 28.22,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 2,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 40.28,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 45.04,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 89.4
+  },
+  {
+   "seed": 554,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 66.3,
+   "ended": "stalled",
+   "beacons": [
+    [
+     10.15,
+     12.4
+    ],
+    [
+     6.24,
+     11.22
+    ],
+    [
+     6.02,
+     6.98
+    ]
+   ],
+   "t_heard_s": [
+    27.1,
+    null,
+    14.8
+   ],
+   "t_found_s": [
+    31.8,
+    null,
+    19.7
+   ],
+   "found_error_m": [
+    0.04,
+    null,
+    0.02
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 61.4,
+   "contact_episodes": 2,
+   "contact_standing_s": 61.4,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 61.4,
+   "contact_near_beacon_standing_s": 61.4,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.42,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 89.1,
+   "coverage": 0.902,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 11.46,
+     "ev": "ice",
+     "robot": 3,
+     "x": 7.13,
+     "y": 3.92,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 13.34,
+     "ev": "ice",
+     "robot": 1,
+     "x": 3.12,
+     "y": 4.73,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 14.84,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 14.88,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 19.74,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.02
+    },
+    {
+     "t_s": 26.86,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 27.08,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 5
+    },
+    {
+     "t_s": 27.12,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 27.68,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 31.46,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 31.82,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 5,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 32.5,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 33.74,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.09,
+     "y": 7.97,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 96.1
+  },
+  {
+   "seed": 555,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 58.7,
+   "ended": "stalled",
+   "beacons": [
+    [
+     1.24,
+     8.13
+    ],
+    [
+     8.1,
+     10.41
+    ],
+    [
+     9.64,
+     5.78
+    ]
+   ],
+   "t_heard_s": [
+    19.0,
+    22.9,
+    11.6
+   ],
+   "t_found_s": [
+    24.6,
+    27.9,
+    16.4
+   ],
+   "found_error_m": [
+    0.04,
+    0.01,
+    0.0
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 64.76,
+   "contact_episodes": 3,
+   "contact_standing_s": 64.76,
+   "contact_standing_episodes": 3,
+   "contact_near_beacon_s": 64.76,
+   "contact_near_beacon_standing_s": 64.76,
+   "contact_near_beacon_standing_episodes": 3,
+   "min_sep_m": 0.42,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 71.9,
+   "coverage": 0.777,
+   "messages": 0,
+   "task_switches": 6,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 7.12,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.86,
+     "y": 2.04,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 10.9,
+     "ev": "ice",
+     "robot": 0,
+     "x": 0.83,
+     "y": 3.67,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 11.64,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 4
+    },
+    {
+     "t_s": 11.68,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 12.52,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 16.44,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 4,
+     "error_m": 0.0
+    },
+    {
+     "t_s": 17.64,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 19.0,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 1
+    },
+    {
+     "t_s": 19.04,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 22.94,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 3
+    },
+    {
+     "t_s": 22.98,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 24.58,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 1,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 27.86,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 3,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 28.32,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 33.84,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 37.36,
+     "ev": "ice",
+     "robot": 2,
+     "x": 5.19,
+     "y": 10.31,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 48.68,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      2,
+      3
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 53.8,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 92.5
+  },
+  {
+   "seed": 556,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 60.1,
+   "ended": "stalled",
+   "beacons": [
+    [
+     9.58,
+     11.43
+    ],
+    [
+     2.27,
+     10.74
+    ],
+    [
+     1.5,
+     5.09
+    ]
+   ],
+   "t_heard_s": [
+    25.7,
+    null,
+    9.9
+   ],
+   "t_found_s": [
+    30.9,
+    null,
+    14.6
+   ],
+   "found_error_m": [
+    0.02,
+    null,
+    0.03
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 2,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 43.84,
+   "contact_episodes": 2,
+   "contact_standing_s": 43.84,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 43.84,
+   "contact_near_beacon_standing_s": 43.84,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.41,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 79.9,
+   "coverage": 0.865,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 7.48,
+     "ev": "ice",
+     "robot": 4,
+     "x": 8.85,
+     "y": 2.25,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 9.9,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 0
+    },
+    {
+     "t_s": 9.94,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      0
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 11.2,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 14.64,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 0,
+     "error_m": 0.03
+    },
+    {
+     "t_s": 16.36,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 25.7,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 5
+    },
+    {
+     "t_s": 25.74,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 27.28,
+     "ev": "ice",
+     "robot": 4,
+     "x": 9.77,
+     "y": 5.99,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 30.9,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 5,
+     "error_m": 0.02
+    },
+    {
+     "t_s": 49.34,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 54.84,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 88.0
+  },
+  {
+   "seed": 557,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 200,
+   "rescues": 2,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [
+    36.4,
+    60.6
+   ],
+   "round_s": 180.0,
+   "simulated_s": 100.1,
+   "ended": "stalled",
+   "beacons": [
+    [
+     3.8,
+     5.28
+    ],
+    [
+     9.93,
+     12.92
+    ],
+    [
+     4.41,
+     9.52
+    ]
+   ],
+   "t_heard_s": [
+    10.6,
+    28.5,
+    44.7
+   ],
+   "t_found_s": [
+    15.5,
+    33.4,
+    49.4
+   ],
+   "found_error_m": [
+    0.0,
+    0.01,
+    0.04
+   ],
+   "t_rescued_s": [
+    36.4,
+    null,
+    60.6
+   ],
+   "rescued_by": [
+    [
+     1,
+     2,
+     3
+    ],
+    null,
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 135.9,
+   "contact_episodes": 9,
+   "contact_standing_s": 135.9,
+   "contact_standing_episodes": 9,
+   "contact_near_beacon_s": 109.42,
+   "contact_near_beacon_standing_s": 109.42,
+   "contact_near_beacon_standing_episodes": 9,
+   "min_sep_m": 0.22,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 112.1,
+   "coverage": 0.994,
+   "messages": 0,
+   "task_switches": 14,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 10.62,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 1
+    },
+    {
+     "t_s": 10.66,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      1
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 11.06,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 12.88,
+     "ev": "ice",
+     "robot": 3,
+     "x": 7.11,
+     "y": 4.52,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 15.48,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 1,
+     "error_m": 0.0
+    },
+    {
+     "t_s": 16.02,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 22.82,
+     "ev": "ice",
+     "robot": 4,
+     "x": 8.8,
+     "y": 8.81,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 25.2,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      1,
+      2,
+      3
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 28.52,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 5
+    },
+    {
+     "t_s": 28.56,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 29.84,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 33.44,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 5,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 34.16,
+     "ev": "contact",
+     "robots": [
+      1,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 36.4,
+     "ev": "rescued",
+     "beacon": 0,
+     "robots": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 38.88,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      4,
+      5
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 43.66,
+     "ev": "contact",
+     "robots": [
+      4,
+      5
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 44.72,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 44.76,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 44.94,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1,
+      2
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 48.18,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ],
+     "lead": 1
+    },
+    {
+     "t_s": 49.42,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 49.82,
+     "ev": "contact",
+     "robots": [
+      1,
+      2
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 53.56,
+     "ev": "contact",
+     "robots": [
+      2,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 55.64,
+     "ev": "contact",
+     "robots": [
+      1,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 58.68,
+     "ev": "contact",
+     "robots": [
+      1,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 60.56,
+     "ev": "rescued",
+     "beacon": 2,
+     "robots": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "t_s": 61.24,
+     "ev": "contact",
+     "robots": [
+      1,
+      3
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "sweep",
+      "sweep"
+     ]
+    },
+    {
+     "t_s": 67.88,
+     "ev": "ice",
+     "robot": 1,
+     "x": 3.39,
+     "y": 11.55,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 115.6
+  },
+  {
+   "seed": 558,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 54.0,
+   "ended": "stalled",
+   "beacons": [
+    [
+     2.58,
+     8.0
+    ],
+    [
+     7.47,
+     7.51
+    ],
+    [
+     9.27,
+     12.04
+    ]
+   ],
+   "t_heard_s": [
+    18.4,
+    15.5,
+    42.2
+   ],
+   "t_found_s": [
+    23.7,
+    20.3,
+    48.7
+   ],
+   "found_error_m": [
+    0.04,
+    0.01,
+    0.05
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 2,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 46.48,
+   "contact_episodes": 2,
+   "contact_standing_s": 46.48,
+   "contact_standing_episodes": 2,
+   "contact_near_beacon_s": 46.48,
+   "contact_near_beacon_standing_s": 46.48,
+   "contact_near_beacon_standing_episodes": 2,
+   "min_sep_m": 0.43,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 77.2,
+   "coverage": 0.891,
+   "messages": 0,
+   "task_switches": 5,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 13.2,
+     "ev": "ice",
+     "robot": 1,
+     "x": 2.8,
+     "y": 4.66,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 15.52,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 3
+    },
+    {
+     "t_s": 15.56,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      3
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 16.9,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 17.8,
+     "ev": "ice",
+     "robot": 5,
+     "x": 11.11,
+     "y": 6.65,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 18.44,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 0
+    },
+    {
+     "t_s": 18.48,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      0
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 20.28,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 3,
+     "error_m": 0.01
+    },
+    {
+     "t_s": 22.16,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "locate"
+     ]
+    },
+    {
+     "t_s": 23.7,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 0,
+     "error_m": 0.04
+    },
+    {
+     "t_s": 29.3,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      0,
+      1
+     ],
+     "lead": 0
+    },
+    {
+     "t_s": 34.52,
+     "ev": "contact",
+     "robots": [
+      0,
+      1
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "hold",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 42.18,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 5
+    },
+    {
+     "t_s": 42.22,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 48.68,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 5,
+     "error_m": 0.05
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 90.0
+  },
+  {
+   "seed": 559,
+   "mode": "solo",
+   "robots": 6,
+   "clock_s": 180.0,
+   "reflex": true,
+   "score": 0,
+   "rescues": 0,
+   "time_bonus": 0,
+   "robots_lost": 0,
+   "t_rescues_s": [],
+   "round_s": 180.0,
+   "simulated_s": 53.2,
+   "ended": "stalled",
+   "beacons": [
+    [
+     8.82,
+     7.61
+    ],
+    [
+     10.37,
+     12.32
+    ],
+    [
+     6.3,
+     11.21
+    ]
+   ],
+   "t_heard_s": [
+    15.6,
+    26.7,
+    34.9
+   ],
+   "t_found_s": [
+    20.2,
+    31.4,
+    39.8
+   ],
+   "found_error_m": [
+    0.06,
+    0.06,
+    0.05
+   ],
+   "t_rescued_s": [
+    null,
+    null,
+    null
+   ],
+   "rescued_by": [
+    null,
+    null,
+    null
+   ],
+   "falls": [],
+   "ice_events": 3,
+   "ice_events_on_mapped_ice": 0,
+   "contact_s": 23.68,
+   "contact_episodes": 1,
+   "contact_standing_s": 23.68,
+   "contact_standing_episodes": 1,
+   "contact_near_beacon_s": 23.68,
+   "contact_near_beacon_standing_s": 23.68,
+   "contact_near_beacon_standing_episodes": 1,
+   "min_sep_m": 0.43,
+   "v_cmd_max": 0.5,
+   "v_over_limit_ticks": 0,
+   "robot_metres": 87.0,
+   "coverage": 0.96,
+   "messages": 0,
+   "task_switches": 4,
+   "kinematic": false,
+   "events": [
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 0.02,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [],
+     "lead": null
+    },
+    {
+     "t_s": 11.66,
+     "ev": "ice",
+     "robot": 0,
+     "x": 1.12,
+     "y": 4.02,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 15.58,
+     "ev": "heard",
+     "beacon": 0,
+     "robot": 4
+    },
+    {
+     "t_s": 15.62,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      4
+     ],
+     "lead": 4
+    },
+    {
+     "t_s": 17.92,
+     "ev": "ice",
+     "robot": 2,
+     "x": 4.79,
+     "y": 6.65,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 18.72,
+     "ev": "team",
+     "beacon": 0,
+     "robots": [
+      3,
+      4
+     ],
+     "lead": 3
+    },
+    {
+     "t_s": 20.24,
+     "ev": "found",
+     "beacon": 0,
+     "robot": 4,
+     "error_m": 0.06
+    },
+    {
+     "t_s": 24.88,
+     "ev": "contact",
+     "robots": [
+      3,
+      4
+     ],
+     "standing": true,
+     "near_beacon": true,
+     "roles": [
+      "locate",
+      "hold"
+     ]
+    },
+    {
+     "t_s": 25.04,
+     "ev": "ice",
+     "robot": 1,
+     "x": 3.15,
+     "y": 9.77,
+     "knew_hazard": false,
+     "role": "sweep",
+     "task": null
+    },
+    {
+     "t_s": 26.7,
+     "ev": "heard",
+     "beacon": 1,
+     "robot": 5
+    },
+    {
+     "t_s": 26.74,
+     "ev": "team",
+     "beacon": 1,
+     "robots": [
+      5
+     ],
+     "lead": 5
+    },
+    {
+     "t_s": 31.44,
+     "ev": "found",
+     "beacon": 1,
+     "robot": 5,
+     "error_m": 0.06
+    },
+    {
+     "t_s": 34.9,
+     "ev": "heard",
+     "beacon": 2,
+     "robot": 2
+    },
+    {
+     "t_s": 34.94,
+     "ev": "team",
+     "beacon": 2,
+     "robots": [
+      2
+     ],
+     "lead": 2
+    },
+    {
+     "t_s": 39.82,
+     "ev": "found",
+     "beacon": 2,
+     "robot": 2,
+     "error_m": 0.05
+    }
+   ],
+   "flush": false,
+   "v_sweep": 0.5,
+   "wall_s": 91.9
+  }
+ ]
+}

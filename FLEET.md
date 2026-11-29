@@ -5,6 +5,9 @@ ice. Built on the Newton track (read `NEWTON_TRACK.md` first for the engine, the
 policy and the friction results this depends on). Added 2026-11-26/27. Code is in
 `newton_track/fleet_*.py`.
 
+**There is also a game built on this fleet**: six robots, three buried
+beacons, a clock and a score. See [GAME.md](GAME.md).
+
 ## The task
 
 Someone is buried in a 12 x 14 m debris field with a transceiver beacon. Four
