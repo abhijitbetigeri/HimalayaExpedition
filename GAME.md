@@ -9,11 +9,12 @@ victims and a dig that takes exactly three robots, who goes where.
 
 ![One round, strategy "team"](demo/newton_game_seed540_team.png)
 
-Level 540, six robots. The line sweeps up the field, two beacons are heard
-within seconds of each other and the team splits three and three (rescues at
-39 s and 41 s), then three robots walk to the last beacon (59 s). The stars
-are beacons, the blue squares are ice the robots cannot see, each line is one
-robot's track.
+Level 540, six robots, on the current code. The line sweeps up the field, two
+beacons are heard within seconds of each other and the team splits three and
+three (rescues at 39 s and 41 s), then three robots walk to the last beacon
+(59 s). The stars are beacons, the blue squares are ice the robots cannot see,
+each line is one robot's track. The builder's table below was scored on
+slightly older code, where the same level went 38 s, 55 s, 56 s.
 
 ## The rules
 
@@ -25,7 +26,7 @@ robot's track.
 | Clock | 180 simulated seconds |
 | A rescue | 3 robots standing and holding within 1.7 m of a beacon for 5 s |
 | A fall | The robot is out for the round |
-| Round over | All three rescued, the clock runs out, or fewer than 3 robots stand |
+| Round over | All three rescued, the clock runs out, fewer than 3 robots stand, or every standing robot has been parked for 5 s with no dig running (booked as the full clock) |
 
 Score for a round:
 
@@ -49,8 +50,9 @@ There is no central planner. Each robot decides its own walking command from:
 - the rules, including that there are three victims.
 
 The referee knows where the beacons and the ice are. It tells the robots one
-thing, and only the three that dug: "the beacon you are standing on has gone
-silent". They pass it on by radio. A beacon has no identity for the agents
+thing: "the beacon you are standing on has gone silent". Every robot holding
+within range of that beacon is told, which in a swarm is often four to six
+robots, not only three. They pass it on by radio. A beacon has no identity for the agents
 beyond where it is: two position estimates within 2 m are the same burial.
 
 ## The three strategies
@@ -93,6 +95,9 @@ Mission code at commit ed9062e.
 | team, 4 robots | 393.8 | 60/60 | 20/20 | 3 | 33.5 / 59.8 / 78.8 | 81.3 |
 | team without lane keeping, 6 | 409.1 | 60/60 | 20/20 | 2 | 26.1 / 47.8 / 67.0 | 67.3 |
 
+What the builder read from this table. **Two of these did not survive an
+independent check; see the next section before quoting any of them.**
+
 - **team beats swarm on 19 of 20 levels** (sign test p = 0.00004), by 22
   points on average. Both rescue all three victims in every round, so the
   whole difference is time and robots lost: the third rescue comes at 58 s
@@ -101,18 +106,18 @@ Mission code at commit ed9062e.
   clock the game is won on the clock, not on who gets rescued.
 - **Without a radio the game cannot be played.** Three robots must gather, and
   robots that cannot hear each other gather by luck: 8 rescues in 60.
-- **Six robots beat four on 17 of 20 levels** (p = 0.003, 25 points). A
-  four-robot team scores about the same as a six-robot swarm.
-- **Keeping lanes matters.** With the sweepers re-splitting the field each
-  time a robot leaves for a dig, the team scores lower on 18 of 20 levels
-  (p = 0.00008) and rounds are 7.8 s longer.
+- **Six robots beat four on 17 of 20 levels** (p = 0.003, 25 points).
+- ~~A four-robot team scores about the same as a six-robot swarm.~~ Does not
+  hold on fresh levels.
+- ~~Keeping lanes matters: without it the team scores lower on 18 of 20
+  levels.~~ Does not replicate on fresh levels.
 - **Robots lost do not separate team from swarm** at this size: fewer on 3
   levels, more on none (p = 0.25).
 
 Robots touching each other, from the physics engine's contact list, standing
 robots only:
 
-| Strategy | Seconds in contact | Rounds with contact |
+| Strategy | Robot-pair seconds in contact, summed over the 20 rounds | Rounds with contact |
 |---|---|---|
 | team, 6 robots | 7.8 | 1 of 20 |
 | swarm, 6 robots | 129.9 | 12 of 20 |
@@ -121,6 +126,101 @@ robots only:
 
 A swarm crowds the dig. Robots with no radio cannot perceive each other at
 all and push each other on the same beacon.
+
+## What an independent evaluation found
+
+A second agent that did not build the game audited it and played it on levels
+nobody had used, on the current code (commit cb8c586). It was asked to find
+what is wrong, not to confirm. Rows are in
+`newton_track/results/fleet_game_eval.json`.
+
+**The audit.**
+
+- **The agents do not cheat.** Every input to an agent and to the allocation
+  rule was traced: no true beacon position, beacon identity, true ice,
+  teammate pose or referee state reaches them.
+- **The score formula is exactly as stated**, and fallen robots are always
+  counted.
+- **Every robot computed the same allocation on every tick** of every
+  clean-radio round: no disagreement in 792,288 ticks over 220 rounds, falls
+  included.
+- **The numbers in the builder's table match its raw files.**
+- **The rescue test is lenient.** It asks for three robots labelled "holding"
+  within 1.7 m for 5 s. Staged on point robots, it also scored three robots
+  that rotated in and out during the 5 s, and three that knew nothing of the
+  beacon. None of that happened in play.
+
+**The league on fresh levels 580-599**, six robots unless named, twenty rounds
+per row (solo ten), 95 % intervals in brackets:
+
+| Strategy | Mean score | Rescued | Robots lost | Median s of 3rd rescue | Mean round s |
+|---|---|---|---|---|---|
+| team | 415.4 [408.7, 421.6] | 60/60 | 2 | 62.2 | 61.2 |
+| near3 (evaluator's baseline) | 417.3 [411.4, 422.3] | 60/60 | 1 | 62.0 | 60.7 |
+| swarm | 400.4 [393.1, 406.6] | 60/60 | 3 | 75.2 | 74.7 |
+| team without lane keeping | 400.8 [375.8, 417.8] | 59/60 | 4 | 62.1 | 67.8 |
+| team, 4 robots | 384.1 [372.2, 394.1] | 60/60 | 6 | 86.5 | 86.5 |
+| solo | 7.0 [0, 21] | 1/30 | 1 | - | - |
+
+| Comparison, paired on the same levels | Higher / lower / tie | p | Mean difference |
+|---|---|---|---|
+| team against swarm | 17 / 2 / 1 | 0.0007 | +15.1 |
+| team against near3 | 2 / 3 / 15 | 1.0 | -1.9 |
+| near3 against swarm | 18 / 1 / 1 | 0.00008 | +17.0 |
+| six robots against four | 19 / 0 / 1 | 0.000004 | +31.4 |
+| team against team without lane keeping | 9 / 9 / 2 | 1.0 | +14.7 (median 0) |
+| team with 4 against swarm with 6 | 6 / 14 / 0 | 0.12 | -16.3 |
+
+- **team beats swarm, by less than the builder's table said**: 15 points, not
+  22. The gap between the two tables is the levels, not the code: replayed on
+  the current code, the builder's levels give the same means to within 3
+  points.
+- **The win is not due to the allocation rule.** A twenty-line baseline, "the
+  three nearest robots dig, the rest keep searching", ties the team and is
+  identical on 15 of 20 levels. All of the team's lead over the swarm is that
+  the swarm stops searching during each dig and hears the third beacon 19 s
+  later. What matters is that only three go. Which three, by what rule, does
+  not show.
+- **"Keeping lanes matters" does not replicate**: 9 higher, 9 lower, 2 ties.
+- **A four-robot team is 16 points below a six-robot swarm**, not about the
+  same.
+- **Six beat four, no radio means no game, and every radio-on round rescued
+  all three**: these hold.
+
+**Two conditions the builder never scored**, levels 700-719, twenty rounds
+each:
+
+| Condition | Strategy | Mean score | Rescued | Robots lost | Robots disagreeing on who digs |
+|---|---|---|---|---|---|
+| Flush ice at 0.35 m/s | team | 393.6 | 60/60 | 3 | - |
+| Flush ice at 0.35 m/s | swarm | 370.1 | 60/60 | 6 | - |
+| Clean radio (reference) | team | 410.4 | 60/60 | 5 | 0 % of ticks |
+| 80 % packet loss | team | 416.1 | 60/60 | 0 | 4.1 % of ticks |
+| 5 m radio range | team | 413.6 | 60/60 | 1 | 66 % of ticks |
+
+- **On the realistic ground the order holds** (team higher on 16 of 20,
+  p = 0.012) and the 180 s clock is enough: the longest round is 102 s.
+- **On a short radio the robots disagree on who digs two thirds of the time**,
+  and up to six pile onto one beacon. **The score does not move.** So the game
+  as scored cannot tell a team that agrees from one that does not.
+
+**The five problems the evaluator ranked highest.**
+
+1. **The headline does not show the allocation rule matters** (above).
+2. **A digger that cannot reach its beacon is never replaced.** On one level
+   (599, team without lane keeping, in code the team shares) a robot dithered
+   between two mapped hazards 5 m from the beacon for over two minutes while
+   three teammates stood idle, and the rescue was lost. Milder cases cost 48 s
+   and 55 s.
+3. **The score cannot see coordination failure.** Rescues are 60 of 60 in
+   every radio-on cell, so the 100-point term is a constant and the league is
+   decided by about 15 s of clock and the 30-point fall penalty.
+4. **Robots walk onto ice that is already on their own map**: 82 of 553 ice
+   events, including both robots the team lost on the fresh levels. And falls
+   are noise as large as the effects: the same strategy lost 1, 2, 3 and 5
+   robots across four sets of twenty rounds.
+5. **Several claims in this file were overstated or wrong.** They are
+   corrected above.
 
 ## Running it
 
@@ -152,24 +252,21 @@ npy newton_track/test_fleet_game.py                                 # 126 rule c
 - **Two helpers released from one dig walk abreast to the next and rub
   shoulders**, 0.35 to 0.4 m apart. The give-way rule only looks ahead. Nobody
   fell from it.
-- **Every robot lost went down on ice in the slip reflex's own failure
-  modes**, and walking between digs meets ice at an angle more often than the
-  sweep does. With four robots, three were lost that way in 20 rounds.
+- **Every robot the team lost went down on ice in the slip reflex's own
+  failure modes** (16 of 16 across the evaluator's team rounds). Walking
+  between digs meets ice at an angle more often than the sweep does: 11 of
+  the 16 were on their way to a dig. In swarm and solo rounds robots also
+  fall off the ice, pushing each other.
 - **A sweeper boxed in by overlapping keep-out zones can walk back down the
   field** (level 505, about 30 s of wandering).
 
 ## What is NOT claimed
 
-- **Only a clean radio was played.** Whether the team still agrees on who
-  digs under packet loss or a short radio range is untested.
-- **Only the default ice.** Ice level with the snow at the safe speed runs
-  (`--flush --sweep-speed 0.35`) and was never scored.
-- **The table is from mission code at commit ed9062e.** The sweep changed
-  after that (robots no longer wait for a teammate that is behind). On the
-  current code the rule checks pass, and the first ten levels (540-549) were
-  replayed, not as a fresh score: all 30 victims rescued by both strategies,
-  team 416.2 and swarm 397.4, team higher on 10 of 10, robots lost 2 and 3.
-  The full league was not replayed.
+- **That the allocation rule is what wins.** See the evaluation.
+- **That the score measures coordination.** See the evaluation.
+- **The builder's table is from mission code at commit ed9062e.** The
+  evaluator replayed its levels on the current code and got the same means to
+  within 3 points; the evaluator's own table is on the current code.
 - **Several parts of the allocation rule are not shown to matter**: the 1 m
   stickiness margin, waiting at the next beacon, and the best split against
   "the older beacon takes its three nearest" made no measurable difference.
