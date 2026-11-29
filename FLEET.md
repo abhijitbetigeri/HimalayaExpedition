@@ -1203,9 +1203,10 @@ Other things the missions exposed:
   and a robot that meets ice while turning or standing, were not tested.
 - **The world is flat and the sensor is simple.** No slope, no wind, a
   transceiver with clean range and bearing inside 2 m and nothing outside it.
-- **The radio is perfect** in the main tables. With the roster-memory fix the
-  team locates 12/12 and assembles 11/12 at 95 % packet loss, on twelve seeds. A
-  3 m radio range still fails one mission in five (16/20), with relaying on.
+- **The radio is perfect** in the main tables. On degraded radios the team
+  assembles 20/20 up to 95 % packet loss and 19/20 at a 3 m range, on twenty
+  fresh seeds at commit ed9062e. That is from before the sweep stopped waiting
+  for robots behind, and has not been rerun since.
 - **The second pass is lightly tested where it matters most.** With the reflex
   on and a clean radio, one fresh mission in twenty needed one (seed 214) and
   it finished with 3 s to spare. With the reflex off only four ran in its own
