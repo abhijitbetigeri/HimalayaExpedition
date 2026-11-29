@@ -105,13 +105,14 @@ Scoring. **Located**: a robot declared the burial point within 1 m of the truth.
 for a full second. Three is fixed, so a team that has lost two of four cannot
 assemble. A mission has 100 simulated seconds.
 
-Which seeds count. Every table below was rerun on the code as it stands now
-(commit 37d659f: relaying, the second pass and the reworked reflex), 320
-missions. **Seeds 200-219 are the result**: nothing was tuned on them and they
-were scored once. Seeds 60-79 were held out while the planner was written, and
-were then used as the regression set for every later change, so they are no
-longer untouched. The planner was debugged on seeds 0-39. Those three sets are
-shown so the gap between used and fresh is visible.
+Which seeds count. Every table below was rerun on the code as it stands at
+commit 2d2d762 (relaying, the second pass, the reworked reflex, the far-end lane
+rule, the dig-phase fixes, and a sweep that no longer waits for robots behind),
+320 missions. Seeds 200-219 were fresh when they were first scored, on commit
+37d659f, and have been used since as a regression set, as have 20-39. So no row
+here is a first look. For numbers on seeds nobody had used, read the sections
+further down: each change was scored once on its own fresh set. The planner was
+debugged on seeds 0-39.
 
 <!-- BEGIN GENERATED (newton_track/report.py, fleet section) -->
 
@@ -121,12 +122,12 @@ shown so the gap between used and fresh is visible.
 
 | slip reflex | radio | beacon located | dig team assembled | robots lost per mission | median s to locate | median s to assemble |
 |---|---|---|---|---|---|---|
-| off | on | 20/20 | 15/20 | 1.10 | 25.8 | 32.0 |
+| off | on | 20/20 | 13/20 | 1.25 | 25.3 | 30.4 |
 | off | off | 17/20 | 0/20 | 1.30 | 24.2 | - |
-| on | on | 20/20 | 20/20 | 0.05 | 31.4 | 37.2 |
+| on | on | 20/20 | 20/20 | 0.10 | 25.7 | 32.5 |
 | on | off | 20/20 | 0/20 | 0.10 | 25.6 | - |
 
-- Reflex off, radio on, did not assemble: seed 209 (lost 2), seed 211 (lost 3), seed 214 (lost 2), seed 217 (lost 2), seed 218 (lost 2).
+- Reflex off, radio on, did not assemble: seed 206 (lost 2), seed 209 (lost 2), seed 211 (lost 3), seed 212 (lost 2), seed 214 (lost 2), seed 217 (lost 2), seed 218 (lost 2).
 
 ### Fleet search, seeds 60-79 (held out for the planner, then used to check later changes)
 
@@ -134,12 +135,12 @@ shown so the gap between used and fresh is visible.
 
 | slip reflex | radio | beacon located | dig team assembled | robots lost per mission | median s to locate | median s to assemble |
 |---|---|---|---|---|---|---|
-| off | on | 20/20 | 11/20 | 1.45 | 26.4 | 28.9 |
+| off | on | 20/20 | 10/20 | 1.55 | 25.8 | 29.4 |
 | off | off | 18/20 | 0/20 | 1.55 | 24.9 | - |
-| on | on | 20/20 | 20/20 | 0.00 | 37.7 | 46.0 |
+| on | on | 20/20 | 20/20 | 0.20 | 26.0 | 36.8 |
 | on | off | 20/20 | 0/20 | 0.20 | 25.7 | - |
 
-- Reflex off, radio on, did not assemble: seed 64 (lost 2), seed 65 (lost 2), seed 66 (lost 2), seed 68 (lost 2), seed 75 (lost 3), seed 76 (lost 2), seed 77 (lost 2), seed 78 (lost 2), seed 79 (lost 2).
+- Reflex off, radio on, did not assemble: seed 62 (lost 3), seed 64 (lost 2), seed 66 (lost 2), seed 68 (lost 3), seed 72 (lost 2), seed 74 (lost 2), seed 75 (lost 3), seed 76 (lost 2), seed 77 (lost 2), seed 78 (lost 2).
 
 ### Fleet search, seeds 0-19 (used to debug the planner)
 
@@ -147,12 +148,12 @@ shown so the gap between used and fresh is visible.
 
 | slip reflex | radio | beacon located | dig team assembled | robots lost per mission | median s to locate | median s to assemble |
 |---|---|---|---|---|---|---|
-| off | on | 20/20 | 11/20 | 1.30 | 29.5 | 32.5 |
+| off | on | 20/20 | 11/20 | 1.25 | 28.8 | 31.8 |
 | off | off | 15/20 | 0/20 | 1.50 | 27.5 | - |
-| on | on | 20/20 | 20/20 | 0.10 | 39.9 | 45.8 |
+| on | on | 20/20 | 20/20 | 0.00 | 29.5 | 42.8 |
 | on | off | 20/20 | 0/20 | 0.05 | 29.4 | - |
 
-- Reflex off, radio on, did not assemble: seed 4 (lost 2), seed 6 (lost 2), seed 9 (lost 2), seed 10 (lost 2), seed 12 (lost 2), seed 13 (lost 2), seed 14 (lost 2), seed 15 (lost 2), seed 16 (lost 2).
+- Reflex off, radio on, did not assemble: seed 1 (lost 2), seed 6 (lost 2), seed 9 (lost 2), seed 10 (lost 2), seed 11 (lost 2), seed 13 (lost 2), seed 14 (lost 2), seed 15 (lost 2), seed 16 (lost 2).
 
 ### Fleet search, seeds 20-39 (used to debug the planner)
 
@@ -160,32 +161,32 @@ shown so the gap between used and fresh is visible.
 
 | slip reflex | radio | beacon located | dig team assembled | robots lost per mission | median s to locate | median s to assemble |
 |---|---|---|---|---|---|---|
-| off | on | 20/20 | 8/20 | 1.55 | 30.5 | 32.7 |
+| off | on | 20/20 | 9/20 | 1.60 | 29.4 | 33.9 |
 | off | off | 14/20 | 0/20 | 1.50 | 25.6 | - |
-| on | on | 20/20 | 20/20 | 0.05 | 36.2 | 45.8 |
+| on | on | 20/20 | 20/20 | 0.05 | 30.9 | 43.7 |
 | on | off | 20/20 | 0/20 | 0.15 | 30.3 | - |
 
-- Reflex off, radio on, did not assemble: seed 20 (lost 2), seed 21 (lost 2), seed 22 (lost 2), seed 23 (lost 2), seed 25 (lost 3), seed 28 (lost 2), seed 29 (lost 2), seed 30 (lost 2), seed 31 (lost 2), seed 32 (lost 2), seed 33 (lost 2), seed 37 (lost 3).
+- Reflex off, radio on, did not assemble: seed 20 (lost 2), seed 21 (lost 2), seed 22 (lost 2), seed 23 (lost 2), seed 25 (lost 3), seed 28 (lost 2), seed 30 (lost 3), seed 31 (lost 2), seed 32 (lost 2), seed 33 (lost 2), seed 37 (lost 3).
 
 <!-- END GENERATED -->
 
 ### Reading the numbers
 
-- **With the reflex and the radio, the team did the whole job on all twenty
-  fresh seeds**, losing one robot in twenty missions. Over all four sets it is
-  80 of 80, with four robots lost.
-- **One of the twenty was close, and only the second pass saved it.** On seed
-  214 the first pass missed the beacon. The team found it at 95.8 s and
-  assembled at 97.1 s of the 100 s allowed. On the commit before the second
-  pass (b58b212) the same seed ends at 79.7 s with the beacon never located.
-  That is one mission, checked after the fact. The median time to assemble is
-  37 s.
-- **The reflex is what makes the task possible.** Without it the team loses 1.10
-  robots a mission on the fresh seeds and assembles 15 times in 20 (45 of 80
-  over all sets). Every one of the 35 failures had lost two or more robots, and
-  three are needed to dig. Coordination does not protect against ice on its own
-  (1.10 lost with the radio, 1.30 without): a team with no reflex learns about a
-  patch by losing a robot to it.
+- **With the reflex and the radio, the team did the whole job in all 80
+  missions**, losing 7 robots. The slowest dig team stood at 76.8 s of 100.
+- **The sweep change bought time on almost every seed.** Against the previous
+  tables (commit 37d659f), reflex and radio on, same 80 seeds: located sooner
+  on 75 of 80 (median 5.8 s), assembled sooner on 71 of 80 (median 3.6 s).
+- **Robots lost went from 4 to 7 in 80 missions**: more on 6 seeds, fewer on 3
+  (sign test p = 0.51). Not distinguishable from chance here, but it is the
+  direction the sweep change's own fresh seeds showed, and the mechanism is
+  plausible: every ice encounter is now at full pace.
+- **The reflex is what makes the task possible.** Without it the team loses 1.4
+  robots a mission (113 in 80) and assembles 43 times in 80. Every one of the
+  37 failures had lost two or more robots, and three are needed to dig.
+  Coordination does not protect against ice on its own (113 lost with the
+  radio, 117 without): a team with no reflex learns about a patch by losing a
+  robot to it.
 - **"Assembled 0/20 with the radio off" is true almost by construction, and
   should not be quoted as the size of the coordination effect.** Without a radio
   a robot only walks to the beacon if its own transceiver hears it. The range is
@@ -195,21 +196,16 @@ shown so the gap between used and fresh is visible.
   coordination is.
 - **"Located" is the comparison a lone robot can win**, and with the reflex on
   it is 20/20 either way on every set. Without the reflex the radio is worth
-  three beacons in twenty on the fresh seeds (20 vs 17), and 16 in 80 over all
-  sets: when a robot falls, the line closes up over its lane, and what it still
-  misses the second pass goes back for.
-- **Coordination costs time.** Median time to locate is 31 s with the radio
-  against 26 s without, because the line waits for its slowest member and backs
-  off ice together.
-- **The used sets score the same as the fresh set** (20/20 assembled on each),
-  which is some evidence the code is not fitted to them. It is not proof: three
-  planner versions were thrown away on seeds 0-39.
-- **Seed 30 was a hole in the sweep, and the second pass closes it.** In the
-  earlier tables this was the one reflex-on mission that never found the
-  beacon: a robot fell behind, the other three re-split the field into lanes
-  4 m apart, twice the transceiver range, and the beacon sat on the seam. It
-  now assembles at 94.1 s, late but inside the limit. See "Relaying, and the
-  hole in the sweep" and "A second pass over what the line missed" below.
+  16 beacons in 80 (80 located against 64): when a robot falls, the line closes
+  up over its lane, and what it still misses the second pass goes back for.
+- **Coordination no longer costs time to locate.** With the reflex on, the
+  median time to locate is 25.7 s with the radio and 25.6 s without on seeds
+  200-219. It used to be 31 s against 26 s, when the line waited for its
+  slowest member.
+- **Seeds 30 and 214, the old near misses, now have margin.** Seed 30 was once
+  the reflex-on mission that never found the beacon, and seed 214 assembled at
+  97.1 s when the second pass was first merged. Neither is among the missions
+  over 70 s now; the only one is seed 65, at 76.8 s.
 
 ## How much radio, and how many robots
 
@@ -1038,8 +1034,7 @@ standing robot failed to reach the far end (was 2).
   event. The keep-out disc is 1.75 m and the path goes round it from a start
   inside it.
 - **Every mission changes.** The default mission is no longer tick for tick
-  what it was. The tables under "Results" are from before this change (commit
-  37d659f) and are being rerun.
+  what it was. The tables under "Results" have been rerun on this code.
 - **Not tested with this change**: short or lossy radios, other team sizes,
   and the radio study's agent variants, which still use the old 3 m rule.
 - **Seeds 420-439 are used up**; three of them were looked at for the lane
