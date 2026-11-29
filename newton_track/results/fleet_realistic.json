@@ -1,0 +1,1573 @@
+{
+ "what": "The realistic setup on the final code: commit ed9062e, fresh seeds 400-419, 4 robots, reflex on, scored once. Cells: flush_035 = ice level with the snow at 0.35 m/s (both radio modes); raised_050 = the default (coordinated only); flush_050 = flush ice at the default speed (coordinated only). falls_flush_035 traces the four robots lost in the flush_035 coordinated cell.",
+ "flush_035": {
+  "robots": 4,
+  "field": [
+   0.0,
+   12.0,
+   0.0,
+   14.0
+  ],
+  "sense_range": 2.0,
+  "ice_mu": 0.08,
+  "snow_mu": 0.4,
+  "reflex": true,
+  "seed_start": 400,
+  "v_sweep": 0.35,
+  "flush": true,
+  "summary": {
+   "coordinated": {
+    "missions": 20,
+    "located": 20,
+    "assembled": 20,
+    "robots_lost_mean": 0.2,
+    "coverage_mean": 0.789,
+    "t_located_median_s": 51.2,
+    "t_assembled_median_s": 63.8
+   },
+   "independent": {
+    "missions": 20,
+    "located": 20,
+    "assembled": 1,
+    "robots_lost_mean": 0.05,
+    "coverage_mean": 0.939,
+    "t_located_median_s": 39.3,
+    "t_assembled_median_s": 67.1
+   }
+  },
+  "rows": [
+   {
+    "seed": 400,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 47.4,
+    "locate_error_m": 0.1,
+    "assembled": true,
+    "t_assembled_s": 53.9,
+    "robots_lost": 0,
+    "coverage": 0.951,
+    "messages": 1644,
+    "duration_s": 53.9,
+    "beacon": [
+     5.19,
+     12.59
+    ]
+   },
+   {
+    "seed": 400,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 45.5,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 1.0,
+    "messages": 0,
+    "duration_s": 90.3,
+    "beacon": [
+     5.19,
+     12.59
+    ]
+   },
+   {
+    "seed": 401,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 22.9,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 37.7,
+    "robots_lost": 0,
+    "coverage": 0.499,
+    "messages": 1735,
+    "duration_s": 37.7,
+    "beacon": [
+     1.71,
+     5.95
+    ]
+   },
+   {
+    "seed": 401,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 22.1,
+    "locate_error_m": 0.06,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.906,
+    "messages": 0,
+    "duration_s": 86.0,
+    "beacon": [
+     1.71,
+     5.95
+    ]
+   },
+   {
+    "seed": 402,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 61.8,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 77.8,
+    "robots_lost": 0,
+    "coverage": 0.929,
+    "messages": 2614,
+    "duration_s": 77.8,
+    "beacon": [
+     8.24,
+     12.93
+    ]
+   },
+   {
+    "seed": 402,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 46.8,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 1.0,
+    "messages": 0,
+    "duration_s": 88.3,
+    "beacon": [
+     8.24,
+     12.93
+    ]
+   },
+   {
+    "seed": 403,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 51.0,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 57.4,
+    "robots_lost": 0,
+    "coverage": 0.967,
+    "messages": 1716,
+    "duration_s": 57.4,
+    "beacon": [
+     6.79,
+     12.57
+    ]
+   },
+   {
+    "seed": 403,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 45.4,
+    "locate_error_m": 0.05,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.987,
+    "messages": 0,
+    "duration_s": 63.4,
+    "beacon": [
+     6.79,
+     12.57
+    ]
+   },
+   {
+    "seed": 404,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 54.7,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 60.5,
+    "robots_lost": 0,
+    "coverage": 0.821,
+    "messages": 1752,
+    "duration_s": 60.5,
+    "beacon": [
+     3.92,
+     10.52
+    ]
+   },
+   {
+    "seed": 404,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 52.0,
+    "locate_error_m": 0.02,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.972,
+    "messages": 0,
+    "duration_s": 67.3,
+    "beacon": [
+     3.92,
+     10.52
+    ]
+   },
+   {
+    "seed": 405,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 53.6,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 64.2,
+    "robots_lost": 0,
+    "coverage": 0.766,
+    "messages": 2065,
+    "duration_s": 64.2,
+    "beacon": [
+     5.99,
+     9.7
+    ]
+   },
+   {
+    "seed": 405,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 37.7,
+    "locate_error_m": 0.04,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.915,
+    "messages": 0,
+    "duration_s": 67.1,
+    "beacon": [
+     5.99,
+     9.7
+    ]
+   },
+   {
+    "seed": 406,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 41.4,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 48.0,
+    "robots_lost": 0,
+    "coverage": 0.841,
+    "messages": 1534,
+    "duration_s": 48.0,
+    "beacon": [
+     7.29,
+     11.02
+    ]
+   },
+   {
+    "seed": 406,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 39.8,
+    "locate_error_m": 0.04,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.978,
+    "messages": 0,
+    "duration_s": 62.6,
+    "beacon": [
+     7.29,
+     11.02
+    ]
+   },
+   {
+    "seed": 407,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 45.8,
+    "locate_error_m": 0.01,
+    "assembled": true,
+    "t_assembled_s": 68.5,
+    "robots_lost": 0,
+    "coverage": 0.682,
+    "messages": 2758,
+    "duration_s": 68.5,
+    "beacon": [
+     7.07,
+     9.48
+    ]
+   },
+   {
+    "seed": 407,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 34.4,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.973,
+    "messages": 0,
+    "duration_s": 89.1,
+    "beacon": [
+     7.07,
+     9.48
+    ]
+   },
+   {
+    "seed": 408,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 55.2,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 80.3,
+    "robots_lost": 0,
+    "coverage": 0.838,
+    "messages": 3111,
+    "duration_s": 80.3,
+    "beacon": [
+     1.74,
+     10.18
+    ]
+   },
+   {
+    "seed": 408,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 36.7,
+    "locate_error_m": 0.02,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.929,
+    "messages": 0,
+    "duration_s": 70.6,
+    "beacon": [
+     1.74,
+     10.18
+    ]
+   },
+   {
+    "seed": 409,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 22.3,
+    "locate_error_m": 0.06,
+    "assembled": true,
+    "t_assembled_s": 33.9,
+    "robots_lost": 0,
+    "coverage": 0.463,
+    "messages": 1509,
+    "duration_s": 33.9,
+    "beacon": [
+     9.35,
+     5.4
+    ]
+   },
+   {
+    "seed": 409,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 21.6,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.812,
+    "messages": 0,
+    "duration_s": 68.8,
+    "beacon": [
+     9.35,
+     5.4
+    ]
+   },
+   {
+    "seed": 410,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 49.5,
+    "locate_error_m": 0.08,
+    "assembled": true,
+    "t_assembled_s": 66.2,
+    "robots_lost": 1,
+    "coverage": 0.838,
+    "messages": 2431,
+    "duration_s": 66.2,
+    "beacon": [
+     3.42,
+     10.42
+    ]
+   },
+   {
+    "seed": 410,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 44.3,
+    "locate_error_m": 0.04,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 1,
+    "coverage": 0.872,
+    "messages": 0,
+    "duration_s": 54.0,
+    "beacon": [
+     3.42,
+     10.42
+    ]
+   },
+   {
+    "seed": 411,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 54.6,
+    "locate_error_m": 0.06,
+    "assembled": true,
+    "t_assembled_s": 84.6,
+    "robots_lost": 1,
+    "coverage": 0.85,
+    "messages": 3441,
+    "duration_s": 84.6,
+    "beacon": [
+     1.05,
+     10.87
+    ]
+   },
+   {
+    "seed": 411,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 52.9,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.955,
+    "messages": 0,
+    "duration_s": 69.6,
+    "beacon": [
+     1.05,
+     10.87
+    ]
+   },
+   {
+    "seed": 412,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 32.4,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 45.8,
+    "robots_lost": 0,
+    "coverage": 0.653,
+    "messages": 1835,
+    "duration_s": 45.8,
+    "beacon": [
+     9.84,
+     8.42
+    ]
+   },
+   {
+    "seed": 412,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 31.1,
+    "locate_error_m": 0.05,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.943,
+    "messages": 0,
+    "duration_s": 66.9,
+    "beacon": [
+     9.84,
+     8.42
+    ]
+   },
+   {
+    "seed": 413,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 51.4,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 61.1,
+    "robots_lost": 0,
+    "coverage": 0.818,
+    "messages": 1967,
+    "duration_s": 61.1,
+    "beacon": [
+     2.59,
+     10.4
+    ]
+   },
+   {
+    "seed": 413,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 38.8,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.94,
+    "messages": 0,
+    "duration_s": 80.6,
+    "beacon": [
+     2.59,
+     10.4
+    ]
+   },
+   {
+    "seed": 414,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 55.9,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 66.8,
+    "robots_lost": 0,
+    "coverage": 0.793,
+    "messages": 2132,
+    "duration_s": 66.8,
+    "beacon": [
+     4.76,
+     10.01
+    ]
+   },
+   {
+    "seed": 414,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 36.2,
+    "locate_error_m": 0.03,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.972,
+    "messages": 0,
+    "duration_s": 68.8,
+    "beacon": [
+     4.76,
+     10.01
+    ]
+   },
+   {
+    "seed": 415,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 56.4,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 67.3,
+    "robots_lost": 0,
+    "coverage": 0.871,
+    "messages": 2153,
+    "duration_s": 67.3,
+    "beacon": [
+     2.7,
+     11.32
+    ]
+   },
+   {
+    "seed": 415,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 42.2,
+    "locate_error_m": 0.04,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.963,
+    "messages": 0,
+    "duration_s": 68.9,
+    "beacon": [
+     2.7,
+     11.32
+    ]
+   },
+   {
+    "seed": 416,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 44.9,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 63.4,
+    "robots_lost": 1,
+    "coverage": 0.613,
+    "messages": 2473,
+    "duration_s": 63.4,
+    "beacon": [
+     9.0,
+     7.22
+    ]
+   },
+   {
+    "seed": 416,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 29.2,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 67.1,
+    "robots_lost": 0,
+    "coverage": 0.696,
+    "messages": 0,
+    "duration_s": 67.1,
+    "beacon": [
+     9.0,
+     7.22
+    ]
+   },
+   {
+    "seed": 417,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 69.9,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 86.3,
+    "robots_lost": 0,
+    "coverage": 0.973,
+    "messages": 2810,
+    "duration_s": 86.3,
+    "beacon": [
+     3.17,
+     12.52
+    ]
+   },
+   {
+    "seed": 417,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 48.6,
+    "locate_error_m": 0.05,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.997,
+    "messages": 0,
+    "duration_s": 93.3,
+    "beacon": [
+     3.17,
+     12.52
+    ]
+   },
+   {
+    "seed": 418,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 32.4,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 47.4,
+    "robots_lost": 0,
+    "coverage": 0.646,
+    "messages": 1953,
+    "duration_s": 47.4,
+    "beacon": [
+     3.76,
+     8.37
+    ]
+   },
+   {
+    "seed": 418,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 31.0,
+    "locate_error_m": 0.04,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.981,
+    "messages": 0,
+    "duration_s": 94.1,
+    "beacon": [
+     3.76,
+     8.37
+    ]
+   },
+   {
+    "seed": 419,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 59.8,
+    "locate_error_m": 0.07,
+    "assembled": true,
+    "t_assembled_s": 92.9,
+    "robots_lost": 1,
+    "coverage": 0.976,
+    "messages": 3777,
+    "duration_s": 92.9,
+    "beacon": [
+     10.37,
+     11.66
+    ]
+   },
+   {
+    "seed": 419,
+    "mode": "independent",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 77.0,
+    "locate_error_m": 0.02,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 0,
+    "coverage": 0.993,
+    "messages": 0,
+    "duration_s": 80.3,
+    "beacon": [
+     10.37,
+     11.66
+    ]
+   }
+  ]
+ },
+ "raised_050": {
+  "robots": 4,
+  "field": [
+   0.0,
+   12.0,
+   0.0,
+   14.0
+  ],
+  "sense_range": 2.0,
+  "ice_mu": 0.08,
+  "snow_mu": 0.4,
+  "reflex": true,
+  "seed_start": 400,
+  "v_sweep": 0.5,
+  "flush": false,
+  "summary": {
+   "coordinated": {
+    "missions": 20,
+    "located": 20,
+    "assembled": 20,
+    "robots_lost_mean": 0.1,
+    "coverage_mean": 0.794,
+    "t_located_median_s": 37.0,
+    "t_assembled_median_s": 45.4
+   }
+  },
+  "rows": [
+   {
+    "seed": 400,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 33.5,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 37.2,
+    "robots_lost": 0,
+    "coverage": 0.951,
+    "messages": 1169,
+    "duration_s": 37.2,
+    "beacon": [
+     5.19,
+     12.59
+    ]
+   },
+   {
+    "seed": 401,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 17.1,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 26.0,
+    "robots_lost": 0,
+    "coverage": 0.504,
+    "messages": 1204,
+    "duration_s": 26.0,
+    "beacon": [
+     1.71,
+     5.95
+    ]
+   },
+   {
+    "seed": 402,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 46.0,
+    "locate_error_m": 0.01,
+    "assembled": true,
+    "t_assembled_s": 50.4,
+    "robots_lost": 0,
+    "coverage": 0.963,
+    "messages": 1474,
+    "duration_s": 50.4,
+    "beacon": [
+     8.24,
+     12.93
+    ]
+   },
+   {
+    "seed": 403,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 35.2,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 41.2,
+    "robots_lost": 0,
+    "coverage": 0.966,
+    "messages": 1378,
+    "duration_s": 41.2,
+    "beacon": [
+     6.79,
+     12.57
+    ]
+   },
+   {
+    "seed": 404,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 42.3,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 45.5,
+    "robots_lost": 0,
+    "coverage": 0.81,
+    "messages": 1320,
+    "duration_s": 45.5,
+    "beacon": [
+     3.92,
+     10.52
+    ]
+   },
+   {
+    "seed": 405,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 41.0,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 45.3,
+    "robots_lost": 0,
+    "coverage": 0.747,
+    "messages": 1379,
+    "duration_s": 45.3,
+    "beacon": [
+     5.99,
+     9.7
+    ]
+   },
+   {
+    "seed": 406,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 37.1,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 39.6,
+    "robots_lost": 0,
+    "coverage": 0.839,
+    "messages": 1171,
+    "duration_s": 39.6,
+    "beacon": [
+     7.29,
+     11.02
+    ]
+   },
+   {
+    "seed": 407,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 34.3,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 37.3,
+    "robots_lost": 0,
+    "coverage": 0.686,
+    "messages": 1145,
+    "duration_s": 37.3,
+    "beacon": [
+     7.07,
+     9.48
+    ]
+   },
+   {
+    "seed": 408,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 44.6,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 61.4,
+    "robots_lost": 0,
+    "coverage": 0.838,
+    "messages": 2319,
+    "duration_s": 61.4,
+    "beacon": [
+     1.74,
+     10.18
+    ]
+   },
+   {
+    "seed": 409,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 16.8,
+    "locate_error_m": 0.0,
+    "assembled": true,
+    "t_assembled_s": 23.8,
+    "robots_lost": 0,
+    "coverage": 0.466,
+    "messages": 1081,
+    "duration_s": 23.8,
+    "beacon": [
+     9.35,
+     5.4
+    ]
+   },
+   {
+    "seed": 410,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 37.0,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 46.4,
+    "robots_lost": 1,
+    "coverage": 0.821,
+    "messages": 1666,
+    "duration_s": 46.4,
+    "beacon": [
+     3.42,
+     10.42
+    ]
+   },
+   {
+    "seed": 411,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 40.0,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 59.3,
+    "robots_lost": 0,
+    "coverage": 0.905,
+    "messages": 2396,
+    "duration_s": 59.3,
+    "beacon": [
+     1.05,
+     10.87
+    ]
+   },
+   {
+    "seed": 412,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 23.3,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 31.8,
+    "robots_lost": 0,
+    "coverage": 0.652,
+    "messages": 1303,
+    "duration_s": 31.8,
+    "beacon": [
+     9.84,
+     8.42
+    ]
+   },
+   {
+    "seed": 413,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 36.8,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 46.9,
+    "robots_lost": 0,
+    "coverage": 0.826,
+    "messages": 1695,
+    "duration_s": 46.9,
+    "beacon": [
+     2.59,
+     10.4
+    ]
+   },
+   {
+    "seed": 414,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 44.6,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 46.9,
+    "robots_lost": 0,
+    "coverage": 0.766,
+    "messages": 1307,
+    "duration_s": 46.9,
+    "beacon": [
+     4.76,
+     10.01
+    ]
+   },
+   {
+    "seed": 415,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 45.0,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 53.3,
+    "robots_lost": 0,
+    "coverage": 0.859,
+    "messages": 1736,
+    "duration_s": 53.3,
+    "beacon": [
+     2.7,
+     11.32
+    ]
+   },
+   {
+    "seed": 416,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 32.7,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 40.0,
+    "robots_lost": 0,
+    "coverage": 0.606,
+    "messages": 1411,
+    "duration_s": 40.0,
+    "beacon": [
+     9.0,
+     7.22
+    ]
+   },
+   {
+    "seed": 417,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 52.2,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 55.6,
+    "robots_lost": 0,
+    "coverage": 0.967,
+    "messages": 1544,
+    "duration_s": 55.6,
+    "beacon": [
+     3.17,
+     12.52
+    ]
+   },
+   {
+    "seed": 418,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 23.2,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 35.0,
+    "robots_lost": 0,
+    "coverage": 0.725,
+    "messages": 1535,
+    "duration_s": 35.0,
+    "beacon": [
+     3.76,
+     8.37
+    ]
+   },
+   {
+    "seed": 419,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 43.1,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 59.7,
+    "robots_lost": 1,
+    "coverage": 0.978,
+    "messages": 2275,
+    "duration_s": 59.7,
+    "beacon": [
+     10.37,
+     11.66
+    ]
+   }
+  ]
+ },
+ "flush_050": {
+  "robots": 4,
+  "field": [
+   0.0,
+   12.0,
+   0.0,
+   14.0
+  ],
+  "sense_range": 2.0,
+  "ice_mu": 0.08,
+  "snow_mu": 0.4,
+  "reflex": true,
+  "seed_start": 400,
+  "v_sweep": 0.5,
+  "flush": true,
+  "summary": {
+   "coordinated": {
+    "missions": 20,
+    "located": 20,
+    "assembled": 13,
+    "robots_lost_mean": 1.05,
+    "coverage_mean": 0.79,
+    "t_located_median_s": 31.0,
+    "t_assembled_median_s": 41.3
+   }
+  },
+  "rows": [
+   {
+    "seed": 400,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 33.5,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 37.1,
+    "robots_lost": 0,
+    "coverage": 0.952,
+    "messages": 1167,
+    "duration_s": 37.1,
+    "beacon": [
+     5.19,
+     12.59
+    ]
+   },
+   {
+    "seed": 401,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 17.1,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 25.9,
+    "robots_lost": 0,
+    "coverage": 0.503,
+    "messages": 1202,
+    "duration_s": 25.9,
+    "beacon": [
+     1.71,
+     5.95
+    ]
+   },
+   {
+    "seed": 402,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 34.6,
+    "locate_error_m": 0.01,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.927,
+    "messages": 1648,
+    "duration_s": 44.7,
+    "beacon": [
+     8.24,
+     12.93
+    ]
+   },
+   {
+    "seed": 403,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 34.6,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 41.3,
+    "robots_lost": 0,
+    "coverage": 0.967,
+    "messages": 1416,
+    "duration_s": 41.3,
+    "beacon": [
+     6.79,
+     12.57
+    ]
+   },
+   {
+    "seed": 404,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 43.7,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 69.4,
+    "robots_lost": 1,
+    "coverage": 0.796,
+    "messages": 2922,
+    "duration_s": 69.4,
+    "beacon": [
+     3.92,
+     10.52
+    ]
+   },
+   {
+    "seed": 405,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 64.9,
+    "locate_error_m": 0.02,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.921,
+    "messages": 2175,
+    "duration_s": 73.9,
+    "beacon": [
+     5.99,
+     9.7
+    ]
+   },
+   {
+    "seed": 406,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 33.4,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 37.9,
+    "robots_lost": 0,
+    "coverage": 0.845,
+    "messages": 1239,
+    "duration_s": 37.9,
+    "beacon": [
+     7.29,
+     11.02
+    ]
+   },
+   {
+    "seed": 407,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 28.7,
+    "locate_error_m": 0.04,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.732,
+    "messages": 1064,
+    "duration_s": 32.0,
+    "beacon": [
+     7.07,
+     9.48
+    ]
+   },
+   {
+    "seed": 408,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 27.6,
+    "locate_error_m": 0.07,
+    "assembled": true,
+    "t_assembled_s": 42.1,
+    "robots_lost": 1,
+    "coverage": 0.807,
+    "messages": 1813,
+    "duration_s": 42.1,
+    "beacon": [
+     1.74,
+     10.18
+    ]
+   },
+   {
+    "seed": 409,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 16.8,
+    "locate_error_m": 0.0,
+    "assembled": true,
+    "t_assembled_s": 23.8,
+    "robots_lost": 0,
+    "coverage": 0.466,
+    "messages": 1081,
+    "duration_s": 23.8,
+    "beacon": [
+     9.35,
+     5.4
+    ]
+   },
+   {
+    "seed": 410,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 29.4,
+    "locate_error_m": 0.06,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.801,
+    "messages": 1593,
+    "duration_s": 40.2,
+    "beacon": [
+     3.42,
+     10.42
+    ]
+   },
+   {
+    "seed": 411,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 31.1,
+    "locate_error_m": 0.06,
+    "assembled": true,
+    "t_assembled_s": 47.6,
+    "robots_lost": 1,
+    "coverage": 0.842,
+    "messages": 2024,
+    "duration_s": 47.6,
+    "beacon": [
+     1.05,
+     10.87
+    ]
+   },
+   {
+    "seed": 412,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 23.3,
+    "locate_error_m": 0.03,
+    "assembled": true,
+    "t_assembled_s": 31.7,
+    "robots_lost": 1,
+    "coverage": 0.656,
+    "messages": 1302,
+    "duration_s": 31.7,
+    "beacon": [
+     9.84,
+     8.42
+    ]
+   },
+   {
+    "seed": 413,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 28.5,
+    "locate_error_m": 0.02,
+    "assembled": true,
+    "t_assembled_s": 41.3,
+    "robots_lost": 1,
+    "coverage": 0.838,
+    "messages": 1711,
+    "duration_s": 41.3,
+    "beacon": [
+     2.59,
+     10.4
+    ]
+   },
+   {
+    "seed": 414,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 35.9,
+    "locate_error_m": 0.05,
+    "assembled": true,
+    "t_assembled_s": 54.3,
+    "robots_lost": 1,
+    "coverage": 0.685,
+    "messages": 2274,
+    "duration_s": 54.3,
+    "beacon": [
+     4.76,
+     10.01
+    ]
+   },
+   {
+    "seed": 415,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 30.8,
+    "locate_error_m": 0.05,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.829,
+    "messages": 1225,
+    "duration_s": 36.0,
+    "beacon": [
+     2.7,
+     11.32
+    ]
+   },
+   {
+    "seed": 416,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 21.0,
+    "locate_error_m": 0.06,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.592,
+    "messages": 1516,
+    "duration_s": 33.2,
+    "beacon": [
+     9.0,
+     7.22
+    ]
+   },
+   {
+    "seed": 417,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 50.6,
+    "locate_error_m": 0.06,
+    "assembled": true,
+    "t_assembled_s": 55.4,
+    "robots_lost": 0,
+    "coverage": 0.964,
+    "messages": 1632,
+    "duration_s": 55.4,
+    "beacon": [
+     3.17,
+     12.52
+    ]
+   },
+   {
+    "seed": 418,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 23.3,
+    "locate_error_m": 0.04,
+    "assembled": true,
+    "t_assembled_s": 36.4,
+    "robots_lost": 1,
+    "coverage": 0.72,
+    "messages": 1629,
+    "duration_s": 36.4,
+    "beacon": [
+     3.76,
+     8.37
+    ]
+   },
+   {
+    "seed": 419,
+    "mode": "coordinated",
+    "reflex": true,
+    "located": true,
+    "t_located_s": 33.2,
+    "locate_error_m": 0.02,
+    "assembled": false,
+    "t_assembled_s": null,
+    "robots_lost": 2,
+    "coverage": 0.963,
+    "messages": 2118,
+    "duration_s": 50.4,
+    "beacon": [
+     10.37,
+     11.66
+    ]
+   }
+  ]
+ },
+ "falls_flush_035": [
+  {
+   "seed": 410,
+   "robot": 1,
+   "t_s": 11.24,
+   "role_before_reflex": "sweep",
+   "on_ice_at_fall": true,
+   "during_back_out": true
+  },
+  {
+   "seed": 416,
+   "robot": 1,
+   "t_s": 42.56,
+   "role_before_reflex": "converge",
+   "on_ice_at_fall": true,
+   "during_back_out": true
+  },
+  {
+   "seed": 411,
+   "robot": 2,
+   "t_s": 70.36,
+   "role_before_reflex": "converge",
+   "on_ice_at_fall": true,
+   "during_back_out": true
+  },
+  {
+   "seed": 419,
+   "robot": 1,
+   "t_s": 61.34,
+   "role_before_reflex": "converge",
+   "on_ice_at_fall": true,
+   "during_back_out": true
+  }
+ ]
+}

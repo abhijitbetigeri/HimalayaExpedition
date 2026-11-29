@@ -817,7 +817,34 @@ Missions, seeds 220-239, twenty per cell, the same seeds in each, scored once:
   default stays because 0.35 leaves too little of the 100 s limit until the
   second pass is quicker.
 - **Not tested at 0.35**: any friction but 0.08, a lossy or short radio, other
-  team sizes, the radio off, gradual ice edges, ice met while turning.
+  team sizes, gradual ice edges, ice met while turning.
+
+### The realistic setup on the final code
+
+Ice level with the snow, swept at 0.35 m/s, is the setup closest to a real
+slope: `--flush --sweep-speed 0.35`. Run once on the code with everything
+above merged (commit ed9062e), fresh seeds 400-419, reflex on, twenty missions
+per row, the same seeds in each. Rows are in `results/fleet_realistic.json`.
+
+| Ice | Sweep m/s | Radio | Located | Assembled | Robots lost in 20 | Median s to assemble | Assembled after 85 s |
+|---|---|---|---|---|---|---|---|
+| flush | 0.35 | on | 20/20 | 20/20 | 4 | 63.8 | 2 |
+| flush | 0.35 | off | 20/20 | 1/20 | 1 | - | - |
+| raised | 0.5 | on | 20/20 | 20/20 | 2 | 45.4 | 0 |
+| flush | 0.5 | on | 20/20 | 13/20 | 21 | 41.3 | 0 |
+
+- **The team does the whole job in all twenty**, a median 17.8 s later than
+  the default setup on the same seeds (slower on 20 of 20). The slowest dig
+  team stood at 92.9 s of 100.
+- **Robots are lost at 0.35 after all: 4 in 20 missions.** The two earlier sets
+  had none in 40, so the pooled figure is 4 in 60 missions. All four fell on
+  ice during the reflex's back-out. Three of the four were helpers on their way
+  to the dig, not sweepers. A helper turns towards the beacon and crosses the
+  field at an angle, which is the case the single-robot test flagged (released
+  with a foot still on the ice in 7 of 64 at 45 degrees) and the case it never
+  ran (ice met while turning). **Not fixed.**
+- **Flush ice at the default speed is as bad as before**: 21 robots lost and 7
+  dig teams, on a third seed set.
 
 ## The dig phase, checked for collisions
 
@@ -975,7 +1002,7 @@ Other things the missions exposed:
 - **The ice in the main tables is easy to detect, and the reflex needs that.**
   Patches stand 2 mm proud of the snow with a sharp edge and one friction
   value. On flush ice of the same friction the team loses about a robot a
-  mission at the default sweep speed, and none in 40 missions at 0.35 m/s
+  mission at the default sweep speed, and 4 robots in 60 missions at 0.35 m/s
   (`--sweep-speed 0.35`; "Flush ice, and how fast to sweep"). A gradual edge,
   and a robot that meets ice while turning or standing, were not tested.
 - **The world is flat and the sensor is simple.** No slope, no wind, a
