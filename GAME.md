@@ -165,9 +165,11 @@ npy newton_track/test_fleet_game.py                                 # 126 rule c
 - **Only the default ice.** Ice level with the snow at the safe speed runs
   (`--flush --sweep-speed 0.35`) and was never scored.
 - **The table is from mission code at commit ed9062e.** The sweep changed
-  after that (robots no longer wait for a teammate that is behind). The rule
-  checks pass on the current code and rounds play; the league was not
-  replayed in full.
+  after that (robots no longer wait for a teammate that is behind). On the
+  current code the rule checks pass, and the first ten levels (540-549) were
+  replayed, not as a fresh score: all 30 victims rescued by both strategies,
+  team 416.2 and swarm 397.4, team higher on 10 of 10, robots lost 2 and 3.
+  The full league was not replayed.
 - **Several parts of the allocation rule are not shown to matter**: the 1 m
   stickiness margin, waiting at the next beacon, and the best split against
   "the older beacon takes its three nearest" made no measurable difference.
