@@ -1257,12 +1257,12 @@ class Mission:
     """Physics + agents + bus for one seed. `tick()` until `done`."""
 
     def __init__(self, seed: int, mode: str = "coordinated", n_robots: int = 4, reflex: bool = False,
-                 ice_mu: float = ICE_MU, snow_mu: float = SNOW_MU, bus: "Bus | None" = None):  # fmt: skip
+                 ice_mu: float = ICE_MU, snow_mu: float = SNOW_MU, bus: "Bus | None" = None, flush: bool = False):  # fmt: skip
         if mode not in ("coordinated", "independent"):
             raise ValueError(mode)
         self.seed, self.mode = seed, mode
         self.scenario = Scenario.sample(seed, n_robots)
-        self.sim = FleetSim(self.scenario.starts, self.scenario.patches, seed=seed, ice_mu=ice_mu, snow_mu=snow_mu)
+        self.sim = FleetSim(self.scenario.starts, self.scenario.patches, seed=seed, ice_mu=ice_mu, snow_mu=snow_mu, flush=flush)
         self.n = n_robots
         coordinated = mode == "coordinated"
         # `bus` lets a study swap in a degraded radio (range limit, packet loss)
@@ -1404,8 +1404,8 @@ class Mission:
         }
 
 
-def run(seed: int, mode: str, n_robots: int, reflex: bool, film: str | None = None) -> dict:
-    mission = Mission(seed, mode, n_robots, reflex)
+def run(seed: int, mode: str, n_robots: int, reflex: bool, film: str | None = None, flush: bool = False) -> dict:
+    mission = Mission(seed, mode, n_robots, reflex, flush=flush)
     writer = None
     if film:
         from film_fleet import FleetFilm  # noqa: PLC0415
@@ -1454,6 +1454,8 @@ def main() -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--sweep-speed", type=float, default=None, metavar="M_S",
                     help=f"walking speed commanded, default {V_SWEEP}. 0.35 is the safe speed on flush ice")  # fmt: skip
+    ap.add_argument("--flush", action="store_true",
+                    help="ice level with the snow, not 2 mm proud of it: harder for the reflex. Use with --sweep-speed 0.35")  # fmt: skip
     args = ap.parse_args()
     if args.sweep_speed is not None:
         globals()["V_SWEEP"] = args.sweep_speed
@@ -1461,7 +1463,7 @@ def main() -> int:
     if args.film is not None:
         mode = "coordinated" if args.mode == "both" else args.mode
         out = args.out or f"demo/newton_fleet_seed{args.film}_{mode}.mp4"
-        print(json.dumps(run(args.film, mode, args.robots, args.reflex, film=out)))
+        print(json.dumps(run(args.film, mode, args.robots, args.reflex, film=out, flush=args.flush)))
         print(f"wrote {out}")
         return 0
 
@@ -1470,7 +1472,7 @@ def main() -> int:
     t0 = time.time()
     for seed in range(args.seed_start, args.seed_start + args.seeds):
         for mode in modes:
-            r = run(seed, mode, args.robots, args.reflex)
+            r = run(seed, mode, args.robots, args.reflex, flush=args.flush)
             rows.append(r)
             print(json.dumps(r), flush=True)
     summary = {m: summarise([r for r in rows if r["mode"] == m]) for m in modes}
@@ -1483,7 +1485,7 @@ def main() -> int:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({
         "robots": args.robots, "field": FIELD, "sense_range": SENSE_RANGE, "ice_mu": ICE_MU, "snow_mu": SNOW_MU,
-        "reflex": args.reflex, "seed_start": args.seed_start, "v_sweep": V_SWEEP, "summary": summary, "rows": rows,
+        "reflex": args.reflex, "seed_start": args.seed_start, "v_sweep": V_SWEEP, "flush": args.flush, "summary": summary, "rows": rows,
     }, indent=1))  # fmt: skip
     print(f"\nwrote {out}  ({time.time() - t0:.0f} s)")
     return 0

@@ -76,7 +76,7 @@ npy newton_track/fleet_sim.py                              # measured snow and i
 npy newton_track/fleet_reflex.py                           # reflex tables (slow)
 npy newton_track/fleet_search.py --seeds 20 --seed-start 60 --reflex   # 25 min
 npy newton_track/fleet_search.py --film 25 --reflex        # one mission to demo/, needs a display
-npy newton_track/fleet_search.py --seeds 20 --reflex --sweep-speed 0.35   # the safe speed for flush ice
+npy newton_track/fleet_search.py --seeds 20 --reflex --flush --sweep-speed 0.35   # flush ice at its safe speed
 npy newton_track/fleet_comms.py --help                     # radio and team-size studies (hours)
 npy newton_track/report.py                                 # regenerate the tables below
 ```
