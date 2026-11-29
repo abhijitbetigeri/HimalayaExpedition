@@ -1,0 +1,4530 @@
+{
+ "what": "Where first-pass time goes, and the pacing change (first-pass-time agent, 2026-11-28). Base: commit ed9062e. breakdown_*: seconds lost per robot by category before any change, development seeds 100-119 (beacon out of reach) and 120-139 (beacon in reach), n = 20 missions per cell; per-mission detail left out. final_*: fresh seeds 420-439, n = 20 per cell, before and after on the same seeds, scored once. Cells: a = flush ice at 0.35 m/s; b = raised ice at 0.5 m/s; c = flush ice at 0.35 m/s with the beacon out of reach.",
+ "breakdown_flush035_sweep": {
+  "v_ref_m_s": 0.2893,
+  "clean_walk_to_far_end_s": 50.98,
+  "missions": 20,
+  "all_robots": {
+   "robots": 80,
+   "T_mean_s": 74.29,
+   "D_mean_m": 14.56,
+   "D_over_vref_s": 50.33,
+   "T_clean_mean_s": 50.5,
+   "gap_to_clean_s": 23.79,
+   "startup_in_clean_walk_s": 0.17,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.49,
+     "loss_s": 0.4,
+     "share_of_gap": 0.017
+    },
+    "reflex: back-out": {
+     "time_s": 1.5,
+     "loss_s": 2.52,
+     "share_of_gap": 0.105
+    },
+    "reflex: settle": {
+     "time_s": 0.27,
+     "loss_s": 0.42,
+     "share_of_gap": 0.017
+    },
+    "turn on the spot": {
+     "time_s": 0.74,
+     "loss_s": 0.83,
+     "share_of_gap": 0.035
+    },
+    "yield to a teammate": {
+     "time_s": 0.02,
+     "loss_s": 0.02,
+     "share_of_gap": 0.001
+    },
+    "detour round mapped ice": {
+     "time_s": 7.13,
+     "loss_s": 3.59,
+     "share_of_gap": 0.15
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 29.68,
+     "loss_s": 1.68,
+     "share_of_gap": 0.07
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 4.47,
+     "loss_s": 1.86,
+     "share_of_gap": 0.078
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 15.53,
+     "loss_s": 9.33,
+     "share_of_gap": 0.389
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 8.86,
+     "loss_s": 2.83,
+     "share_of_gap": 0.118
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.25,
+     "loss_s": 0.04,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 5.34,
+     "loss_s": 0.42,
+     "share_of_gap": 0.018
+    }
+   }
+  },
+  "robots_that_met_ice": {
+   "robots": 34,
+   "T_mean_s": 78.57,
+   "D_mean_m": 14.37,
+   "D_over_vref_s": 49.67,
+   "T_clean_mean_s": 49.84,
+   "gap_to_clean_s": 28.73,
+   "startup_in_clean_walk_s": 0.17,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 1.16,
+     "loss_s": 0.95,
+     "share_of_gap": 0.033
+    },
+    "reflex: back-out": {
+     "time_s": 3.54,
+     "loss_s": 5.93,
+     "share_of_gap": 0.205
+    },
+    "reflex: settle": {
+     "time_s": 0.63,
+     "loss_s": 0.98,
+     "share_of_gap": 0.034
+    },
+    "turn on the spot": {
+     "time_s": 1.6,
+     "loss_s": 1.81,
+     "share_of_gap": 0.063
+    },
+    "yield to a teammate": {
+     "time_s": 0.06,
+     "loss_s": 0.05,
+     "share_of_gap": 0.002
+    },
+    "detour round mapped ice": {
+     "time_s": 16.77,
+     "loss_s": 8.45,
+     "share_of_gap": 0.292
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 25.37,
+     "loss_s": 1.42,
+     "share_of_gap": 0.049
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 2.55,
+     "loss_s": 1.01,
+     "share_of_gap": 0.035
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 9.83,
+     "loss_s": 5.7,
+     "share_of_gap": 0.197
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 5.27,
+     "loss_s": 1.74,
+     "share_of_gap": 0.06
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.51,
+     "loss_s": 0.06,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 11.28,
+     "loss_s": 0.78,
+     "share_of_gap": 0.027
+    }
+   }
+  },
+  "robots_that_did_not": {
+   "robots": 46,
+   "T_mean_s": 71.13,
+   "D_mean_m": 14.7,
+   "D_over_vref_s": 50.82,
+   "T_clean_mean_s": 50.98,
+   "gap_to_clean_s": 20.14,
+   "startup_in_clean_walk_s": 0.17,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: back-out": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: settle": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "turn on the spot": {
+     "time_s": 0.11,
+     "loss_s": 0.11,
+     "share_of_gap": 0.005
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 32.86,
+     "loss_s": 1.87,
+     "share_of_gap": 0.092
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 5.89,
+     "loss_s": 2.49,
+     "share_of_gap": 0.123
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 19.75,
+     "loss_s": 12.01,
+     "share_of_gap": 0.591
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 11.52,
+     "loss_s": 3.64,
+     "share_of_gap": 0.179
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.06,
+     "loss_s": 0.03,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 0.94,
+     "loss_s": 0.16,
+     "share_of_gap": 0.008
+    }
+   }
+  }
+ },
+ "breakdown_raised050_sweep": {
+  "v_ref_m_s": 0.4311,
+  "clean_walk_to_far_end_s": 34.38,
+  "missions": 20,
+  "all_robots": {
+   "robots": 80,
+   "T_mean_s": 53.39,
+   "D_mean_m": 14.47,
+   "D_over_vref_s": 33.56,
+   "T_clean_mean_s": 33.84,
+   "gap_to_clean_s": 19.55,
+   "startup_in_clean_walk_s": 0.28,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.49,
+     "loss_s": 0.4,
+     "share_of_gap": 0.02
+    },
+    "reflex: back-out": {
+     "time_s": 1.59,
+     "loss_s": 2.3,
+     "share_of_gap": 0.116
+    },
+    "reflex: settle": {
+     "time_s": 0.26,
+     "loss_s": 0.36,
+     "share_of_gap": 0.018
+    },
+    "turn on the spot": {
+     "time_s": 0.78,
+     "loss_s": 0.86,
+     "share_of_gap": 0.044
+    },
+    "yield to a teammate": {
+     "time_s": 0.01,
+     "loss_s": 0.01,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 4.62,
+     "loss_s": 2.35,
+     "share_of_gap": 0.119
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 17.31,
+     "loss_s": 1.01,
+     "share_of_gap": 0.051
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 4.43,
+     "loss_s": 1.77,
+     "share_of_gap": 0.089
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 11.78,
+     "loss_s": 7.96,
+     "share_of_gap": 0.402
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 8.17,
+     "loss_s": 2.45,
+     "share_of_gap": 0.123
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.25,
+     "loss_s": 0.04,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 3.7,
+     "loss_s": 0.3,
+     "share_of_gap": 0.015
+    }
+   }
+  },
+  "robots_that_met_ice": {
+   "robots": 34,
+   "T_mean_s": 56.24,
+   "D_mean_m": 14.15,
+   "D_over_vref_s": 32.82,
+   "T_clean_mean_s": 33.1,
+   "gap_to_clean_s": 23.14,
+   "startup_in_clean_walk_s": 0.28,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 1.16,
+     "loss_s": 0.94,
+     "share_of_gap": 0.04
+    },
+    "reflex: back-out": {
+     "time_s": 3.73,
+     "loss_s": 5.42,
+     "share_of_gap": 0.232
+    },
+    "reflex: settle": {
+     "time_s": 0.62,
+     "loss_s": 0.86,
+     "share_of_gap": 0.037
+    },
+    "turn on the spot": {
+     "time_s": 1.77,
+     "loss_s": 1.97,
+     "share_of_gap": 0.084
+    },
+    "yield to a teammate": {
+     "time_s": 0.02,
+     "loss_s": 0.02,
+     "share_of_gap": 0.001
+    },
+    "detour round mapped ice": {
+     "time_s": 10.86,
+     "loss_s": 5.54,
+     "share_of_gap": 0.236
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 15.12,
+     "loss_s": 0.88,
+     "share_of_gap": 0.037
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 2.54,
+     "loss_s": 1.01,
+     "share_of_gap": 0.043
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 7.17,
+     "loss_s": 4.68,
+     "share_of_gap": 0.2
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 4.48,
+     "loss_s": 1.44,
+     "share_of_gap": 0.062
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.54,
+     "loss_s": 0.07,
+     "share_of_gap": 0.003
+    },
+    "full pace, straight": {
+     "time_s": 8.22,
+     "loss_s": 0.6,
+     "share_of_gap": 0.025
+    }
+   }
+  },
+  "robots_that_did_not": {
+   "robots": 46,
+   "T_mean_s": 51.28,
+   "D_mean_m": 14.7,
+   "D_over_vref_s": 34.1,
+   "T_clean_mean_s": 34.39,
+   "gap_to_clean_s": 16.9,
+   "startup_in_clean_walk_s": 0.28,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: back-out": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: settle": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "turn on the spot": {
+     "time_s": 0.05,
+     "loss_s": 0.05,
+     "share_of_gap": 0.003
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 18.92,
+     "loss_s": 1.11,
+     "share_of_gap": 0.065
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 5.83,
+     "loss_s": 2.33,
+     "share_of_gap": 0.136
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 15.19,
+     "loss_s": 10.39,
+     "share_of_gap": 0.605
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 10.9,
+     "loss_s": 3.19,
+     "share_of_gap": 0.186
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.04,
+     "loss_s": 0.02,
+     "share_of_gap": 0.001
+    },
+    "full pace, straight": {
+     "time_s": 0.36,
+     "loss_s": 0.08,
+     "share_of_gap": 0.005
+    }
+   }
+  }
+ },
+ "breakdown_flush035_reach": {
+  "v_ref_m_s": 0.2893,
+  "clean_walk_to_far_end_s": 50.98,
+  "missions": 20,
+  "all_robots": {
+   "robots": 80,
+   "T_mean_s": 42.45,
+   "D_mean_m": 8.06,
+   "D_over_vref_s": 27.86,
+   "T_clean_mean_s": 28.01,
+   "gap_to_clean_s": 14.44,
+   "startup_in_clean_walk_s": 0.15,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.44,
+     "loss_s": 0.36,
+     "share_of_gap": 0.024
+    },
+    "reflex: back-out": {
+     "time_s": 1.25,
+     "loss_s": 2.09,
+     "share_of_gap": 0.143
+    },
+    "reflex: settle": {
+     "time_s": 0.22,
+     "loss_s": 0.35,
+     "share_of_gap": 0.024
+    },
+    "turn on the spot": {
+     "time_s": 0.59,
+     "loss_s": 0.67,
+     "share_of_gap": 0.046
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 4.39,
+     "loss_s": 2.53,
+     "share_of_gap": 0.173
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 19.81,
+     "loss_s": 1.08,
+     "share_of_gap": 0.074
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 3.13,
+     "loss_s": 1.36,
+     "share_of_gap": 0.093
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 8.82,
+     "loss_s": 5.23,
+     "share_of_gap": 0.358
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 2.37,
+     "loss_s": 0.81,
+     "share_of_gap": 0.055
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.14,
+     "loss_s": 0.03,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 1.29,
+     "loss_s": 0.1,
+     "share_of_gap": 0.007
+    }
+   }
+  },
+  "robots_that_met_ice": {
+   "robots": 32,
+   "T_mean_s": 50.73,
+   "D_mean_m": 8.42,
+   "D_over_vref_s": 29.09,
+   "T_clean_mean_s": 29.24,
+   "gap_to_clean_s": 21.48,
+   "startup_in_clean_walk_s": 0.15,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 1.1,
+     "loss_s": 0.89,
+     "share_of_gap": 0.041
+    },
+    "reflex: back-out": {
+     "time_s": 3.13,
+     "loss_s": 5.23,
+     "share_of_gap": 0.242
+    },
+    "reflex: settle": {
+     "time_s": 0.55,
+     "loss_s": 0.86,
+     "share_of_gap": 0.04
+    },
+    "turn on the spot": {
+     "time_s": 1.43,
+     "loss_s": 1.63,
+     "share_of_gap": 0.075
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 10.92,
+     "loss_s": 6.29,
+     "share_of_gap": 0.291
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 19.64,
+     "loss_s": 1.07,
+     "share_of_gap": 0.049
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 2.7,
+     "loss_s": 1.2,
+     "share_of_gap": 0.055
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 6.73,
+     "loss_s": 3.78,
+     "share_of_gap": 0.175
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 1.14,
+     "loss_s": 0.42,
+     "share_of_gap": 0.019
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.29,
+     "loss_s": 0.04,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 3.08,
+     "loss_s": 0.22,
+     "share_of_gap": 0.01
+    }
+   }
+  },
+  "robots_that_did_not": {
+   "robots": 48,
+   "T_mean_s": 36.94,
+   "D_mean_m": 7.82,
+   "D_over_vref_s": 27.03,
+   "T_clean_mean_s": 27.19,
+   "gap_to_clean_s": 9.75,
+   "startup_in_clean_walk_s": 0.15,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: back-out": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: settle": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "turn on the spot": {
+     "time_s": 0.03,
+     "loss_s": 0.03,
+     "share_of_gap": 0.003
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 0.04,
+     "loss_s": 0.02,
+     "share_of_gap": 0.002
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 19.92,
+     "loss_s": 1.09,
+     "share_of_gap": 0.11
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 3.42,
+     "loss_s": 1.46,
+     "share_of_gap": 0.148
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 10.21,
+     "loss_s": 6.2,
+     "share_of_gap": 0.625
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 3.19,
+     "loss_s": 1.07,
+     "share_of_gap": 0.108
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.04,
+     "loss_s": 0.02,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 0.09,
+     "loss_s": 0.02,
+     "share_of_gap": 0.002
+    }
+   }
+  }
+ },
+ "breakdown_raised050_reach": {
+  "v_ref_m_s": 0.4311,
+  "clean_walk_to_far_end_s": 34.38,
+  "missions": 20,
+  "all_robots": {
+   "robots": 80,
+   "T_mean_s": 30.07,
+   "D_mean_m": 8.02,
+   "D_over_vref_s": 18.61,
+   "T_clean_mean_s": 18.87,
+   "gap_to_clean_s": 11.2,
+   "startup_in_clean_walk_s": 0.26,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.39,
+     "loss_s": 0.32,
+     "share_of_gap": 0.028
+    },
+    "reflex: back-out": {
+     "time_s": 1.16,
+     "loss_s": 1.71,
+     "share_of_gap": 0.149
+    },
+    "reflex: settle": {
+     "time_s": 0.18,
+     "loss_s": 0.25,
+     "share_of_gap": 0.022
+    },
+    "turn on the spot": {
+     "time_s": 0.54,
+     "loss_s": 0.6,
+     "share_of_gap": 0.052
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 2.94,
+     "loss_s": 1.55,
+     "share_of_gap": 0.136
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 12.86,
+     "loss_s": 0.77,
+     "share_of_gap": 0.067
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 2.63,
+     "loss_s": 1.03,
+     "share_of_gap": 0.09
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 6.65,
+     "loss_s": 4.5,
+     "share_of_gap": 0.392
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 1.83,
+     "loss_s": 0.63,
+     "share_of_gap": 0.055
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.11,
+     "loss_s": 0.02,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 0.78,
+     "loss_s": 0.07,
+     "share_of_gap": 0.006
+    }
+   }
+  },
+  "robots_that_met_ice": {
+   "robots": 32,
+   "T_mean_s": 35.09,
+   "D_mean_m": 8.29,
+   "D_over_vref_s": 19.22,
+   "T_clean_mean_s": 19.48,
+   "gap_to_clean_s": 15.61,
+   "startup_in_clean_walk_s": 0.26,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.98,
+     "loss_s": 0.81,
+     "share_of_gap": 0.051
+    },
+    "reflex: back-out": {
+     "time_s": 2.91,
+     "loss_s": 4.28,
+     "share_of_gap": 0.27
+    },
+    "reflex: settle": {
+     "time_s": 0.46,
+     "loss_s": 0.62,
+     "share_of_gap": 0.039
+    },
+    "turn on the spot": {
+     "time_s": 1.3,
+     "loss_s": 1.47,
+     "share_of_gap": 0.093
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 7.35,
+     "loss_s": 3.88,
+     "share_of_gap": 0.245
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 12.82,
+     "loss_s": 0.76,
+     "share_of_gap": 0.048
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 1.91,
+     "loss_s": 0.72,
+     "share_of_gap": 0.045
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 4.59,
+     "loss_s": 2.87,
+     "share_of_gap": 0.181
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 0.7,
+     "loss_s": 0.26,
+     "share_of_gap": 0.017
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.21,
+     "loss_s": 0.03,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 1.84,
+     "loss_s": 0.15,
+     "share_of_gap": 0.009
+    }
+   }
+  },
+  "robots_that_did_not": {
+   "robots": 48,
+   "T_mean_s": 26.73,
+   "D_mean_m": 7.85,
+   "D_over_vref_s": 18.2,
+   "T_clean_mean_s": 18.46,
+   "gap_to_clean_s": 8.27,
+   "startup_in_clean_walk_s": 0.26,
+   "by_category": {
+    "reflex: brake": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: back-out": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "reflex: settle": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "turn on the spot": {
+     "time_s": 0.03,
+     "loss_s": 0.02,
+     "share_of_gap": 0.003
+    },
+    "yield to a teammate": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "detour round mapped ice": {
+     "time_s": 0.0,
+     "loss_s": 0.0,
+     "share_of_gap": 0.0
+    },
+    "paced: line abreast, stale heartbeats": {
+     "time_s": 12.89,
+     "loss_s": 0.77,
+     "share_of_gap": 0.091
+    },
+    "paced: waiting, teammate in its reflex": {
+     "time_s": 3.11,
+     "loss_s": 1.24,
+     "share_of_gap": 0.145
+    },
+    "paced: waiting, teammate turning or detouring": {
+     "time_s": 8.01,
+     "loss_s": 5.58,
+     "share_of_gap": 0.654
+    },
+    "paced: waiting, teammate walking up from behind": {
+     "time_s": 2.59,
+     "loss_s": 0.88,
+     "share_of_gap": 0.104
+    },
+    "full pace, re-centring on lane": {
+     "time_s": 0.03,
+     "loss_s": 0.02,
+     "share_of_gap": 0.002
+    },
+    "full pace, straight": {
+     "time_s": 0.06,
+     "loss_s": 0.02,
+     "share_of_gap": 0.002
+    }
+   }
+  }
+ },
+ "final_a": {
+  "before_file": "fp/final_base_a_flush035_reach_420.jsonl",
+  "after_file": "fp/final_new_a_flush035_reach_420.jsonl",
+  "seeds": [
+   420,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   428,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439
+  ],
+  "n": 20,
+  "code_sha": {
+   "before": [
+    "6d854970c7be06fb"
+   ],
+   "after": [
+    "55f55a01ce4b7deb"
+   ]
+  },
+  "identical_trajectories": 0,
+  "before": {
+   "n": 20,
+   "located": 20,
+   "assembled": 19,
+   "robots_lost": 2,
+   "missions_with_a_loss": 2,
+   "t_located_median_s": 43.0,
+   "t_assembled_median_s": 52.7,
+   "hit_100s_limit": 1,
+   "assembled_after_85s": 0,
+   "min_sep_min_m": 0.524,
+   "missions_min_sep_under_0.5m": 0,
+   "ice_events": 35
+  },
+  "after": {
+   "n": 20,
+   "located": 20,
+   "assembled": 20,
+   "robots_lost": 3,
+   "missions_with_a_loss": 3,
+   "t_located_median_s": 35.5,
+   "t_assembled_median_s": 49.5,
+   "hit_100s_limit": 0,
+   "assembled_after_85s": 0,
+   "min_sep_min_m": 0.746,
+   "missions_min_sep_under_0.5m": 0,
+   "ice_events": 34
+  },
+  "paired": {
+   "t_located_s": {
+    "n_pairs": 20,
+    "lower_after": 20,
+    "higher_after": 0,
+    "tied": 0,
+    "sign_test_p": 0.0,
+    "median_diff": -6.2,
+    "mean_diff": -8.4
+   },
+   "t_assembled_s": {
+    "n_pairs": 19,
+    "lower_after": 18,
+    "higher_after": 1,
+    "tied": 0,
+    "sign_test_p": 0.0001,
+    "median_diff": -1.8,
+    "mean_diff": -5.7
+   },
+   "robots_lost": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 1,
+    "tied": 19,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.05
+   },
+   "assembled": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 1,
+    "tied": 19,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.05
+   },
+   "located": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 20,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.0
+   }
+  }
+ },
+ "final_b": {
+  "before_file": "fp/final_base_b_raised050_reach_420.jsonl",
+  "after_file": "fp/final_new_b_raised050_reach_420.jsonl",
+  "seeds": [
+   420,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   428,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439
+  ],
+  "n": 20,
+  "code_sha": {
+   "before": [
+    "6d854970c7be06fb"
+   ],
+   "after": [
+    "55f55a01ce4b7deb"
+   ]
+  },
+  "identical_trajectories": 0,
+  "before": {
+   "n": 20,
+   "located": 20,
+   "assembled": 20,
+   "robots_lost": 1,
+   "missions_with_a_loss": 1,
+   "t_located_median_s": 32.6,
+   "t_assembled_median_s": 41.6,
+   "hit_100s_limit": 0,
+   "assembled_after_85s": 1,
+   "min_sep_min_m": 0.25,
+   "missions_min_sep_under_0.5m": 2,
+   "ice_events": 32
+  },
+  "after": {
+   "n": 20,
+   "located": 20,
+   "assembled": 20,
+   "robots_lost": 2,
+   "missions_with_a_loss": 2,
+   "t_located_median_s": 25.5,
+   "t_assembled_median_s": 34.5,
+   "hit_100s_limit": 0,
+   "assembled_after_85s": 0,
+   "min_sep_min_m": 0.371,
+   "missions_min_sep_under_0.5m": 1,
+   "ice_events": 30
+  },
+  "paired": {
+   "t_located_s": {
+    "n_pairs": 20,
+    "lower_after": 20,
+    "higher_after": 0,
+    "tied": 0,
+    "sign_test_p": 0.0,
+    "median_diff": -7.95,
+    "mean_diff": -7.55
+   },
+   "t_assembled_s": {
+    "n_pairs": 20,
+    "lower_after": 19,
+    "higher_after": 1,
+    "tied": 0,
+    "sign_test_p": 0.0,
+    "median_diff": -2.55,
+    "mean_diff": -6.53
+   },
+   "robots_lost": {
+    "n_pairs": 20,
+    "lower_after": 1,
+    "higher_after": 2,
+    "tied": 17,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.05
+   },
+   "assembled": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 20,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.0
+   },
+   "located": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 20,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.0
+   }
+  }
+ },
+ "final_c": {
+  "before_file": "fp/final_base_c_flush035_sweep_420.jsonl",
+  "after_file": "fp/final_new_c_flush035_sweep_420.jsonl",
+  "seeds": [
+   420,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   428,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439
+  ],
+  "n": 20,
+  "code_sha": {
+   "before": [
+    "6d854970c7be06fb"
+   ],
+   "after": [
+    "55f55a01ce4b7deb"
+   ]
+  },
+  "identical_trajectories": 0,
+  "before": {
+   "n": 20,
+   "located": 0,
+   "assembled": 0,
+   "robots_lost": 4,
+   "missions_with_a_loss": 4,
+   "t_located_median_s": null,
+   "t_assembled_median_s": null,
+   "hit_100s_limit": 9,
+   "assembled_after_85s": 0,
+   "min_sep_min_m": 0.524,
+   "missions_min_sep_under_0.5m": 0,
+   "ice_events": 52,
+   "first_robot_at_far_end_median_s": 68.8,
+   "first_robot_at_far_end_mean_s": 70.6,
+   "last_robot_at_far_end_median_s": 73.2,
+   "last_robot_at_far_end_mean_s": 74.2,
+   "robots_never_at_far_end": 5,
+   "robots_never_at_far_end_still_standing": 2,
+   "second_pass_start_median_s": 70.0,
+   "never_searched_m2_mean": 0.21,
+   "never_searched_m2_total": 4.13,
+   "missions_with_ground_never_searched": 3,
+   "first_pass_hole_m2_mean": 0.58,
+   "missions_with_first_pass_hole": 6,
+   "mission_duration_mean_s": 90.0
+  },
+  "after": {
+   "n": 20,
+   "located": 0,
+   "assembled": 0,
+   "robots_lost": 5,
+   "missions_with_a_loss": 4,
+   "t_located_median_s": null,
+   "t_assembled_median_s": null,
+   "hit_100s_limit": 7,
+   "assembled_after_85s": 0,
+   "min_sep_min_m": 0.455,
+   "missions_min_sep_under_0.5m": 1,
+   "ice_events": 56,
+   "first_robot_at_far_end_median_s": 51.0,
+   "first_robot_at_far_end_mean_s": 51.5,
+   "last_robot_at_far_end_median_s": 70.8,
+   "last_robot_at_far_end_mean_s": 73.9,
+   "robots_never_at_far_end": 4,
+   "robots_never_at_far_end_still_standing": 0,
+   "second_pass_start_median_s": 57.0,
+   "never_searched_m2_mean": 0.02,
+   "never_searched_m2_total": 0.44,
+   "missions_with_ground_never_searched": 1,
+   "first_pass_hole_m2_mean": 1.01,
+   "missions_with_first_pass_hole": 4,
+   "mission_duration_mean_s": 87.3
+  },
+  "paired": {
+   "t_located_s": {
+    "n_pairs": 0,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 0,
+    "sign_test_p": 1.0,
+    "median_diff": null,
+    "mean_diff": null
+   },
+   "t_assembled_s": {
+    "n_pairs": 0,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 0,
+    "sign_test_p": 1.0,
+    "median_diff": null,
+    "mean_diff": null
+   },
+   "robots_lost": {
+    "n_pairs": 20,
+    "lower_after": 1,
+    "higher_after": 2,
+    "tied": 17,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.05
+   },
+   "assembled": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 20,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.0
+   },
+   "located": {
+    "n_pairs": 20,
+    "lower_after": 0,
+    "higher_after": 0,
+    "tied": 20,
+    "sign_test_p": 1.0,
+    "median_diff": 0.0,
+    "mean_diff": 0.0
+   },
+   "first_robot_at_far_end_s": {
+    "n_pairs": 20,
+    "lower_after": 20,
+    "higher_after": 0,
+    "tied": 0,
+    "sign_test_p": 0.0,
+    "median_diff": -17.72,
+    "mean_diff": -19.12
+   },
+   "last_robot_at_far_end_s": {
+    "n_pairs": 20,
+    "lower_after": 16,
+    "higher_after": 4,
+    "tied": 0,
+    "sign_test_p": 0.0118,
+    "median_diff": -2.49,
+    "mean_diff": -0.3
+   },
+   "second_pass_start_s": {
+    "n_pairs": 20,
+    "lower_after": 20,
+    "higher_after": 0,
+    "tied": 0,
+    "sign_test_p": 0.0,
+    "median_diff": -13.04,
+    "mean_diff": -16.06
+   },
+   "never_searched_m2": {
+    "n_pairs": 20,
+    "lower_after": 3,
+    "higher_after": 1,
+    "tied": 16,
+    "sign_test_p": 0.625,
+    "median_diff": 0.0,
+    "mean_diff": -0.18
+   },
+   "first_pass_hole_m2": {
+    "n_pairs": 20,
+    "lower_after": 4,
+    "higher_after": 2,
+    "tied": 14,
+    "sign_test_p": 0.6875,
+    "median_diff": 0.0,
+    "mean_diff": 0.43
+   },
+   "duration_s": {
+    "n_pairs": 20,
+    "lower_after": 11,
+    "higher_after": 3,
+    "tied": 6,
+    "sign_test_p": 0.0574,
+    "median_diff": -1.65,
+    "mean_diff": -2.66
+   }
+  }
+ },
+ "rows": [
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 420,
+   "located": true,
+   "t_located_s": 51.9,
+   "assembled": true,
+   "t_assembled_s": 67.4,
+   "robots_lost": 0,
+   "duration_s": 67.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 4.81,
+   "first_pass_hole_m2": 4.81,
+   "n_ice_events": 1,
+   "min_sep_m": 1.233
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 421,
+   "located": true,
+   "t_located_s": 30.0,
+   "assembled": true,
+   "t_assembled_s": 42.9,
+   "robots_lost": 0,
+   "duration_s": 42.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 12.38,
+   "first_pass_hole_m2": 12.38,
+   "n_ice_events": 1,
+   "min_sep_m": 1.143
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 422,
+   "located": true,
+   "t_located_s": 73.6,
+   "assembled": true,
+   "t_assembled_s": 82.9,
+   "robots_lost": 0,
+   "duration_s": 82.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 2.81,
+   "first_pass_hole_m2": 2.81,
+   "n_ice_events": 4,
+   "min_sep_m": 1.123
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 423,
+   "located": true,
+   "t_located_s": 37.2,
+   "assembled": true,
+   "t_assembled_s": 51.5,
+   "robots_lost": 0,
+   "duration_s": 51.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 1.56,
+   "first_pass_hole_m2": 1.56,
+   "n_ice_events": 0,
+   "min_sep_m": 0.746
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 424,
+   "located": true,
+   "t_located_s": 34.4,
+   "assembled": true,
+   "t_assembled_s": 42.5,
+   "robots_lost": 0,
+   "duration_s": 42.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 18.69,
+   "first_pass_hole_m2": 18.69,
+   "n_ice_events": 1,
+   "min_sep_m": 1.15
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 425,
+   "located": true,
+   "t_located_s": 48.8,
+   "assembled": true,
+   "t_assembled_s": 74.2,
+   "robots_lost": 0,
+   "duration_s": 74.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 0.758
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 426,
+   "located": true,
+   "t_located_s": 60.9,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 2.25,
+   "first_pass_hole_m2": 2.25,
+   "n_ice_events": 4,
+   "min_sep_m": 0.524
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 427,
+   "located": true,
+   "t_located_s": 33.1,
+   "assembled": true,
+   "t_assembled_s": 42.4,
+   "robots_lost": 0,
+   "duration_s": 42.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 24.94,
+   "first_pass_hole_m2": 24.94,
+   "n_ice_events": 2,
+   "min_sep_m": 0.955
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 428,
+   "located": true,
+   "t_located_s": 61.6,
+   "assembled": true,
+   "t_assembled_s": 76.1,
+   "robots_lost": 0,
+   "duration_s": 76.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.88,
+   "first_pass_hole_m2": 11.88,
+   "n_ice_events": 3,
+   "min_sep_m": 0.725
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 429,
+   "located": true,
+   "t_located_s": 24.6,
+   "assembled": true,
+   "t_assembled_s": 31.4,
+   "robots_lost": 0,
+   "duration_s": 31.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 17.88,
+   "first_pass_hole_m2": 17.88,
+   "n_ice_events": 1,
+   "min_sep_m": 1.165
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 430,
+   "located": true,
+   "t_located_s": 22.6,
+   "assembled": true,
+   "t_assembled_s": 32.3,
+   "robots_lost": 1,
+   "duration_s": 32.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 31.56,
+   "first_pass_hole_m2": 31.56,
+   "n_ice_events": 1,
+   "min_sep_m": 1.096
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 431,
+   "located": true,
+   "t_located_s": 49.2,
+   "assembled": true,
+   "t_assembled_s": 63.2,
+   "robots_lost": 0,
+   "duration_s": 63.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 16.5,
+   "first_pass_hole_m2": 16.5,
+   "n_ice_events": 2,
+   "min_sep_m": 1.001
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 432,
+   "located": true,
+   "t_located_s": 50.1,
+   "assembled": true,
+   "t_assembled_s": 74.6,
+   "robots_lost": 0,
+   "duration_s": 74.6,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 6.31,
+   "first_pass_hole_m2": 6.31,
+   "n_ice_events": 2,
+   "min_sep_m": 0.765
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 433,
+   "located": true,
+   "t_located_s": 35.2,
+   "assembled": true,
+   "t_assembled_s": 52.7,
+   "robots_lost": 0,
+   "duration_s": 52.7,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.94,
+   "first_pass_hole_m2": 11.94,
+   "n_ice_events": 0,
+   "min_sep_m": 1.249
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 434,
+   "located": true,
+   "t_located_s": 51.0,
+   "assembled": true,
+   "t_assembled_s": 59.1,
+   "robots_lost": 0,
+   "duration_s": 59.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 13.62,
+   "first_pass_hole_m2": 13.62,
+   "n_ice_events": 3,
+   "min_sep_m": 1.144
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 435,
+   "located": true,
+   "t_located_s": 63.3,
+   "assembled": true,
+   "t_assembled_s": 77.9,
+   "robots_lost": 0,
+   "duration_s": 77.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.38,
+   "first_pass_hole_m2": 0.38,
+   "n_ice_events": 2,
+   "min_sep_m": 1.197
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 436,
+   "located": true,
+   "t_located_s": 29.0,
+   "assembled": true,
+   "t_assembled_s": 50.4,
+   "robots_lost": 1,
+   "duration_s": 50.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 23.94,
+   "first_pass_hole_m2": 23.94,
+   "n_ice_events": 1,
+   "min_sep_m": 0.761
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 437,
+   "located": true,
+   "t_located_s": 21.0,
+   "assembled": true,
+   "t_assembled_s": 36.4,
+   "robots_lost": 0,
+   "duration_s": 36.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 29.81,
+   "first_pass_hole_m2": 29.81,
+   "n_ice_events": 2,
+   "min_sep_m": 1.005
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 438,
+   "located": true,
+   "t_located_s": 36.8,
+   "assembled": true,
+   "t_assembled_s": 44.5,
+   "robots_lost": 0,
+   "duration_s": 44.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 19.56,
+   "first_pass_hole_m2": 19.56,
+   "n_ice_events": 1,
+   "min_sep_m": 1.135
+  },
+  {
+   "cell": "a",
+   "arm": "base",
+   "seed": 439,
+   "located": true,
+   "t_located_s": 53.4,
+   "assembled": true,
+   "t_assembled_s": 84.2,
+   "robots_lost": 0,
+   "duration_s": 84.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.94,
+   "first_pass_hole_m2": 0.94,
+   "n_ice_events": 3,
+   "min_sep_m": 0.952
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 420,
+   "located": true,
+   "t_located_s": 38.8,
+   "assembled": true,
+   "t_assembled_s": 64.6,
+   "robots_lost": 0,
+   "duration_s": 64.6,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 5.25,
+   "first_pass_hole_m2": 5.25,
+   "n_ice_events": 2,
+   "min_sep_m": 1.072
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 421,
+   "located": true,
+   "t_located_s": 28.8,
+   "assembled": true,
+   "t_assembled_s": 41.9,
+   "robots_lost": 0,
+   "duration_s": 41.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 12.38,
+   "first_pass_hole_m2": 12.38,
+   "n_ice_events": 1,
+   "min_sep_m": 0.794
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 422,
+   "located": true,
+   "t_located_s": 46.4,
+   "assembled": true,
+   "t_assembled_s": 81.8,
+   "robots_lost": 1,
+   "duration_s": 81.8,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 9.12,
+   "first_pass_hole_m2": 9.12,
+   "n_ice_events": 4,
+   "min_sep_m": 1.076
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 423,
+   "located": true,
+   "t_located_s": 35.8,
+   "assembled": true,
+   "t_assembled_s": 50.0,
+   "robots_lost": 0,
+   "duration_s": 50.0,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.81,
+   "first_pass_hole_m2": 0.81,
+   "n_ice_events": 0,
+   "min_sep_m": 1.199
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 424,
+   "located": true,
+   "t_located_s": 24.7,
+   "assembled": true,
+   "t_assembled_s": 36.9,
+   "robots_lost": 0,
+   "duration_s": 36.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 19.25,
+   "first_pass_hole_m2": 19.25,
+   "n_ice_events": 1,
+   "min_sep_m": 1.212
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 425,
+   "located": true,
+   "t_located_s": 45.9,
+   "assembled": true,
+   "t_assembled_s": 69.5,
+   "robots_lost": 0,
+   "duration_s": 69.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 0.749
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 426,
+   "located": true,
+   "t_located_s": 52.2,
+   "assembled": true,
+   "t_assembled_s": 65.2,
+   "robots_lost": 0,
+   "duration_s": 65.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.12,
+   "first_pass_hole_m2": 0.12,
+   "n_ice_events": 3,
+   "min_sep_m": 0.81
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 427,
+   "located": true,
+   "t_located_s": 29.4,
+   "assembled": true,
+   "t_assembled_s": 41.1,
+   "robots_lost": 0,
+   "duration_s": 41.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 24.94,
+   "first_pass_hole_m2": 24.94,
+   "n_ice_events": 2,
+   "min_sep_m": 1.089
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 428,
+   "located": true,
+   "t_located_s": 39.4,
+   "assembled": true,
+   "t_assembled_s": 53.7,
+   "robots_lost": 0,
+   "duration_s": 53.7,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 8.06,
+   "first_pass_hole_m2": 8.06,
+   "n_ice_events": 2,
+   "min_sep_m": 1.191
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 429,
+   "located": true,
+   "t_located_s": 23.6,
+   "assembled": true,
+   "t_assembled_s": 30.5,
+   "robots_lost": 0,
+   "duration_s": 30.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 17.88,
+   "first_pass_hole_m2": 17.88,
+   "n_ice_events": 1,
+   "min_sep_m": 1.045
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 430,
+   "located": true,
+   "t_located_s": 21.8,
+   "assembled": true,
+   "t_assembled_s": 30.5,
+   "robots_lost": 1,
+   "duration_s": 30.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 32.44,
+   "first_pass_hole_m2": 32.44,
+   "n_ice_events": 1,
+   "min_sep_m": 0.985
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 431,
+   "located": true,
+   "t_located_s": 35.1,
+   "assembled": true,
+   "t_assembled_s": 49.1,
+   "robots_lost": 0,
+   "duration_s": 49.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 16.5,
+   "first_pass_hole_m2": 16.5,
+   "n_ice_events": 1,
+   "min_sep_m": 0.991
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 432,
+   "located": true,
+   "t_located_s": 36.4,
+   "assembled": true,
+   "t_assembled_s": 61.6,
+   "robots_lost": 0,
+   "duration_s": 61.6,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 14.06,
+   "first_pass_hole_m2": 14.06,
+   "n_ice_events": 2,
+   "min_sep_m": 0.749
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 433,
+   "located": true,
+   "t_located_s": 33.9,
+   "assembled": true,
+   "t_assembled_s": 61.3,
+   "robots_lost": 0,
+   "duration_s": 61.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 9.12,
+   "first_pass_hole_m2": 9.12,
+   "n_ice_events": 2,
+   "min_sep_m": 0.746
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 434,
+   "located": true,
+   "t_located_s": 37.2,
+   "assembled": true,
+   "t_assembled_s": 47.4,
+   "robots_lost": 0,
+   "duration_s": 47.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 17.06,
+   "first_pass_hole_m2": 17.06,
+   "n_ice_events": 3,
+   "min_sep_m": 1.133
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 435,
+   "located": true,
+   "t_located_s": 44.6,
+   "assembled": true,
+   "t_assembled_s": 59.4,
+   "robots_lost": 0,
+   "duration_s": 59.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 7.19,
+   "first_pass_hole_m2": 7.19,
+   "n_ice_events": 2,
+   "min_sep_m": 1.229
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 436,
+   "located": true,
+   "t_located_s": 27.8,
+   "assembled": true,
+   "t_assembled_s": 49.1,
+   "robots_lost": 1,
+   "duration_s": 49.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 23.88,
+   "first_pass_hole_m2": 23.88,
+   "n_ice_events": 1,
+   "min_sep_m": 0.998
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 437,
+   "located": true,
+   "t_located_s": 20.2,
+   "assembled": true,
+   "t_assembled_s": 35.7,
+   "robots_lost": 0,
+   "duration_s": 35.7,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 27.75,
+   "first_pass_hole_m2": 27.75,
+   "n_ice_events": 1,
+   "min_sep_m": 0.994
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 438,
+   "located": true,
+   "t_located_s": 35.3,
+   "assembled": true,
+   "t_assembled_s": 43.1,
+   "robots_lost": 0,
+   "duration_s": 43.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 19.5,
+   "first_pass_hole_m2": 19.5,
+   "n_ice_events": 1,
+   "min_sep_m": 1.032
+  },
+  {
+   "cell": "a",
+   "arm": "new",
+   "seed": 439,
+   "located": true,
+   "t_located_s": 42.4,
+   "assembled": true,
+   "t_assembled_s": 71.1,
+   "robots_lost": 0,
+   "duration_s": 71.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.69,
+   "first_pass_hole_m2": 0.69,
+   "n_ice_events": 3,
+   "min_sep_m": 0.95
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 420,
+   "located": true,
+   "t_located_s": 38.7,
+   "assembled": true,
+   "t_assembled_s": 54.4,
+   "robots_lost": 0,
+   "duration_s": 54.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 4.88,
+   "first_pass_hole_m2": 4.88,
+   "n_ice_events": 2,
+   "min_sep_m": 1.057
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 421,
+   "located": true,
+   "t_located_s": 21.6,
+   "assembled": true,
+   "t_assembled_s": 29.9,
+   "robots_lost": 0,
+   "duration_s": 29.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 12.38,
+   "first_pass_hole_m2": 12.38,
+   "n_ice_events": 1,
+   "min_sep_m": 0.795
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 422,
+   "located": true,
+   "t_located_s": 58.0,
+   "assembled": true,
+   "t_assembled_s": 61.5,
+   "robots_lost": 0,
+   "duration_s": 61.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 5.31,
+   "first_pass_hole_m2": 5.31,
+   "n_ice_events": 4,
+   "min_sep_m": 1.088
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 423,
+   "located": true,
+   "t_located_s": 26.5,
+   "assembled": true,
+   "t_assembled_s": 35.5,
+   "robots_lost": 0,
+   "duration_s": 35.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.88,
+   "first_pass_hole_m2": 0.88,
+   "n_ice_events": 0,
+   "min_sep_m": 1.198
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 424,
+   "located": true,
+   "t_located_s": 26.9,
+   "assembled": true,
+   "t_assembled_s": 30.3,
+   "robots_lost": 0,
+   "duration_s": 30.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 20.88,
+   "first_pass_hole_m2": 20.88,
+   "n_ice_events": 1,
+   "min_sep_m": 1.078
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 425,
+   "located": true,
+   "t_located_s": 34.0,
+   "assembled": true,
+   "t_assembled_s": 51.8,
+   "robots_lost": 0,
+   "duration_s": 51.8,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 0.694
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 426,
+   "located": true,
+   "t_located_s": 46.4,
+   "assembled": true,
+   "t_assembled_s": 85.4,
+   "robots_lost": 1,
+   "duration_s": 85.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 3.06,
+   "first_pass_hole_m2": 3.06,
+   "n_ice_events": 4,
+   "min_sep_m": 0.25
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 427,
+   "located": true,
+   "t_located_s": 24.2,
+   "assembled": true,
+   "t_assembled_s": 31.1,
+   "robots_lost": 0,
+   "duration_s": 31.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 24.81,
+   "first_pass_hole_m2": 24.81,
+   "n_ice_events": 2,
+   "min_sep_m": 1.078
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 428,
+   "located": true,
+   "t_located_s": 44.5,
+   "assembled": true,
+   "t_assembled_s": 53.3,
+   "robots_lost": 0,
+   "duration_s": 53.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 7.0,
+   "first_pass_hole_m2": 7.0,
+   "n_ice_events": 2,
+   "min_sep_m": 0.954
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 429,
+   "located": true,
+   "t_located_s": 18.1,
+   "assembled": true,
+   "t_assembled_s": 21.7,
+   "robots_lost": 0,
+   "duration_s": 21.7,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 17.31,
+   "first_pass_hole_m2": 17.31,
+   "n_ice_events": 1,
+   "min_sep_m": 1.182
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 430,
+   "located": true,
+   "t_located_s": 17.0,
+   "assembled": true,
+   "t_assembled_s": 22.4,
+   "robots_lost": 0,
+   "duration_s": 22.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 31.75,
+   "first_pass_hole_m2": 31.75,
+   "n_ice_events": 1,
+   "min_sep_m": 1.147
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 431,
+   "located": true,
+   "t_located_s": 36.8,
+   "assembled": true,
+   "t_assembled_s": 45.2,
+   "robots_lost": 0,
+   "duration_s": 45.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 16.62,
+   "first_pass_hole_m2": 16.62,
+   "n_ice_events": 2,
+   "min_sep_m": 0.969
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 432,
+   "located": true,
+   "t_located_s": 38.8,
+   "assembled": true,
+   "t_assembled_s": 55.6,
+   "robots_lost": 0,
+   "duration_s": 55.6,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.81,
+   "first_pass_hole_m2": 11.81,
+   "n_ice_events": 2,
+   "min_sep_m": 0.8
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 433,
+   "located": true,
+   "t_located_s": 25.3,
+   "assembled": true,
+   "t_assembled_s": 36.3,
+   "robots_lost": 0,
+   "duration_s": 36.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.62,
+   "first_pass_hole_m2": 11.62,
+   "n_ice_events": 0,
+   "min_sep_m": 1.121
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 434,
+   "located": true,
+   "t_located_s": 39.0,
+   "assembled": true,
+   "t_assembled_s": 43.9,
+   "robots_lost": 0,
+   "duration_s": 43.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.31,
+   "first_pass_hole_m2": 11.31,
+   "n_ice_events": 1,
+   "min_sep_m": 1.099
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 435,
+   "located": true,
+   "t_located_s": 46.2,
+   "assembled": true,
+   "t_assembled_s": 55.5,
+   "robots_lost": 0,
+   "duration_s": 55.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.31,
+   "first_pass_hole_m2": 0.31,
+   "n_ice_events": 2,
+   "min_sep_m": 1.197
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 436,
+   "located": true,
+   "t_located_s": 31.2,
+   "assembled": true,
+   "t_assembled_s": 39.4,
+   "robots_lost": 0,
+   "duration_s": 39.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 24.38,
+   "first_pass_hole_m2": 24.38,
+   "n_ice_events": 1,
+   "min_sep_m": 0.852
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 437,
+   "located": true,
+   "t_located_s": 15.6,
+   "assembled": true,
+   "t_assembled_s": 25.4,
+   "robots_lost": 0,
+   "duration_s": 25.4,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 27.44,
+   "first_pass_hole_m2": 27.44,
+   "n_ice_events": 1,
+   "min_sep_m": 0.986
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 438,
+   "located": true,
+   "t_located_s": 26.3,
+   "assembled": true,
+   "t_assembled_s": 30.8,
+   "robots_lost": 0,
+   "duration_s": 30.8,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 19.62,
+   "first_pass_hole_m2": 19.62,
+   "n_ice_events": 1,
+   "min_sep_m": 0.972
+  },
+  {
+   "cell": "b",
+   "arm": "base",
+   "seed": 439,
+   "located": true,
+   "t_located_s": 43.2,
+   "assembled": true,
+   "t_assembled_s": 61.3,
+   "robots_lost": 0,
+   "duration_s": 61.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 2.38,
+   "first_pass_hole_m2": 2.38,
+   "n_ice_events": 3,
+   "min_sep_m": 0.384
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 420,
+   "located": true,
+   "t_located_s": 27.7,
+   "assembled": true,
+   "t_assembled_s": 39.2,
+   "robots_lost": 0,
+   "duration_s": 39.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 5.31,
+   "first_pass_hole_m2": 5.31,
+   "n_ice_events": 1,
+   "min_sep_m": 1.169
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 421,
+   "located": true,
+   "t_located_s": 20.9,
+   "assembled": true,
+   "t_assembled_s": 29.2,
+   "robots_lost": 0,
+   "duration_s": 29.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 12.38,
+   "first_pass_hole_m2": 12.38,
+   "n_ice_events": 1,
+   "min_sep_m": 0.802
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 422,
+   "located": true,
+   "t_located_s": 34.5,
+   "assembled": true,
+   "t_assembled_s": 58.8,
+   "robots_lost": 0,
+   "duration_s": 58.8,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 6.06,
+   "first_pass_hole_m2": 6.06,
+   "n_ice_events": 4,
+   "min_sep_m": 0.743
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 423,
+   "located": true,
+   "t_located_s": 25.7,
+   "assembled": true,
+   "t_assembled_s": 34.8,
+   "robots_lost": 0,
+   "duration_s": 34.8,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.81,
+   "first_pass_hole_m2": 0.81,
+   "n_ice_events": 0,
+   "min_sep_m": 1.151
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 424,
+   "located": true,
+   "t_located_s": 18.4,
+   "assembled": true,
+   "t_assembled_s": 25.5,
+   "robots_lost": 0,
+   "duration_s": 25.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 19.12,
+   "first_pass_hole_m2": 19.12,
+   "n_ice_events": 1,
+   "min_sep_m": 1.135
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 425,
+   "located": true,
+   "t_located_s": 32.4,
+   "assembled": true,
+   "t_assembled_s": 53.9,
+   "robots_lost": 0,
+   "duration_s": 53.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 0.371
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 426,
+   "located": true,
+   "t_located_s": 39.0,
+   "assembled": true,
+   "t_assembled_s": 55.9,
+   "robots_lost": 0,
+   "duration_s": 55.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 0.19,
+   "first_pass_hole_m2": 0.19,
+   "n_ice_events": 4,
+   "min_sep_m": 1.213
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 427,
+   "located": true,
+   "t_located_s": 21.5,
+   "assembled": true,
+   "t_assembled_s": 30.5,
+   "robots_lost": 0,
+   "duration_s": 30.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 24.94,
+   "first_pass_hole_m2": 24.94,
+   "n_ice_events": 2,
+   "min_sep_m": 0.936
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 428,
+   "located": true,
+   "t_located_s": 28.1,
+   "assembled": true,
+   "t_assembled_s": 41.7,
+   "robots_lost": 0,
+   "duration_s": 41.7,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 6.88,
+   "first_pass_hole_m2": 6.88,
+   "n_ice_events": 2,
+   "min_sep_m": 1.128
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 429,
+   "located": true,
+   "t_located_s": 17.5,
+   "assembled": true,
+   "t_assembled_s": 21.2,
+   "robots_lost": 0,
+   "duration_s": 21.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 17.62,
+   "first_pass_hole_m2": 17.62,
+   "n_ice_events": 1,
+   "min_sep_m": 1.19
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 430,
+   "located": true,
+   "t_located_s": 16.0,
+   "assembled": true,
+   "t_assembled_s": 21.9,
+   "robots_lost": 0,
+   "duration_s": 21.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 31.94,
+   "first_pass_hole_m2": 31.94,
+   "n_ice_events": 1,
+   "min_sep_m": 1.121
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 431,
+   "located": true,
+   "t_located_s": 25.2,
+   "assembled": true,
+   "t_assembled_s": 33.3,
+   "robots_lost": 0,
+   "duration_s": 33.3,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 16.88,
+   "first_pass_hole_m2": 16.88,
+   "n_ice_events": 1,
+   "min_sep_m": 0.992
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 432,
+   "located": true,
+   "t_located_s": 26.1,
+   "assembled": true,
+   "t_assembled_s": 43.6,
+   "robots_lost": 0,
+   "duration_s": 43.6,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 14.88,
+   "first_pass_hole_m2": 14.88,
+   "n_ice_events": 2,
+   "min_sep_m": 0.761
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 433,
+   "located": true,
+   "t_located_s": 24.4,
+   "assembled": true,
+   "t_assembled_s": 35.5,
+   "robots_lost": 0,
+   "duration_s": 35.5,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.62,
+   "first_pass_hole_m2": 11.62,
+   "n_ice_events": 0,
+   "min_sep_m": 1.136
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 434,
+   "located": true,
+   "t_located_s": 26.9,
+   "assembled": true,
+   "t_assembled_s": 32.2,
+   "robots_lost": 0,
+   "duration_s": 32.2,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 11.31,
+   "first_pass_hole_m2": 11.31,
+   "n_ice_events": 1,
+   "min_sep_m": 1.08
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 435,
+   "located": true,
+   "t_located_s": 31.9,
+   "assembled": true,
+   "t_assembled_s": 53.1,
+   "robots_lost": 1,
+   "duration_s": 53.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 13.5,
+   "first_pass_hole_m2": 13.5,
+   "n_ice_events": 3,
+   "min_sep_m": 1.125
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 436,
+   "located": true,
+   "t_located_s": 20.3,
+   "assembled": true,
+   "t_assembled_s": 34.1,
+   "robots_lost": 1,
+   "duration_s": 34.1,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 23.81,
+   "first_pass_hole_m2": 23.81,
+   "n_ice_events": 1,
+   "min_sep_m": 0.987
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 437,
+   "located": true,
+   "t_located_s": 15.1,
+   "assembled": true,
+   "t_assembled_s": 24.8,
+   "robots_lost": 0,
+   "duration_s": 24.8,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 27.75,
+   "first_pass_hole_m2": 27.75,
+   "n_ice_events": 1,
+   "min_sep_m": 1.073
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 438,
+   "located": true,
+   "t_located_s": 25.4,
+   "assembled": true,
+   "t_assembled_s": 29.9,
+   "robots_lost": 0,
+   "duration_s": 29.9,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 19.75,
+   "first_pass_hole_m2": 19.75,
+   "n_ice_events": 1,
+   "min_sep_m": 0.959
+  },
+  {
+   "cell": "b",
+   "arm": "new",
+   "seed": 439,
+   "located": true,
+   "t_located_s": 30.4,
+   "assembled": true,
+   "t_assembled_s": 41.0,
+   "robots_lost": 0,
+   "duration_s": 41.0,
+   "t_far_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "t_p2_s": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "never_m2": 1.44,
+   "first_pass_hole_m2": 1.44,
+   "n_ice_events": 2,
+   "min_sep_m": 1.089
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 420,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 91.7,
+   "t_far_s": [
+    65.18,
+    65.18,
+    65.16,
+    65.18
+   ],
+   "t_p2_s": [
+    65.18,
+    65.18,
+    65.16,
+    65.18
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 2,
+   "min_sep_m": 0.734
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 421,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 81.8,
+   "t_far_s": [
+    67.3,
+    68.56,
+    67.96,
+    null
+   ],
+   "t_p2_s": [
+    68.26,
+    68.56,
+    68.26,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.811
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 422,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    88.94,
+    88.72,
+    88.38,
+    88.24
+   ],
+   "t_p2_s": [
+    88.94,
+    88.84,
+    88.84,
+    88.84
+   ],
+   "never_m2": 2.38,
+   "first_pass_hole_m2": 3.56,
+   "n_ice_events": 4,
+   "min_sep_m": 1.275
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 423,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 84.9,
+   "t_far_s": [
+    74.76,
+    76.42,
+    79.1,
+    70.64
+   ],
+   "t_p2_s": [
+    76.7,
+    76.7,
+    79.1,
+    76.66
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.041
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 424,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    86.12,
+    93.24,
+    81.96,
+    81.44
+   ],
+   "t_p2_s": [
+    88.08,
+    93.24,
+    87.98,
+    88.34
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 4,
+   "min_sep_m": 1.595
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 425,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 86.1,
+   "t_far_s": [
+    62.38,
+    63.3,
+    81.46,
+    62.36
+   ],
+   "t_p2_s": [
+    68.4,
+    68.44,
+    81.46,
+    68.38
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.19,
+   "n_ice_events": 2,
+   "min_sep_m": 0.631
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 426,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    82.46,
+    null,
+    null,
+    82.46
+   ],
+   "t_p2_s": [
+    88.48,
+    null,
+    null,
+    88.48
+   ],
+   "never_m2": 1.19,
+   "first_pass_hole_m2": 6.25,
+   "n_ice_events": 4,
+   "min_sep_m": 0.524
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 427,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 90.3,
+   "t_far_s": [
+    67.1,
+    67.1,
+    67.08,
+    67.08
+   ],
+   "t_p2_s": [
+    67.1,
+    67.1,
+    67.1,
+    67.08
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.12,
+   "n_ice_events": 3,
+   "min_sep_m": 0.75
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 428,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    90.52,
+    89.02,
+    89.04,
+    89.04
+   ],
+   "t_p2_s": [
+    90.52,
+    90.44,
+    90.44,
+    90.44
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.626
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 429,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    75.26,
+    74.3,
+    74.3,
+    74.3
+   ],
+   "t_p2_s": [
+    75.26,
+    75.24,
+    75.24,
+    75.24
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 2,
+   "min_sep_m": 1.343
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 430,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 88.5,
+   "t_far_s": [
+    54.74,
+    54.74,
+    54.74,
+    null
+   ],
+   "t_p2_s": [
+    54.74,
+    54.74,
+    54.74,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 2,
+   "min_sep_m": 1.763
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 431,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 70.4,
+   "t_far_s": [
+    67.32,
+    67.32,
+    67.34,
+    67.32
+   ],
+   "t_p2_s": [
+    67.32,
+    67.32,
+    67.34,
+    67.32
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 2.968
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 432,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    85.86,
+    85.86,
+    85.92,
+    87.08
+   ],
+   "t_p2_s": [
+    87.1,
+    87.1,
+    87.1,
+    87.08
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.326
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 433,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 56.5,
+   "t_far_s": [
+    53.5,
+    53.5,
+    53.5,
+    53.5
+   ],
+   "t_p2_s": [
+    53.5,
+    53.5,
+    53.5,
+    53.5
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 0,
+   "min_sep_m": 2.979
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 434,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    77.8,
+    84.88,
+    84.82,
+    77.74
+   ],
+   "t_p2_s": [
+    83.82,
+    84.88,
+    84.82,
+    83.76
+   ],
+   "never_m2": 0.56,
+   "first_pass_hole_m2": 1.0,
+   "n_ice_events": 4,
+   "min_sep_m": 1.336
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 435,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    70.26,
+    70.26,
+    70.26,
+    70.26
+   ],
+   "t_p2_s": [
+    70.28,
+    70.28,
+    70.26,
+    70.28
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.848
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 436,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 100.0,
+   "t_far_s": [
+    70.88,
+    70.82,
+    null,
+    71.14
+   ],
+   "t_p2_s": [
+    71.1,
+    71.1,
+    null,
+    71.14
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.5,
+   "n_ice_events": 3,
+   "min_sep_m": 2.414
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 437,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 93.9,
+   "t_far_s": [
+    67.02,
+    67.02,
+    67.02,
+    67.04
+   ],
+   "t_p2_s": [
+    67.02,
+    67.04,
+    67.04,
+    67.04
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.435
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 438,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 56.6,
+   "t_far_s": [
+    53.52,
+    53.52,
+    53.54,
+    53.54
+   ],
+   "t_p2_s": [
+    53.52,
+    53.52,
+    53.54,
+    53.54
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 0,
+   "min_sep_m": 2.974
+  },
+  {
+   "cell": "c",
+   "arm": "base",
+   "seed": 439,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 98.3,
+   "t_far_s": [
+    63.78,
+    63.78,
+    83.46,
+    63.78
+   ],
+   "t_p2_s": [
+    69.8,
+    69.8,
+    83.46,
+    69.8
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.914
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 420,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 92.7,
+   "t_far_s": [
+    50.98,
+    89.68,
+    50.88,
+    51.0
+   ],
+   "t_p2_s": [
+    57.0,
+    89.68,
+    56.9,
+    57.02
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.764
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 421,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 67.4,
+   "t_far_s": [
+    50.96,
+    51.0,
+    50.92,
+    64.34
+   ],
+   "t_p2_s": [
+    56.98,
+    57.02,
+    56.94,
+    64.34
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 2.099
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 422,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 100.0,
+   "t_far_s": [
+    59.22,
+    88.9,
+    null,
+    64.54
+   ],
+   "t_p2_s": [
+    65.24,
+    88.9,
+    null,
+    65.44
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 19.44,
+   "n_ice_events": 4,
+   "min_sep_m": 1.3
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 423,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 78.1,
+   "t_far_s": [
+    69.98,
+    74.22,
+    74.5,
+    51.06
+   ],
+   "t_p2_s": [
+    69.98,
+    74.22,
+    74.5,
+    57.08
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.233
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 424,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    69.6,
+    83.1,
+    73.24,
+    51.0
+   ],
+   "t_p2_s": [
+    69.6,
+    83.1,
+    73.24,
+    57.02
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 4,
+   "min_sep_m": 0.455
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 425,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 69.2,
+   "t_far_s": [
+    51.04,
+    51.02,
+    66.18,
+    50.98
+   ],
+   "t_p2_s": [
+    57.06,
+    57.04,
+    66.18,
+    57.0
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 1,
+   "min_sep_m": 1.307
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 426,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 86.1,
+   "t_far_s": [
+    51.0,
+    63.92,
+    67.14,
+    63.98
+   ],
+   "t_p2_s": [
+    57.28,
+    63.92,
+    67.14,
+    63.98
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.81
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 427,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 84.9,
+   "t_far_s": [
+    65.54,
+    65.28,
+    50.98,
+    50.98
+   ],
+   "t_p2_s": [
+    65.54,
+    65.28,
+    57.0,
+    57.0
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.19,
+   "n_ice_events": 2,
+   "min_sep_m": 0.735
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 428,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 98.5,
+   "t_far_s": [
+    81.26,
+    51.0,
+    63.86,
+    50.98
+   ],
+   "t_p2_s": [
+    81.26,
+    57.94,
+    63.86,
+    57.36
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.824
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 429,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    97.88,
+    51.0,
+    50.98,
+    50.98
+   ],
+   "t_p2_s": [
+    97.88,
+    57.02,
+    57.0,
+    57.0
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 1.541
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 430,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 85.2,
+   "t_far_s": [
+    52.72,
+    52.72,
+    53.02,
+    null
+   ],
+   "t_p2_s": [
+    52.88,
+    52.88,
+    53.02,
+    null
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 2,
+   "min_sep_m": 1.697
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 431,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 87.9,
+   "t_far_s": [
+    65.76,
+    50.98,
+    51.0,
+    50.94
+   ],
+   "t_p2_s": [
+    65.76,
+    57.0,
+    57.02,
+    56.96
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 2,
+   "min_sep_m": 0.96
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 432,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    50.98,
+    50.98,
+    64.04,
+    83.72
+   ],
+   "t_p2_s": [
+    58.28,
+    57.0,
+    64.04,
+    83.72
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.626
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 433,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 54.1,
+   "t_far_s": [
+    51.04,
+    51.0,
+    50.98,
+    51.0
+   ],
+   "t_p2_s": [
+    51.04,
+    51.04,
+    51.04,
+    51.04
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 0,
+   "min_sep_m": 2.979
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 434,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    74.54,
+    50.96,
+    84.78,
+    51.0
+   ],
+   "t_p2_s": [
+    74.54,
+    56.98,
+    84.78,
+    57.02
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.06,
+   "n_ice_events": 6,
+   "min_sep_m": 1.542
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 435,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 98.2,
+   "t_far_s": [
+    65.86,
+    51.02,
+    63.8,
+    51.04
+   ],
+   "t_p2_s": [
+    65.86,
+    57.04,
+    63.8,
+    57.06
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 4,
+   "min_sep_m": 1.63
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 436,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 1,
+   "duration_s": 100.0,
+   "t_far_s": [
+    64.32,
+    51.76,
+    null,
+    83.9
+   ],
+   "t_p2_s": [
+    64.32,
+    57.78,
+    null,
+    83.9
+   ],
+   "never_m2": 0.44,
+   "first_pass_hole_m2": 0.44,
+   "n_ice_events": 4,
+   "min_sep_m": 0.754
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 437,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 2,
+   "duration_s": 89.4,
+   "t_far_s": [
+    51.0,
+    51.04,
+    null,
+    63.98
+   ],
+   "t_p2_s": [
+    57.02,
+    57.06,
+    null,
+    63.98
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 5,
+   "min_sep_m": 2.709
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 438,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 54.0,
+   "t_far_s": [
+    50.96,
+    51.02,
+    50.94,
+    51.02
+   ],
+   "t_p2_s": [
+    50.96,
+    51.02,
+    50.94,
+    51.02
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 0,
+   "min_sep_m": 2.986
+  },
+  {
+   "cell": "c",
+   "arm": "new",
+   "seed": 439,
+   "located": false,
+   "t_located_s": null,
+   "assembled": false,
+   "t_assembled_s": null,
+   "robots_lost": 0,
+   "duration_s": 100.0,
+   "t_far_s": [
+    51.02,
+    50.98,
+    97.18,
+    50.92
+   ],
+   "t_p2_s": [
+    57.04,
+    57.0,
+    97.18,
+    56.94
+   ],
+   "never_m2": 0.0,
+   "first_pass_hole_m2": 0.0,
+   "n_ice_events": 3,
+   "min_sep_m": 0.641
+  }
+ ]
+}

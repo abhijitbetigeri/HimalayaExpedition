@@ -45,9 +45,12 @@ they all apply the same deterministic rule to the same shared roster.
 
 **What coordination consists of:**
 
-- Lanes are an equal split of the field among robots level with the front, left
-  to right. When one goes down, or falls more than 3 m behind, the rest close up.
-- The line stays abreast: whoever is ahead of the pack slows down.
+- Lanes are an equal split of the field among the robots still standing, left
+  to right. When one goes down the rest close up. One that falls behind keeps
+  its lane and finishes it late.
+- Robots sweeping level with each other stay abreast: whoever is ahead slows
+  down. Nobody waits for a robot more than half a metre behind or one backing
+  off ice ("Where the first pass loses time").
 - A hazard one robot finds is routed around by all of them.
 - On a signal, the robot with the shortest range pinpoints. The others each claim
   one of twelve dig slots around it and keep the claim; a taken slot blocks its
@@ -207,13 +210,44 @@ shown so the gap between used and fresh is visible.
 
 ## How much radio, and how many robots
 
-Two studies by a separate agent (`fleet_comms.py`), 324 missions on a frozen
-copy of the planner commit, seeds 40-51, twelve per cell, the same seeds in
-every cell. `LossyBus` drops each message to each receiver independently with
-probability p, or delivers only within a range. Twelve seeds is few: read
-differences of one mission as nothing.
+Two studies (`fleet_comms.py`). `LossyBus` drops each message to each receiver
+independently with probability p, or delivers only within a range. They have
+been run twice, and the tables below show both:
+
+- **Seeds 460-479, commit ed9062e, twenty missions per cell, 260 missions.**
+  This is the run to read. The seeds were fresh and nothing was tuned on them.
+  It is from just before the change in "Where the first pass loses time".
+- **Seeds 40-51, commit 928f08f, twelve per cell.** The first run, on the code
+  as it was before relaying, the longer roster memory, the second pass and the
+  far-end lane rule. Kept because the fixes were found with it.
 
 <!-- BEGIN GENERATED (newton_track/report.py, studies section) -->
+
+### Radio study (4 robots, slip reflex on, seeds 460-479, commit ed9062e)
+
+Medians are over the missions that assembled.
+
+| cell | located | assembled | robots lost per mission | median s to assemble | sweep time in the wrong lane |
+|---|---|---|---|---|---|
+| loss 0 | 20/20 | 20/20 | 0.05 | 47.9 | 0 % |
+| loss 0.5 | 20/20 | 20/20 | 0.05 | 49.2 | 0 % |
+| loss 0.8 | 20/20 | 20/20 | 0.15 | 50.5 | 2 % |
+| loss 0.95 | 20/20 | 20/20 | 0.05 | 43.2 | 23 % |
+| range 5 m | 20/20 | 20/20 | 0.00 | 47.9 | 1 % |
+| range 3 m | 20/20 | 19/20 | 0.10 | 47.7 | 33 % |
+| independent | 20/20 | 0/20 | 0.15 | - | - |
+
+### Team size (seeds 460-479, commit ed9062e)
+
+| cell | located | assembled | robots lost per mission | median s to assemble | robot-metres walked |
+|---|---|---|---|---|---|
+| n=3 coordinated | 20/20 | 19/20 | 0.05 | 54.5 | 44 |
+| n=4 coordinated | 20/20 | 20/20 | 0.05 | 47.9 | 54 |
+| n=5 coordinated | 20/20 | 20/20 | 0.15 | 43.4 | 62 |
+| n=6 coordinated | 20/20 | 20/20 | 0.15 | 42.0 | 72 |
+| n=4 coordinated, no reflex | 20/20 | 12/20 | 1.30 | 34.4 | 42 |
+| n=6 coordinated, no reflex | 20/20 | 18/20 | 1.70 | 31.7 | 61 |
+| n=4 independent | 20/20 | 0/20 | 0.15 | - | 60 |
 
 ### Radio study (4 robots, slip reflex on, seeds 40-51, commit 928f08f)
 
@@ -260,6 +294,73 @@ Candidate agent changes, same seeds and radio:
 | n=4 independent | 12/12 | 0/12 | 0.08 | - | 62 |
 
 <!-- END GENERATED -->
+
+**What the current code does (seeds 460-479).** Comparisons are paired on the
+same seeds.
+
+- **A bad radio no longer breaks the team.** 20/20 assembled at every loss rate
+  up to 95 %, and 19/20 on a 3 m radio. On the first run 95 % loss found the
+  beacon 8 times in 12 and a 3 m radio assembled 5 in 12.
+- **That is the code, not the seeds.** The six coordinated radio cells were
+  also rerun on the old seeds 40-51: the 3 m radio goes 5/12 to 12/12 (7 gained,
+  none lost, p = 0.016) and 95 % loss 8/12 to 12/12 (p = 0.125).
+- **80 % loss costs time, not missions**: 2.4 s later at the median, slower on
+  16 of 20 seeds (p = 0.012).
+- **95 % loss is faster than 80 %**, on 16 of 20 seeds, median 4.5 s
+  (p = 0.012). The likely reason, not tested: with so few fresh positions to
+  pace against, robots stop waiting for each other. The radio-off team hears
+  its first signal 8.7 s sooner than the clean-radio team on 20 of 20.
+- **A 5 m radio cannot be told from a clean one.**
+- **A 3 m radio costs one mission in twenty** (seed 476; p = 1.0). A robot fell
+  in the reflex back-out, and a second, out of earshot at the far end, went on
+  a second pass away from the beacon and heard the news at 97.9 s.
+- **Robots still walk in the wrong lane on the worst radios**: 23 % of sweep
+  time at 95 % loss and 33 % at 3 m, down from 88 % and 77 %.
+- **Dig-position conflicts** over 1 s: 3 of 20 missions at 80 % loss, 15 of 20
+  at 95 %, 2 of 20 at 3 m. None ended with two robots parked on one position
+  and no dig team was lost to one.
+- **More robots are faster, not more reliable.** Against four: three are 6.5 s
+  slower (15 of 19, p = 0.019), five 3.1 s faster (15 of 20, p = 0.041), six
+  5.0 s faster (18 of 20, p < 0.001). The gain is after the beacon is located:
+  8.1, 4.9 and 3.5 s from located to assembled for four, five and six.
+- **Spare robots do not change how many are lost**: 1, 3 and 3 in twenty
+  missions for four, five and six (p = 0.63).
+- **The reflex is what matters at four robots.** Without it four lose 8 dig
+  teams in 20 and gain none (p = 0.008), and 26 robots against 1.
+- **The time and distance columns differ between the two runs because the
+  seeds differ.** On seeds 40-51 the current code assembles at a median 26.0 s
+  against 25.5 s then. The fresh seeds have later finds.
+- **Every failure, by cause**: no failure was dig-position trouble and none was
+  an unlocated beacon. Three robots, seed 471: one fell at 12 s and there is no
+  spare. Six robots without the reflex, two seeds: four of six lost on ice.
+  Four without the reflex, eight seeds: two or three lost.
+- **The "wrong lane" measure was itself wrong** once any robot had parked at
+  the far end, and is fixed: on a clean radio with the beacon out of reach it
+  read 3.25 % where the truth is 0.26 % (twelve missions). On ordinary missions
+  the two read the same.
+- **Three study variants had drifted** from the agent they modify and were
+  repaired (`+memory`, `+steady`, a name clash in `+patient`). `+relay` is
+  superseded by the agent's own relaying and now measures a fault of its own;
+  its docstring says so. The candidate table was not rerun.
+
+Faults in the mission code seen during this run, one mission each, **not
+fixed**:
+
+- A helper that parks and then becomes the pinpointing robot 0.14 s later
+  keeps a stale "holding" flag and stops 0.6 m from the burial point instead
+  of 0.5 (six robots, seed 478).
+- The pinpointing role flaps between two robots both in range: six flips in
+  3.5 s (six robots, seed 468).
+- A lower-numbered robot can tailgate a higher-numbered one, since robots
+  only give way to lower numbers: two sweepers in file 0.34 to 0.45 m apart
+  for 11.5 s (seed 476). Nobody fell.
+- A helper walked 0.6 m past the far edge of the field going round mapped ice
+  (80 % loss, seed 468).
+- The full-ring rule for teams of five and six fired once, for 0.12 s, and was
+  harmless. The case it was written for never arose, because a mission ends
+  once three robots are in place.
+
+**What the first run found (seeds 40-51, older code).**
 
 **Radio.**
 
@@ -845,6 +946,101 @@ per row, the same seeds in each. Rows are in `results/fleet_realistic.json`.
   ran (ice met while turning). **Not fixed.**
 - **Flush ice at the default speed is as bad as before**: 21 robots lost and 7
   dig teams, on a third seed set.
+
+## Where the first pass loses time
+
+Walking the 14 m field once is a 51 s walk at 0.35 m/s commanded and 34 s at
+0.5. The team was taking 74 s and 53 s. An agent put every tick of every robot
+into one category, so the terms add up to the gap exactly. Rows are in
+`results/fleet_first_pass.json`.
+
+Before any change, beacon out of reach so the whole field is walked, seeds
+100-119, 20 missions and 80 robot-passes per column, mean seconds lost per
+robot:
+
+| Where the time goes | Flush ice, 0.35 m/s | Raised ice, 0.5 m/s |
+|---|---|---|
+| First pass, actual / clean walk | 74.3 / 50.5 | 53.4 / 33.8 |
+| Waiting for a teammate behind | 14.0 (59 %) | 12.2 (61 %) |
+| Line abreast, stale heartbeats | 1.7 (7 %) | 1.0 (5 %) |
+| Reflex brake, back-out, settle | 3.3 (14 %) | 3.1 (16 %) |
+| Turning on the spot | 0.8 (3 %) | 0.9 (4 %) |
+| Detour round mapped ice | 3.6 (15 %) | 2.4 (12 %) |
+| Other | 0.5 (2 %) | 0.4 (2 %) |
+
+- **Three fifths of the lost time was waiting.** A robot that never met ice
+  took 71.1 s over a 51.0 s walk, and 18.1 s of that was walking slowly so a
+  teammate that had met ice could catch up, most of it at the 0.15 m/s floor.
+- **The waiting helped nobody.** The robot behind was already walking flat
+  out.
+- **Robots that are not held up need no rule to stay abreast.** Four walking
+  alone reach the far end within 0.1 s of each other.
+- **Stale heartbeats cost 4 % of speed all the way.** Teammates' positions are
+  a heartbeat old, so four robots exactly abreast each read themselves 2 to
+  3 cm ahead and all four slowed down.
+- **The "3 m behind" rule flickered.** On seed 102 one robot's lane moved 2.7 m
+  and back eight times in 12 s and it never reached the far end.
+- **One ice event costs the robot itself 14 s** (reflex 6, turning 1.5, detour
+  6.5) and used to cost its teammates another 25 robot-seconds of waiting.
+
+Three changes: a sweeper keeps pace only with teammates sweeping within 0.5 m
+behind it or ahead; a robot that falls behind keeps its lane, and the line
+closes up only when a robot goes down; and 5 cm of slack before a robot counts
+itself ahead. Speeds are untouched.
+
+Fresh seeds 420-439, n = 20 per cell, reflex on, clean radio, before and after
+on the same seeds, scored once:
+
+| | Flush ice, 0.35 m/s | Raised ice, 0.5 m/s |
+|---|---|---|
+| Located | 20 to 20 | 20 to 20 |
+| Assembled | 19 to 20 | 20 to 20 |
+| Robots lost | 2 to 3 | 1 to 2 |
+| Median s to locate | 43.0 to 35.5 | 32.6 to 25.5 |
+| Median s to assemble | 52.7 to 49.5 | 41.6 to 34.5 |
+| Located sooner, paired | 20 of 20, median 6.2 s, p < 0.0001 | 20 of 20, median 8.0 s, p < 0.0001 |
+| Assembled sooner, paired | 18 of 19, mean 5.7 s, p = 0.0001 | 19 of 20, mean 6.5 s, p < 0.0001 |
+
+With the beacon out of reach on flush ice at 0.35 m/s, same seeds: the first
+robot reaches the far end at a median 51.0 s (was 68.8 s, sooner on 20 of 20),
+the second pass starts at 57.0 s (was 70.0 s, sooner on 20 of 20), and no
+standing robot failed to reach the far end (was 2).
+
+- **A robot that never meets ice now takes 51.0 s**, the clean walk.
+- **Checked on the merged code against the commit before it**, seeds 200-219
+  and 20-39, reflex and radio on, default setup: 40/40 assembled in both, 2
+  and 3 robots lost, located sooner on 37 of 40 and assembled sooner on 35 of
+  40 (two missions about 11 s later). The slowest dig team stands at 66.6 s,
+  where seeds 30 and 214 used to finish near 90 s.
+- **The beacon is found sooner on every fresh seed**, both setups.
+- **Less than half of that reaches the dig.** Median gain is 6 to 8 s on
+  locating and 2 to 3 s on assembling: helpers are more spread out, and when
+  the beacon is in the late robot's lane the others must walk back. One fresh
+  seed assembles 8.6 s later.
+- **Robots lost went up by one in every fresh cell** (7 to 10 over the three,
+  two of which share seeds) and down on the development seeds (10 to 7), so 17
+  and 17 over all seven cells. No test here separates them. There is a real
+  mechanism: a quarter of ice encounters used to happen while crawling behind
+  the line, and all of them are now at full pace. The agent's estimate is under
+  one robot per 60 missions.
+- **One lane trade left a large hole** (seed 422, beacon out of reach: 19.4 m2
+  unswept by the first pass, was 3.6). A robot behind went round ice, passed
+  inside the x of a teammate 10 m ahead, and the two traded lanes, because
+  lanes are ranked on current x. The second pass covered it. A fix that ranks
+  lanes by where a robot was first heard was tried after the score and not
+  adopted: it fixed 422 and sent a robot along the far line into a teammate's
+  space on 423. **Open.**
+- **The last robot up is no sooner** (mean 0.3 s): its time is its own ice.
+- **What is left of the gap is the reflex and the detour**, about 14 s per ice
+  event. The keep-out disc is 1.75 m and the path goes round it from a start
+  inside it.
+- **Every mission changes.** The default mission is no longer tick for tick
+  what it was. The tables under "Results" are from before this change (commit
+  37d659f) and are being rerun.
+- **Not tested with this change**: short or lossy radios, other team sizes,
+  and the radio study's agent variants, which still use the old 3 m rule.
+- **Seeds 420-439 are used up**; three of them were looked at for the lane
+  fix that was not adopted. The reserve 440-459 is untouched.
 
 ## The dig phase, checked for collisions
 

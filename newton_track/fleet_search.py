@@ -71,12 +71,12 @@ SENSE_RANGE = 2.0  # transceiver range. Lanes must be narrower than twice this
 # Walking speed, m/s commanded, everywhere a robot chooses its own pace: the
 # sweep, a helper converging on the dig, the second pass. `--sweep-speed` sets
 # it. 0.5 holds on the default ice, which stands 2 mm proud of the snow. On ice
-# flush with the snow it loses about a robot a mission, and 0.35 loses none:
-# in the reflex harness on flush ice at friction 0.08, square-on, falls with
-# the reflex on are 0 of 64 at 0.35, 2 of 64 at 0.38, 19 of 64 at 0.40 and 32
-# of 32 at 0.45. The price of 0.35 is a dig team about 16 s later and little of
-# the 100 s limit to spare, which is why it is not the default (FLEET.md,
-# "Flush ice, and how fast to sweep").
+# flush with the snow it loses about a robot a mission, and 0.35 about one
+# in ten missions: in the reflex harness on flush ice at friction 0.08,
+# square-on, falls with the reflex on are 0 of 64 at 0.35, 2 of 64 at 0.38,
+# 19 of 64 at 0.40 and 32 of 32 at 0.45. The price of 0.35 is a dig team
+# about 16 s later, which is why it is not the default (FLEET.md, "Flush
+# ice, and how fast to sweep").
 V_SWEEP = 0.5
 V_PINPOINT = 0.35  # the robot walking onto the beacon. Never faster than V_SWEEP
 # m/s commanded: a sweeper ahead of the line slows down to this and no further.
@@ -451,7 +451,24 @@ class _SearchGrid:
 N_SLOTS = 12  # dig positions around the burial point; neighbours of a taken slot stay empty
 RECLAIM = 1.0  # a helper on its way gives up its slot for a free one this much nearer
 SLOT_TAKEN = 0.55  # a dig position this close to where a parked robot stands is taken, whatever number that robot holds: two G1s 0.47 m apart touch hands
-STRAGGLER_GAP = 3.0  # a sweeper this far behind the front is not holding a lane
+STRAGGLER_GAP = 3.0  # not used by this agent any more (see `_in_line`); the radio study's variants in fleet_comms.py still read it
+# Keeping abreast. A sweeper slows down for teammates that are sweeping level
+# with it: no more than PACE_GAP (m) behind. One that is further back is not
+# waited for; it keeps its lane and walks it at full pace. The rule used to be
+# "slow down by 0.6 x how far I am ahead of the mean of the whole line", and a
+# robot stopped by ice dragged that mean back for the next half minute. On
+# flush ice at 0.35 m/s with the beacon out of reach (seeds 100-119) a robot
+# that never met ice took 71 s over a first pass that is a 51 s walk, and 18 s
+# of the difference went on walking slowly so that one that had met ice could
+# catch up, most of it at PACE_FLOOR. The robot behind gained nothing by it: it
+# was walking flat out. Robots that are not held up need no rule to stay
+# abreast: four walking alone reach the far end within 0.1 s of each other.
+PACE_GAP = 0.5
+# m: how far ahead of that mean a sweeper may read itself before it slows down.
+# Teammates' positions are a heartbeat old (0.12 s on average), so four robots
+# exactly abreast each read themselves 0.02 to 0.03 m ahead, and with no slack
+# all four walked 4 % slower than V_SWEEP for the whole sweep (1.9 s of 51).
+PACE_SLACK = 0.05
 
 
 class RobotAgent:
@@ -586,10 +603,24 @@ class RobotAgent:
         return {r: i for r, i in self.roster.items() if r not in self.lost and t - i["t"] <= ROSTER_AFTER}
 
     def _in_line(self, t: int, me) -> list:
-        """Sweepers level with the front, left to right. A robot more than
-        STRAGGLER_GAP behind (backing off ice, working round a hazard) is left
-        out, so the others close up over its lane instead of waiting for it:
-        on seed 8 they swept on in their old lanes and walked past the beacon.
+        """Every robot that holds a lane, left to right: the sweepers I can
+        hear, wherever they are, and the finished robots below.
+
+        A sweeper that has fallen behind (backing off ice, working round a
+        hazard) keeps its lane. It used to lose it once it was STRAGGLER_GAP
+        (3 m) behind the front: the others closed up over its lane, three
+        lanes 4 m apart with nothing to spare between them, while it walked
+        on straight ahead wherever it happened to be. The seams between such
+        lanes are where the first pass left holes (seeds 30 and 227 in
+        FLEET.md), and a robot hovering at the 3 m mark changed everyone's
+        lane each time it crossed it (flush ice at 0.35 m/s, beacon out of
+        reach, seed 102: one robot's lane target moved 2.7 m and back eight
+        times in 12 s, and it never reached the far end). With the
+        reflex a robot that falls behind is a robot that will finish its lane
+        some seconds late, so the lane is left to the robot it belongs to.
+        The others neither wait for it (`_line_y`) nor take its ground. If it
+        goes down the line closes up as it always did, and what it had not
+        reached by then is left for the second pass.
 
         A robot that has finished its first pass (`arrived`: heard parked at
         the far end, or on its second pass) keeps its lane in the split, at
@@ -605,15 +636,13 @@ class RobotAgent:
         for r, i in self._heard(t).items():
             if i["role"] in ("sweep", "backoff") and r not in self.arrived:
                 ys[r], xs[r] = i["y"], i["x"]
-        front = max(ys.values())
-        line = [r for r in ys if ys[r] >= front - STRAGGLER_GAP]
+        line = list(ys)
         ends = self.lane_end
         for r in self.arrived:
             if r not in ends and self.roster[r]["y"] >= FIELD[3] - 0.5:
                 ends[r] = self.roster[r]["x"]
-        if self.id in line:
-            xs.update(ends)
-            line += list(ends)
+        xs.update(ends)
+        line += list(ends)
         return sorted(line, key=lambda r: (xs[r], r))
 
     def _lane_x(self, t: int, me) -> float:
@@ -626,14 +655,20 @@ class RobotAgent:
         return x0 + (order.index(self.id) + 0.5) * (x1 - x0) / len(order)
 
     def _line_y(self, t: int, me) -> float:
+        """The y I keep pace with: the mean of mine and of the teammates that
+        are sweeping level with me, which is everyone ahead of me and anyone
+        up to PACE_GAP behind. A teammate in its slip reflex ("backoff") or
+        further back than that is not in it: slowing down for it does not
+        bring it up any sooner."""
         order = self._in_line(t, me)
         if self.id not in order:
-            return me[1]  # a straggler does not slow down for anyone
+            return me[1]
         heard = self._heard(t)
         # Remember a quiet teammate, but only keep pace with positions that are fresh.
         # A relayed position carries its true age (`_merge_news`), so one that
         # crossed two robots has that much less of its 1.5 s left.
-        ys = [me[1]] + [heard[r]["y"] for r in order if r != self.id and r not in self.arrived and t - heard[r]["t"] <= LOST_AFTER]
+        ys = [me[1]] + [heard[r]["y"] for r in order if r != self.id and r not in self.arrived and t - heard[r]["t"] <= LOST_AFTER
+                        and heard[r]["role"] == "sweep" and heard[r]["y"] >= me[1] - PACE_GAP]  # fmt: skip
         return float(np.mean(ys))
 
     def _slot_xy(self, k: int, centre) -> tuple[float, float]:
@@ -911,7 +946,7 @@ class RobotAgent:
             ahead_y = min(y1, ahead_y + 0.5)  # aim past mapped ice, never into it
         v = V_SWEEP
         if self.coordinated:
-            ahead = me[1] - self._line_y(t, me)
+            ahead = me[1] - self._line_y(t, me) - PACE_SLACK
             v = float(np.clip(V_SWEEP - 0.6 * ahead, PACE_FLOOR, V_SWEEP))
         return self._yield_to_others(t, me, self._go(me, (lane_x, ahead_y), v, 0.25)), out
 
