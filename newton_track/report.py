@@ -183,28 +183,32 @@ def _study_table(rows: list, cells: list, extra=None):
 
 
 def fleet_studies():
-    """Radio degradation and team size (fleet_comms.py). Seeds 40-51, 12 per cell."""
-    comms, scale = load("fleet_comms.json"), load("fleet_scale.json")
+    """Radio degradation and team size (fleet_comms.py): the current run first, then the first one."""
+    stock = {"loss 0", "loss 0.5", "loss 0.8", "loss 0.95", "range 5 m", "range 3 m", "independent"}
 
     def wrong_lane(g):
         sweep = sum(r.get("sweep_ticks") or 0 for r in g)
         return f"{100 * sum(r.get('lane_wrong_ticks') or 0 for r in g) / sweep:.0f} %" if sweep else "-"
 
-    if comms:
-        rows = comms["rows"]
-        print(f"### Radio study (4 robots, slip reflex on, seeds 40-51, commit {comms['commits'][0][:7]})\n")
-        print("Medians are over the missions that assembled.\n")
-        _study_table(rows, ["loss 0", "loss 0.5", "loss 0.8", "loss 0.95", "range 5 m", "range 3 m", "independent"],
-                     ("sweep time in the wrong lane", wrong_lane))
-        print("Candidate agent changes, same seeds and radio:\n")
-        stock = {"loss 0", "loss 0.5", "loss 0.8", "loss 0.95", "range 5 m", "range 3 m", "independent"}
-        _study_table(rows, [c for c in dict.fromkeys(r["cell"] for r in rows) if c not in stock],
-                     ("sweep time in the wrong lane", wrong_lane))
-    if scale:
-        rows = scale["rows"]
-        print(f"### Team size (seeds 40-51, commit {scale['commits'][0][:7]})\n")
-        _study_table(rows, list(dict.fromkeys(r["cell"] for r in rows)),
-                     ("robot-metres walked", lambda g: f"{st.mean(r['robot_metres'] for r in g):.0f}"))
+    for comms_file, scale_file in (("fleet_comms_460.json", "fleet_scale_460.json"), ("fleet_comms.json", "fleet_scale.json")):
+        comms, scale = load(comms_file), load(scale_file)
+        if comms:
+            rows = comms["rows"]
+            seeds = sorted({r["seed"] for r in rows})
+            print(f"### Radio study (4 robots, slip reflex on, seeds {seeds[0]}-{seeds[-1]}, commit {comms['commits'][0][:7]})\n")
+            print("Medians are over the missions that assembled.\n")
+            _study_table(rows, [c for c in ("loss 0", "loss 0.5", "loss 0.8", "loss 0.95", "range 5 m", "range 3 m", "independent")],
+                         ("sweep time in the wrong lane", wrong_lane))  # fmt: skip
+            extra = [c for c in dict.fromkeys(r["cell"] for r in rows) if c not in stock]
+            if extra:
+                print("Candidate agent changes, same seeds and radio:\n")
+                _study_table(rows, extra, ("sweep time in the wrong lane", wrong_lane))
+        if scale:
+            rows = scale["rows"]
+            seeds = sorted({r["seed"] for r in rows})
+            print(f"### Team size (seeds {seeds[0]}-{seeds[-1]}, commit {scale['commits'][0][:7]})\n")
+            _study_table(rows, list(dict.fromkeys(r["cell"] for r in rows)),
+                         ("robot-metres walked", lambda g: f"{st.mean(r['robot_metres'] for r in g):.0f}"))  # fmt: skip
 
 
 if __name__ == "__main__":

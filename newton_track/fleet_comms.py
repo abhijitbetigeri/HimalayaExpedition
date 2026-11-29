@@ -49,11 +49,14 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from fleet_search import (  # noqa: E402
+    ASSEMBLED_WITHIN,
     FIELD,
     HAZARD_RADIUS,
     HEARTBEAT,
     LOST_AFTER,
     N_SLOTS,
+    ROSTER_AFTER,
+    SLOT_TAKEN,
     STRAGGLER_GAP,
     TEAM_SIZE,
     Bus,
@@ -62,7 +65,9 @@ from fleet_search import (  # noqa: E402
 )
 from g1_newton import POLICY_HZ  # noqa: E402
 
-ONE_SHOT = ("DOWN", "HAZARD", "FOUND")  # sent once by the stock agent; SIGNAL and POSE repeat
+# Sent once by the stock agent; SIGNAL and POSE repeat. Since the agent relays (`RobotAgent.relay`), what
+# these three say also rides on every heartbeat, so "missed once" (`one_shots` below) no longer means "never heard".
+ONE_SHOT = ("DOWN", "HAZARD", "FOUND")
 WARMUP = 2 * HEARTBEAT  # ticks before every roster has had its first heartbeat
 FIRST_SEED = 40
 
@@ -164,7 +169,9 @@ class RepeatingAgent(RobotAgent):
 
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self.fell_at = None
+        # Not `fell_at`: RobotAgent now has that name and sets it inside super().step() on the tick of the
+        # fall, which made this class repeat DOWN and HAZARD on that same tick whenever it was a heartbeat tick.
+        self._fell = None
         self._hz_turn = 0
 
     def step(self, t, pose, down, reading, inbox, ice_event=None):
@@ -181,11 +188,11 @@ class RepeatingAgent(RobotAgent):
         cmd, out = super().step(t, pose, down, reading, kept, ice_event)
         beat = t % HEARTBEAT == self.id % HEARTBEAT
         if down:
-            if self.fell_at is None:
-                self.fell_at = (pose[0], pose[1])
+            if self._fell is None:
+                self._fell = (pose[0], pose[1])
             elif beat:
-                out.append({"type": "DOWN", "x": self.fell_at[0], "y": self.fell_at[1]})
-                out.append({"type": "HAZARD", "x": self.fell_at[0], "y": self.fell_at[1]})
+                out.append({"type": "DOWN", "x": self._fell[0], "y": self._fell[1]})
+                out.append({"type": "HAZARD", "x": self._fell[0], "y": self._fell[1]})
             return cmd, out
         for m in out:
             if m["type"] == "FOUND":
@@ -203,31 +210,27 @@ class RepeatingAgent(RobotAgent):
 class _LongRoster:
     """Silence alone does not drop a teammate for 10 s.
 
-    The stock agent forgets a teammate after 1.5 s without a heartbeat, which
-    is seven heartbeats in a row, and everything it shares hangs on that one
-    test (`_heard`): the lane split, the pace of the line, dig-slot claims,
+    The agent at 928f08f forgot a teammate after 1.5 s without a heartbeat,
+    which is seven heartbeats in a row, and everything it shares hangs on that
+    one test (`_heard`): the lane split, the pace of the line, dig-slot claims,
     who to walk round. At 80 % loss seven misses in a row happen a fifth of
-    the time.
-
-    The abreast rule (`_line_y`) keeps the stock 1.5 s: pacing against a
+    the time. The abreast rule (`_line_y`) kept the 1.5 s: pacing against a
     position that is several seconds old makes every robot think it is ahead.
+
+    Both halves were in `RobotAgent` by ab9f1c3 (`ROSTER_AFTER`, and
+    the freshness test in `_line_y`), so this class now overrides nothing. It
+    used to carry its own copies. The copy of `_line_y` did not know about
+    robots that have finished their first pass (`RobotAgent.arrived`) and
+    paced the line against teammates parked at the far end.
     """
 
-    ROSTER_AFTER = 10 * POLICY_HZ
-
-    def _heard(self, t: int) -> dict:
-        return {r: i for r, i in self.roster.items() if r not in self.lost and t - i["t"] <= self.ROSTER_AFTER}
-
-    def _line_y(self, t: int, me) -> float:
-        order = self._in_line(t, me)
-        if self.id not in order:
-            return me[1]
-        ys = [me[1]] + [self.roster[r]["y"] for r in order if r != self.id and t - self.roster[r]["t"] <= LOST_AFTER]
-        return float(np.mean(ys))
+    ROSTER_AFTER = ROSTER_AFTER  # RelayAgent reads it
 
 
 class LongMemoryAgent(_LongRoster, RobotAgent):
-    """The stock agent with the longer roster memory and nothing else: the smallest candidate."""
+    """The stock agent with the longer roster memory and nothing else: the smallest candidate.
+
+    On the current code that is `RobotAgent` with relaying switched off."""
 
     relay = False
 
@@ -263,14 +266,18 @@ class SteadyAgent(PatientAgent):
                 self.roster[k] = {"x": x0 + (k + 0.5) * (x1 - x0) / n, "y": y0 - 1.0, "role": "sweep", "slot": None, "t": 0}
 
     def _in_line(self, t: int, me) -> list:
-        ys = {self.id: me[1]}
-        xs = {self.id: me[0]}
-        for r, i in self._heard(t).items():
-            if i["role"] in ("sweep", "backoff"):
-                ys[r] = i["y"] if t - i["t"] <= LOST_AFTER else max(i["y"], me[1])
-                xs[r] = i["x"]
-        front = max(ys.values())
-        return sorted((r for r in ys if ys[r] >= front - STRAGGLER_GAP), key=lambda r: (xs[r], r))
+        """`RobotAgent._in_line` on a roster in which a quiet sweeper has kept pace with me.
+
+        Done on a view of the roster and not with a copy of the rule: the copy
+        that was here split the lanes among sweepers only, so it lost the rule
+        that a robot parked at the far end keeps its lane."""
+        mine = self.roster
+        self.roster = {r: {**i, "y": max(i["y"], me[1])} if i["role"] in ("sweep", "backoff") and t - i["t"] > LOST_AFTER else i
+                       for r, i in mine.items()}  # fmt: skip
+        try:
+            return super()._in_line(t, me)
+        finally:
+            self.roster = mine
 
 
 class RelayAgent(PatientAgent):
@@ -282,6 +289,18 @@ class RelayAgent(PatientAgent):
     sender's roster (with the age of each entry), the ids it knows are down,
     and the best beacon signal it has heard. News crosses the line hop by hop
     at 5 Hz as long as the chain of neighbours is connected.
+
+    SUPERSEDED, and not to be read as "relaying" on the current code. The
+    stock agent relays for itself now (`RobotAgent.relay`, which this class
+    leaves off) and carries more: hazards, the burial point, the search map,
+    and for each teammate `since`, `p2` and `claim`, which the second pass
+    runs on. The roster entries written here have none of those three, and an
+    entry relayed here is dated one tick too new, so on any radio it replaces
+    the first-hand entry it echoes. A teammate's claim and its "on my second
+    pass" flag are therefore visible only until the next relayed heartbeat.
+    Before the second pass existed that cost nothing ("loss 0 +relay" matched
+    "loss 0" mission for mission). The "+relay" cells in results/ are from
+    928f08f; a rerun on today's agent would measure this fault, not relaying.
     """
 
     def step(self, t, pose, down, reading, inbox, ice_event=None):
@@ -320,7 +339,13 @@ AGENTS = {"stock": RobotAgent, "repeat": RepeatingAgent, "memory": LongMemoryAge
 
 
 class Probe:
-    """Read-only: what each agent believes against what is true. Call `after_tick()` once per tick."""
+    """Read-only: what each agent believes against what is true. Call `after_tick()` once per tick.
+
+    `_first_pass_done` and `_ideal_lane` restate `RobotAgent._watch`, `_in_line`
+    and `_lane_x` on the true state. They are copies, so they go stale when
+    those rules change: check them on a clean radio, where the lane measure
+    must read about zero.
+    """
 
     def __init__(self, mission: Mission):
         self.m = mission
@@ -335,6 +360,9 @@ class Probe:
         self.lane_err_sum = 0.0
         self.lane_changes = 0  # times a sweeping agent's lane moved by more than 5 cm between ticks
         self._lane = [None] * n
+        self._arrived = set()  # robots whose first pass is truly over: RobotAgent.arrived on the true state
+        self._lane_end = {}  # id -> true x when that happened: RobotAgent.lane_end on the true state
+        self.pass2_tick = None  # first tick any robot was on its second pass
         self._down = np.zeros(n, dtype=bool)
         self.falls = []
         self.ice_events = []  # slip-reflex detections
@@ -352,6 +380,12 @@ class Probe:
         self.stale_finder_claim_ticks = 0  # the pinpointing robot still advertising a dig slot from before
         self.min_sep = float("inf")  # closest two standing robots ever got, metres
         self.close_ticks = 0  # pair-ticks under 0.45 m: bodies touching or about to
+        # the dig ring. A helper for which `_dig_slot` found no position free holds no slot and waits one ring out.
+        self.ring_full_ticks = 0
+        self._ring_run = {}
+        self.ring_log = []
+        self.slot_taken_ticks = 0  # helper-ticks on which a position was ruled out only because a parked robot stood on it
+        self.team_peak = 0  # most robots ever holding within ASSEMBLED_WITHIN of the true beacon at once
 
     def _patch(self, x, y, margin=0.6):
         best = None
@@ -362,16 +396,62 @@ class Probe:
                     best = (d, k)
         return None if best is None else best[1]
 
+    def _first_pass_done(self, poses):
+        """`RobotAgent._watch` and the `lane_end` half of `_in_line`, on what is true now instead of on heartbeats.
+
+        A heartbeat says `since` (the sender's `parked_since`), `p2` (its `pass2`), its role and where it is.
+        A robot is `arrived` once one of them shows it parked within 0.5 m of the far end and not down, or on
+        its second pass; `lane_end` is its x the first time it is seen within 0.5 m of the far end after that.
+        Both only grow, here as there: a robot that goes down later keeps its lane in the split."""
+        for r, a in enumerate(self.m.agents):
+            if not a.coordinated or self._down[r]:
+                continue
+            far = poses[r][1] >= FIELD[3] - 0.5
+            if a.pass2 or (a.parked_since is not None and a.role != "down" and far):
+                self._arrived.add(r)
+            if r in self._arrived and r not in self._lane_end and far:
+                self._lane_end[r] = poses[r][0]
+
     def _ideal_lane(self, rid: int, poses, standing) -> float:
-        """`RobotAgent._lane_x` evaluated on the true poses and current roles of every standing robot."""
+        """`RobotAgent._lane_x` evaluated on the true poses and current roles of every standing robot.
+
+        As `_in_line` has it: the line is me and every sweeper that has not finished its first pass,
+        however far behind, and every robot that has finished keeps a lane at the x where it finished,
+        standing or not. Two rules came and went before this (FLEET.md, "The lane split at the far end"
+        and "Where the first pass loses time"): the split was once among sweepers only, and a sweeper
+        3 m behind the front once lost its lane. The tables from seeds 460-479 were made with the 3 m
+        rule in both the agent and this mirror (commit ed9062e)."""
         x0, x1, _, _ = FIELD
         agents = self.m.agents
-        line = [r for r in standing if r == rid or agents[r].role in ("sweep", "backoff")]
-        front = max(poses[r][1] for r in line)
-        order = sorted((r for r in line if poses[r][1] >= front - STRAGGLER_GAP), key=lambda r: (poses[r][0], r))
-        if rid not in order:
-            return float(np.clip(poses[rid][0], x0 + 0.5, x1 - 0.5))
+        ys, xs = {rid: poses[rid][1]}, {rid: poses[rid][0]}
+        for r in standing:
+            if r != rid and agents[r].role in ("sweep", "backoff") and r not in self._arrived:
+                ys[r], xs[r] = poses[r][1], poses[r][0]
+        ends = {r: x for r, x in self._lane_end.items() if r != rid}  # an agent never holds a lane end for itself
+        xs.update(ends)
+        order = sorted(list(ys) + list(ends), key=lambda r: (xs[r], r))
         return x0 + (order.index(rid) + 0.5) * (x1 - x0) / len(order)
+
+    def _taken(self, a, t: int) -> int:
+        """Dig positions that claims and ice leave free for helper `a` but a parked robot stands on:
+        the second half of `clear()` in `RobotAgent._dig_slot`, on the roster `a` used this tick."""
+        centre = a.found or a.best_signal[1]
+        blocked, parked = set(), []
+        for r, i in a._heard(t).items():
+            k = i.get("slot")
+            if k is not None and (i["role"] == "hold" or r < a.id):
+                blocked.update({(k - 1) % N_SLOTS, k, (k + 1) % N_SLOTS})
+            if i["role"] == "hold":
+                parked.append((i["x"], i["y"]))
+        n = 0
+        for k in range(N_SLOTS):
+            if k in blocked:
+                continue
+            x, y = a._slot_xy(k, centre)
+            if any(math.hypot(x - hx, y - hy) < hr for hx, hy, hr in a.hazards):
+                continue
+            n += any(math.hypot(x - ox, y - oy) < SLOT_TAKEN for ox, oy in parked)
+        return n
 
     def after_tick(self):
         m, sim = self.m, self.m.sim
@@ -405,6 +485,12 @@ class Probe:
 
         if self.first_signal_tick is None and any(a.best_signal is not None for a in agents):
             self.first_signal_tick = t
+        if self.pass2_tick is None and any(a.pass2 for a in agents):
+            self.pass2_tick = t
+        self._first_pass_done(poses)
+        b = m.scenario.beacon
+        self.team_peak = max(self.team_peak, sum(1 for r in range(m.n) if alive[r] and agents[r].role == "hold"
+                                                 and math.hypot(poses[r][0] - b[0], poses[r][1] - b[1]) < ASSEMBLED_WITHIN))  # fmt: skip
         standing = [r for r in range(m.n) if alive[r]]
         for i, r in enumerate(standing):
             for q in standing[i + 1:]:
@@ -434,7 +520,9 @@ class Probe:
                 self._was_false.add(key)
             if a.role == "sweep":
                 self.sweep_ticks += 1
-                lane = a._lane_x(t, poses[a.id])
+                ends = dict(a.lane_end)  # `_in_line` fills this in as a side effect. The agent's own call this tick
+                lane = a._lane_x(t, poses[a.id])  # has already done so, so this changes nothing; put it back all the same.
+                a.lane_end = ends
                 err = abs(lane - self._ideal_lane(a.id, poses, standing))
                 self.lane_err_sum += err
                 self.lane_wrong_ticks += err > 0.05
@@ -477,6 +565,40 @@ class Probe:
         for key in [k for k in self._conflict_run if k not in live]:
             self._close_conflict(key)
 
+        # The full ring. Every standing helper ran `_dig_slot` this tick, and it leaves `slot` None only when
+        # it found no position free: the robot is then sent one ring out (2 * DIG_RADIUS), never to the centre.
+        waiting = set()
+        for a in agents:
+            if not alive[a.id] or not a.coordinated or a.best_signal is None or a.best_signal[2] == a.id:
+                continue
+            if a.role != "hold":
+                self.slot_taken_ticks += self._taken(a, t) > 0
+            if a.slot is not None:
+                continue
+            waiting.add(a.id)
+            self.ring_full_ticks += 1
+            c = a.found or a.best_signal[1]
+            me = poses[a.id]
+            d_c = math.hypot(me[0] - c[0], me[1] - c[1])
+            d_m = min((math.hypot(me[0] - poses[q][0], me[1] - poses[q][1]) for q in standing if q != a.id), default=99.0)
+            run = self._ring_run.setdefault(a.id, {"robot": a.id, "from_s": round(t / POLICY_HZ, 1), "ticks": 0, "held_ticks": 0,
+                                                   "to_centre_min_m": d_c, "to_teammate_min_m": d_m})  # fmt: skip
+            run["ticks"] += 1
+            run["held_ticks"] += a.role == "hold"
+            run["to_centre_min_m"] = min(run["to_centre_min_m"], d_c)
+            run["to_teammate_min_m"] = min(run["to_teammate_min_m"], d_m)
+            run["to_centre_last_m"] = d_c
+            run["role_last"] = a.role
+        for rid in [r for r in self._ring_run if r not in waiting]:
+            self._close_ring(rid, "down" if not alive[rid] else "took a position" if agents[rid].slot is not None else "no longer a helper")
+
+    def _close_ring(self, rid, how):
+        run = self._ring_run.pop(rid)
+        ticks, held = run.pop("ticks"), run.pop("held_ticks")
+        if len(self.ring_log) < 20:
+            self.ring_log.append({**{k: round(v, 2) if isinstance(v, float) else v for k, v in run.items()},
+                                  "for_s": round(ticks / POLICY_HZ, 2), "held_s": round(held / POLICY_HZ, 2), "ended": how})  # fmt: skip
+
     def _close_conflict(self, key):
         t0, ticks, dmin = self._conflict_run.pop(key)
         if ticks >= POLICY_HZ // 2 and len(self.conflict_log) < 20:
@@ -488,12 +610,14 @@ class Probe:
         at_end = sorted(self._conflict_run)
         for key in at_end:
             self._close_conflict(key)
+        for rid in sorted(self._ring_run):
+            self._close_ring(rid, "mission over")
         ends = []
         for r, a in enumerate(m.agents):
             x, y, _ = sim.pose(r)
             ends.append({
                 "role": a.role, "x": round(x, 2), "y": round(y, 2), "to_beacon": round(math.hypot(x - b[0], y - b[1]), 2),
-                "has_signal": a.best_signal is not None, "has_found": a.found is not None, "hazards": len(a.hazards), "slot": a.slot,
+                "has_signal": a.best_signal is not None, "has_found": a.found is not None, "hazards": len(a.hazards), "slot": a.slot, "pass2": bool(a.pass2),
             })  # fmt: skip
         metres = 0.0
         for r in range(m.n):
@@ -511,6 +635,7 @@ class Probe:
             "t_first_signal_s": None if self.first_signal_tick is None else round(self.first_signal_tick / POLICY_HZ, 1),
             "min_sep_m": None if math.isinf(self.min_sep) else round(self.min_sep, 2),
             "close_s": round(self.close_ticks / POLICY_HZ, 1),
+            "team_peak": self.team_peak,
         }
         if m.mode == "coordinated":
             out.update({
@@ -522,6 +647,13 @@ class Probe:
                 "lane_wrong_ticks": int(self.lane_wrong_ticks),
                 "lane_err_mean_m": round(self.lane_err_sum / self.sweep_ticks, 3) if self.sweep_ticks else None,
                 "lane_changes": self.lane_changes,
+                "t_second_pass_s": None if self.pass2_tick is None else round(self.pass2_tick / POLICY_HZ, 1),
+                "first_pass_done": sorted(self._arrived),
+                "ring": {
+                    "full_s": round(self.ring_full_ticks / POLICY_HZ, 2),
+                    "waits": self.ring_log,
+                    "slot_taken_s": round(int(self.slot_taken_ticks) / POLICY_HZ, 2),
+                },
                 "slot": {
                     "claim_pair_s": round(self.claim_pair_ticks / POLICY_HZ, 1),
                     "conflict_s": round(self.conflict_ticks / POLICY_HZ, 1),
@@ -716,6 +848,16 @@ def summarise(rows: list, refs: dict | None = None) -> dict:
         "located_3up_not_assembled": sum(1 for r in rows if r["located"] and not r["assembled"] and r["n_robots"] - r["robots_lost"] >= TEAM_SIZE),
         "under_3_standing": sum(1 for r in rows if r["n_robots"] - r["robots_lost"] < TEAM_SIZE),
     }
+    ring = [r for r in rows if "ring" in r]
+    if ring:
+        s["second_pass_missions"] = sum(r["t_second_pass_s"] is not None for r in ring)
+        s["ring"] = {
+            "missions_ring_full": sum(r["ring"]["full_s"] > 0 for r in ring),
+            "seeds_ring_full": sorted(r["seed"] for r in ring if r["ring"]["full_s"] > 0),
+            "ring_full_total_s": round(sum(r["ring"]["full_s"] for r in ring), 1),
+            "missions_slot_taken": sum(r["ring"]["slot_taken_s"] > 0 for r in ring),
+            "seeds_slot_taken": sorted(r["seed"] for r in ring if r["ring"]["slot_taken_s"] > 0),
+        }
     co = [r for r in rows if "pair_ticks" in r]
     if co:
         pt = sum(r["pair_ticks"] for r in co)
@@ -879,7 +1021,7 @@ def write_summary(study: str, log: pathlib.Path, out: pathlib.Path, extra_logs: 
         "what": __doc__.split("\n\n")[3 if study == "comms" else 4].strip() if study in ("comms", "scale") else study,
         "commits": sorted({r["code"] for r in rows}),
         "notes": side.get("notes", []),
-        "field": FIELD, "team_size": TEAM_SIZE, "lost_after_ticks": LOST_AFTER, "heartbeat_ticks": HEARTBEAT,
+        "field": FIELD, "team_size": TEAM_SIZE, "lost_after_ticks": LOST_AFTER, "roster_after_ticks": ROSTER_AFTER, "heartbeat_ticks": HEARTBEAT,
         "hazard_radius_m": HAZARD_RADIUS, "n_slots": N_SLOTS, "straggler_gap_m": STRAGGLER_GAP,
         "borrowed_cells": borrowed,
         "repeated_missions": repeats,
