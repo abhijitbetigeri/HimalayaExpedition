@@ -1481,7 +1481,7 @@ def summarise(rows: list) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seeds", type=int, default=20)
-    ap.add_argument("--seed-start", type=int, default=0, help="first seed; 20 onward were never used to debug the planner")
+    ap.add_argument("--seed-start", type=int, default=0, help="first seed. FLEET.md says which seeds have been used for what")
     ap.add_argument("--robots", type=int, default=4)
     ap.add_argument("--mode", default="both", choices=("both", "coordinated", "independent"))
     ap.add_argument("--reflex", action="store_true", help="enable the slip reflex (fleet_reflex.py) on every robot")

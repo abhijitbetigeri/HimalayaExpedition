@@ -116,7 +116,7 @@ debugged on seeds 0-39.
 
 <!-- BEGIN GENERATED (newton_track/report.py, fleet section) -->
 
-### Fleet search, seeds 200-219 (held out: scored once, on the final code)
+### Fleet search, seeds 200-219 (fresh when first scored, on commit 37d659f; a regression set since)
 
 4 robots, snow mu 0.4, ice mu 0.08, three ice patches. Every row is the same seeds.
 
@@ -129,7 +129,7 @@ debugged on seeds 0-39.
 
 - Reflex off, radio on, did not assemble: seed 206 (lost 2), seed 209 (lost 2), seed 211 (lost 3), seed 212 (lost 2), seed 214 (lost 2), seed 217 (lost 2), seed 218 (lost 2).
 
-### Fleet search, seeds 60-79 (held out for the planner, then used to check later changes)
+### Fleet search, seeds 60-79 (held out while the planner was written; a regression set since)
 
 4 robots, snow mu 0.4, ice mu 0.08, three ice patches. Every row is the same seeds.
 
@@ -206,6 +206,100 @@ debugged on seeds 0-39.
   the reflex-on mission that never found the beacon, and seed 214 assembled at
   97.1 s when the second pass was first merged. Neither is among the missions
   over 70 s now; the only one is seed 65, at 76.8 s.
+
+## What an independent evaluation found
+
+An agent that built none of this was given the repository at commit 7de6f3d
+and asked to find what is wrong, not to confirm. It audited the code and the
+write-up, then scored the fleet on seeds 600-659, which nobody had used. That
+commit is from just before the sweep stopped waiting for robots behind. Rows
+are in `results/fleet_eval.json`.
+
+**The audit.**
+
+- **No agent reads ground truth.** Every input to `RobotAgent` was traced. The
+  agent code has no reference to the scenario, the simulator, the beacon, the
+  patches or the score, and the reflex reads body states only.
+- **The scoring computes what this file says**, and is not lenient in
+  practice: the third-closest member of every dig team was within 1.41 m of
+  the true beacon, and no mission was "assembled" without being "located".
+- **Runs are deterministic.** The same seed twice gives identical rows.
+- **Every number it recomputed from a committed raw file matched**, across all
+  sections, p-values included.
+- **About fourteen claims had no raw file in the repo.** Those rows have since
+  been added under `results/raw/`.
+
+**Fresh score, seeds 600-639, forty missions per row**, 95 % intervals in
+brackets:
+
+| Setup | Located | Assembled | Robots lost in 40 | Median s to locate | Median s to assemble | Slowest s |
+|---|---|---|---|---|---|---|
+| reflex on, radio on | 40/40 [91-100 %] | 40/40 [91-100 %] | 1 | 34.7 | 44.3 [35.8, 50.8] | 83.0 |
+| reflex on, radio off | 40/40 | 0/40 | 3 | 26.2 | - | - |
+| reflex off, radio on | 40/40 | 22/40 [40-69 %] | 50 | 27.3 | 31.2 | 46.6 |
+| reflex off, radio off | 35/40 [74-95 %] | 0/40 | 57 | 24.3 | - | - |
+| flush ice at 0.35 m/s, reflex and radio on | 40/40 | 40/40 [91-100 %] | 3 | 45.5 | 64.0 [51.0, 72.0] | 90.6 |
+
+- **The headline holds on seeds nobody had used**: 40 of 40 with reflex and
+  radio, one robot lost.
+- **The reflex effect holds**: 18 dig teams gained and none lost with it
+  (p = 0.000008), and 1 robot lost against 50.
+- **The realistic setup holds**: 40 of 40, a median 15.7 s later than the
+  default, slower on 39 of 40.
+- **"Median 37 s to assemble" was the fastest of four sets.** The evaluator
+  measured 44.3 s.
+
+**A stress test this file did not have: ice friction**, seeds 640-659, twenty
+missions per row, same seeds, reflex and radio on:
+
+| Ice friction | Assembled | Robots lost in 20 | Robots lost per reflex alarm |
+|---|---|---|---|
+| 0.05 | 19/20 | 6 | 6 of 39 |
+| 0.08 (everything here was built at this) | 20/20 | 0 | 0 of 38 |
+| 0.12 | 20/20 | 0 | 0 of 40 |
+
+- **The results carry over to less slippery ice and not to more slippery
+  ice.** At 0.05 the back-out fails about one time in seven and one mission in
+  twenty lost its dig team. Against all of the evaluator's alarms at 0.08 (4
+  lost in 199), 6 in 39 is p = 0.002.
+
+**Why robots are lost.** Over its 220 reflex-on missions, 13 robots:
+
+- 12 fell on ice during the reflex's own back-out, 1.2 to 2.9 s after the
+  alarm, after walking on within 17 degrees of square-on. Nine were sweepers
+  and three were helpers.
+- 1 was released with an ankle still on the patch and fell 0.76 s later,
+  inside the reflex's one-second unarmed window.
+- None fell on plain snow, none without an alarm, and no alarm fired clear of
+  the ice (0 of 353).
+
+**The five problems it ranked highest**, with what has been done since:
+
+1. **Nothing here holds below friction 0.08**, and this file did not show by
+   how much. Now shown above. Not fixed.
+2. **No table described the current code**, and seeds 200-219 were still
+   labelled "held out, scored once" after being reused as a regression set and
+   after one of them (214) was tuned on. The tables have since been rerun on
+   the current code and relabelled.
+3. **The reflex's back-out is the one unfixed failure, and the team walks back
+   onto mapped ice.** 9 of 73 alarms on the default setup and 12 of 75 on the
+   realistic one were on a patch the team had already reported, almost always
+   the same robot coming at it from another side. The 1.3 m hazard disc is
+   smaller than a 2 m patch. A quarter of alarms came from helpers crossing
+   unswept ground to the dig. An agent is working on this.
+4. **Missing raw data.** Added under `results/raw/`.
+5. **Sweep holes plus a thin clock.** The second pass rescued 1 of 40 default
+   missions and 1 of 40 realistic ones, the latter at 90.6 s of 100. Fresh
+   evidence for the second pass with the reflex on is three missions in all.
+
+Smaller points it raised, now listed under "What is NOT claimed": the robots
+have perfect knowledge of their own position, robots lost are only counted
+until a mission ends, and medians are over successes.
+
+Discrepancies it found between this file and the raw files: "79.6
+robot-minutes of plain snow with no alarm" is from a run whose rows were not
+kept, and the committed file holds 40.0 robot-minutes; "released on the ice:
+16" has 15 in the committed summary.
 
 ## How much radio, and how many robots
 
@@ -939,10 +1033,10 @@ per row, the same seeds in each. Rows are in `results/fleet_realistic.json`.
 - **Robots are lost at 0.35 after all: 4 in 20 missions.** The two earlier sets
   had none in 40, so the pooled figure is 4 in 60 missions. All four fell on
   ice during the reflex's back-out. Three of the four were helpers on their way
-  to the dig, not sweepers. A helper turns towards the beacon and crosses the
-  field at an angle, which is the case the single-robot test flagged (released
-  with a foot still on the ice in 7 of 64 at 45 degrees) and the case it never
-  ran (ice met while turning). **Not fixed.**
+  to the dig, not sweepers. That is not the whole explanation: on the
+  evaluator's forty missions at this setup 3 more were lost, and two of those
+  were sweepers that met ice square-on. Pooled, 7 robots in 100 missions, 4 of
+  them helpers. **Not fixed.**
 - **Flush ice at the default speed is as bad as before**: 21 robots lost and 7
   dig teams, on a third seed set.
 
@@ -1206,9 +1300,21 @@ Other things the missions exposed:
   fresh seeds at commit ed9062e. That is from before the sweep stopped waiting
   for robots behind, and has not been rerun since.
 - **The second pass is lightly tested where it matters most.** With the reflex
-  on and a clean radio, one fresh mission in twenty needed one (seed 214) and
-  it finished with 3 s to spare. With the reflex off only four ran in its own
-  study.
+  on and a clean radio, three fresh missions in all have needed one (seed 214,
+  and the evaluator's 619 and 603).
+- **Ice more slippery than 0.08.** At 0.05 the team lost 6 robots in 20
+  missions where it lost none at 0.08 ("What an independent evaluation
+  found").
+- **Robots know exactly where they are.** Each has a noise-free pose in a
+  shared frame and a shared clock, and the reflex reads noise-free body
+  velocities. No localisation error is modelled.
+- **Robots lost are counted only until a mission ends**, and a mission with
+  the radio on ends at assembly, sooner than one with it off. The two columns
+  are not the same exposure.
+- **Medians of time are over the missions that succeeded.**
+- **Two rules lean on how the levels are generated.** Mapped hazard discs are
+  left out of the second pass and of the dig positions, which is safe only
+  because the generator keeps the beacon 1.6 m clear of ice.
 - **No robot gets up.** Every loss is permanent.
 - **One field size, one ice density.** Team size was varied from three to six
   on the same field only.

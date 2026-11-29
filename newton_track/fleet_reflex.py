@@ -33,7 +33,7 @@ also steps right at 0.15 m/s while it backs (why only that side: see below).
 Measured, this version, on harness seeds nothing was chosen on (300 and up; 200
 to 231 were a first fresh set, used up, see `--first-seed`). "Before" is the
 previous version (0.3 s pause, straight back) on the same seeds. The committed
-results/fleet_reflex.json is that previous version on seeds 10 to 25: regenerate.
+results/fleet_reflex.json is the current reflex on seeds 300 and up.
 
 - Snow only, 79.6 robot-minutes of mission-like commands (seeds 200-204 and
   300-304): no alarm, tick for tick the same as before, as it must be: nothing
