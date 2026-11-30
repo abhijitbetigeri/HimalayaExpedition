@@ -249,6 +249,29 @@ brackets:
 - **"Median 37 s to assemble" was the fastest of four sets.** The evaluator
   measured 44.3 s.
 
+**The same forty seeds on the current code** (commit 2d2d762 onward: the sweep
+no longer waits for robots behind). Run by the orchestrator after the
+evaluation, so these seeds had been seen once; nothing was changed in
+between. Rows are in `results/fleet_eval_current_default_600.json` and
+`results/fleet_eval_current_realistic_600.json`. Paired against the
+evaluator's run on the same seeds:
+
+| Setup | Assembled | Robots lost in 40 | Median s to locate | Median s to assemble | Slowest s |
+|---|---|---|---|---|---|
+| default, evaluator's code | 40/40 | 1 | 34.7 | 44.3 | 83.0 |
+| default, current code | 40/40 | 4 | 26.3 | 38.2 | 66.2 |
+| realistic, evaluator's code | 40/40 | 3 | 45.5 | 64.0 | 90.6 |
+| realistic, current code | 39/40 | 3 | 36.5 | 55.8 | 96.5 |
+
+- **The beacon is found sooner on 79 of 80 missions** (median 6.3 s default,
+  7.5 s realistic), and the dig team stands sooner on 73 of 79.
+- **Robots lost on the default setup went from 1 to 4** (more on 4 seeds,
+  fewer on 1, p = 0.38). Third seed set in a row pointing the same way, none
+  significant alone.
+- **One realistic mission now fails with nobody lost** (seed 637): the beacon
+  was located at 40.6 s and no dig team formed in the 59 s left. On the older
+  code it assembled at 80.8 s. Not yet traced. **Open.**
+
 **A stress test this file did not have: ice friction**, seeds 640-659, twenty
 missions per row, same seeds, reflex and radio on:
 
