@@ -1,0 +1,321 @@
+{
+ "what": "fleet slip-reflex manoeuvre replayed in Playground; see hx_probe.py docstring",
+ "protocol": {
+  "forward_mps": 0.5,
+  "edge_m": 1.2,
+  "snow_mu": 0.4,
+  "brake_s": 0.9,
+  "back_mps": 0.25,
+  "sidestep_right_mps": 0.15,
+  "ramp_s": 0.5,
+  "clear_m": 0.6,
+  "settle_s": 0.5,
+  "alarm": "oracle: first foot past the edge"
+ },
+ "checkpoint": "/content/hx/ck-200540160",
+ "summary": {
+  "0.4": {
+   "falls": 1,
+   "n": 8,
+   "falls_by_phase": {
+    "walk": 0,
+    "brake": 0,
+    "back": 1,
+    "settle": 0
+   }
+  },
+  "0.12": {
+   "falls": 1,
+   "n": 8,
+   "falls_by_phase": {
+    "walk": 0,
+    "brake": 0,
+    "back": 0,
+    "settle": 1
+   }
+  },
+  "0.08": {
+   "falls": 0,
+   "n": 8,
+   "falls_by_phase": {
+    "walk": 0,
+    "brake": 0,
+    "back": 0,
+    "settle": 0
+   }
+  },
+  "0.05": {
+   "falls": 3,
+   "n": 8,
+   "falls_by_phase": {
+    "walk": 0,
+    "brake": 0,
+    "back": 3,
+    "settle": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "fell": false,
+   "phase": "done",
+   "t": 13.88,
+   "alarm_t": 2.4600000000000017,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 1,
+   "fell": false,
+   "phase": "done",
+   "t": 9.16,
+   "alarm_t": 2.860000000000002,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 2,
+   "fell": true,
+   "phase": "back",
+   "t": 10.62,
+   "alarm_t": 2.820000000000002,
+   "pelvis_past_edge_m": -0.306,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 3,
+   "fell": false,
+   "phase": "done",
+   "t": 14.7,
+   "alarm_t": 3.4800000000000026,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 4,
+   "fell": false,
+   "phase": "done",
+   "t": 14.7,
+   "alarm_t": 3.2800000000000025,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 5,
+   "fell": false,
+   "phase": "done",
+   "t": 13.9,
+   "alarm_t": 2.4800000000000018,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 6,
+   "fell": false,
+   "phase": "done",
+   "t": 15.76,
+   "alarm_t": 4.339999999999995,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 7,
+   "fell": false,
+   "phase": "done",
+   "t": 12.84,
+   "alarm_t": 4.479999999999992,
+   "ice_mu": 0.4
+  },
+  {
+   "seed": 0,
+   "fell": false,
+   "phase": "done",
+   "t": 13.88,
+   "alarm_t": 2.4600000000000017,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 1,
+   "fell": true,
+   "phase": "settle",
+   "t": 7.06,
+   "alarm_t": 2.860000000000002,
+   "pelvis_past_edge_m": -1.236,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 2,
+   "fell": false,
+   "phase": "done",
+   "t": 14.22,
+   "alarm_t": 2.800000000000002,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 3,
+   "fell": false,
+   "phase": "done",
+   "t": 14.74,
+   "alarm_t": 3.4800000000000026,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 4,
+   "fell": false,
+   "phase": "done",
+   "t": 14.7,
+   "alarm_t": 3.2800000000000025,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 5,
+   "fell": false,
+   "phase": "done",
+   "t": 13.9,
+   "alarm_t": 2.4800000000000018,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 6,
+   "fell": false,
+   "phase": "done",
+   "t": 15.78,
+   "alarm_t": 4.359999999999995,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 7,
+   "fell": false,
+   "phase": "done",
+   "t": 13.88,
+   "alarm_t": 4.519999999999992,
+   "ice_mu": 0.12
+  },
+  {
+   "seed": 0,
+   "fell": false,
+   "phase": "done",
+   "t": 13.88,
+   "alarm_t": 2.4600000000000017,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 1,
+   "fell": false,
+   "phase": "done",
+   "t": 9.74,
+   "alarm_t": 2.860000000000002,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 2,
+   "fell": false,
+   "phase": "done",
+   "t": 14.24,
+   "alarm_t": 2.820000000000002,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 3,
+   "fell": false,
+   "phase": "done",
+   "t": 14.9,
+   "alarm_t": 3.4800000000000026,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 4,
+   "fell": false,
+   "phase": "done",
+   "t": 14.74,
+   "alarm_t": 3.3200000000000025,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 5,
+   "fell": false,
+   "phase": "done",
+   "t": 13.9,
+   "alarm_t": 2.4800000000000018,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 6,
+   "fell": false,
+   "phase": "done",
+   "t": 15.74,
+   "alarm_t": 4.319999999999996,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 7,
+   "fell": false,
+   "phase": "done",
+   "t": 14.1,
+   "alarm_t": 4.539999999999991,
+   "ice_mu": 0.08
+  },
+  {
+   "seed": 0,
+   "fell": false,
+   "phase": "done",
+   "t": 13.88,
+   "alarm_t": 2.4600000000000017,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 1,
+   "fell": true,
+   "phase": "back",
+   "t": 6.74,
+   "alarm_t": 2.860000000000002,
+   "pelvis_past_edge_m": -0.231,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 2,
+   "fell": true,
+   "phase": "back",
+   "t": 10.3,
+   "alarm_t": 2.800000000000002,
+   "pelvis_past_edge_m": -0.214,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 3,
+   "fell": false,
+   "phase": "done",
+   "t": 14.92,
+   "alarm_t": 3.5000000000000027,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 4,
+   "fell": false,
+   "phase": "done",
+   "t": 14.72,
+   "alarm_t": 3.3000000000000025,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 5,
+   "fell": false,
+   "phase": "done",
+   "t": 13.92,
+   "alarm_t": 2.5000000000000018,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 6,
+   "fell": true,
+   "phase": "back",
+   "t": 9.96,
+   "alarm_t": 4.379999999999995,
+   "pelvis_past_edge_m": 2.199,
+   "ice_mu": 0.05
+  },
+  {
+   "seed": 7,
+   "fell": false,
+   "phase": "done",
+   "t": 13.8,
+   "alarm_t": 4.159999999999999,
+   "ice_mu": 0.05
+  }
+ ]
+}

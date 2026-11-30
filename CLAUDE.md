@@ -431,7 +431,17 @@ everything else in the user's Drive at `MyDrive/himalaya/ice-colab-v1/`.
   0/8 at 0.08, 3/8 at 0.05, all but one in the back-out. No stock arm in the
   same probe, so no comparison yet. Walking backwards is the weak move, the same
   phase that loses robots in the Newton fleet.
-- **The export is sound**: numpy, brax and ONNX agree to 1e-6. Using it in the
+- **The ice result is two groups, not one average.** 5 of 16 rollouts last
+  past 300 steps, 11 fall before 140. The rendered Himalayan rollout (seed 0,
+  49 steps) falls the classic slip way: a foot shoots forward, the torso
+  pitches back, it lands on its back within a second. The flat clip walks the
+  full 10 s; the reflex clip stays up.
+- **The printed training reward is not a learning curve.** It hovers between
+  −4.4 and −7.3 in all three stages because brax scores it on the eval env,
+  which has ice, wind and patches on throughout (see "The A/B, and a shape
+  trap").
+- **The export is sound**: numpy, brax and ONNX agree to 1e-6. It is in
+  `colab/results/ice-colab-v1/export/` with its observation layout. Using it in the
   Newton fleet still needs an observation/action adapter (Playground 29-DOF
   feetonly vs the Newton 43-joint model).
 

@@ -1,0 +1,12 @@
+{
+ "recipe": "curriculum_plain",
+ "flags": [
+  "--curriculum",
+  "--no-wind",
+  "--no-patches"
+ ],
+ "total_timesteps": 200000000,
+ "seed": 0,
+ "extra_env": {},
+ "repo_ref": "7be3b31"
+}

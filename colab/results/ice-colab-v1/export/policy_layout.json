@@ -1,0 +1,602 @@
+{
+ "format": "himalaya-g1-policy/1",
+ "exported_utc": "2026-11-30T05:53:19Z",
+ "source": {
+  "checkpoint": "/content/hx/ck-200540160",
+  "training_steps": 200540160,
+  "note": "recipe curriculum_plain, flags --curriculum --no-wind --no-patches, seed 0, run ice-colab-v1"
+ },
+ "network": {
+  "input": "state",
+  "obs_size": 103,
+  "layer_sizes": [
+   512,
+   256,
+   128,
+   58
+  ],
+  "activation": "silu",
+  "normalisation": "(obs - obs_mean) / obs_std, no clipping",
+  "output": "last layer is [mean, scale] of a tanh-normal; the deterministic action is tanh(mean) = tanh(output[:action_size])"
+ },
+ "observation": {
+  "size": 103,
+  "dtype": "float32",
+  "fields": [
+   {
+    "name": "base_linear_velocity",
+    "start": 0,
+    "size": 3,
+    "meaning": "velocimeter at site imu_in_pelvis: linear velocity OF THAT SITE, in the site's own frame (= pelvis frame), m/s. Not the centre-of-mass velocity."
+   },
+   {
+    "name": "base_angular_velocity",
+    "start": 3,
+    "size": 3,
+    "meaning": "gyro at site imu_in_pelvis: angular velocity in the pelvis frame, rad/s"
+   },
+   {
+    "name": "gravity",
+    "start": 6,
+    "size": 3,
+    "meaning": "R_pelvis^T @ [0, 0, -1]: the direction gravity points, in the pelvis frame. Upright = [0, 0, -1]."
+   },
+   {
+    "name": "command",
+    "start": 9,
+    "size": 3,
+    "meaning": "[vx forward m/s, vy to the LEFT m/s, yaw rate rad/s, counter-clockwise positive], in the body frame"
+   },
+   {
+    "name": "joint_position_offset",
+    "start": 12,
+    "size": 29,
+    "meaning": "qpos[7:] - default_pose, rad, actuator order"
+   },
+   {
+    "name": "joint_velocity",
+    "start": 41,
+    "size": 29,
+    "meaning": "qvel[6:], rad/s, actuator order"
+   },
+   {
+    "name": "previous_action",
+    "start": 70,
+    "size": 29,
+    "meaning": "NOT the action applied on the last tick. step() builds the observation before it stores the new action, so this is the action from TWO decisions ago: zeros for the first two decisions, then a[k-2] for decision k."
+   },
+   {
+    "name": "gait_phase",
+    "start": 99,
+    "size": 4,
+    "meaning": "[cos(phase_left), cos(phase_right), sin(phase_left), sin(phase_right)]. The env keeps this clock itself; see `phase` in this file."
+   }
+  ]
+ },
+ "action": {
+  "size": 29,
+  "range": [
+   -1.0,
+   1.0
+  ],
+  "to_joint_target": "q_target[i] = default_pose[i] + action_scale * action[i]",
+  "action_scale": 0.5,
+  "order": "robot.joint_names"
+ },
+ "command": {
+  "entries": [
+   "vx forward, m/s",
+   "vy to the left, m/s",
+   "yaw rate, rad/s, counter-clockwise positive"
+  ],
+  "frame": "body (pelvis)",
+  "training": "each entry uniform over its range; all three set to zero with probability 0.1; redrawn every 500 control steps (10 s)",
+  "ranges": {
+   "lin_vel_x": [
+    -1.0,
+    1.0
+   ],
+   "lin_vel_y": [
+    -0.5,
+    0.5
+   ],
+   "ang_vel_yaw": [
+    -1.0,
+    1.0
+   ]
+  }
+ },
+ "timing": {
+  "control_hz": 50.0,
+  "ctrl_dt": 0.02,
+  "sim_dt": 0.002,
+  "substeps": 10
+ },
+ "phase": {
+  "what": "a gait clock the ENVIRONMENT keeps, not the robot. Whoever runs this policy has to keep it too.",
+  "start": [
+   0.0,
+   3.141592653589793
+  ],
+  "advance_per_control_step": "2*pi * ctrl_dt * gait_freq, wrapped to [-pi, pi)",
+  "gait_freq_hz": "one draw per episode from U(1.25, 1.5)",
+  "lag": "the observation is built before the clock advances, so decision k sees start + max(k-1, 0) * advance",
+  "note": "the clock runs at zero command too (the stand-still branch is commented out upstream, joystick.py:396-401)"
+ },
+ "robot": {
+  "model": "mujoco_playground scene_mjx_feetonly_flat_terrain.xml (Unitree G1, 29 actuated joints, no fingers)",
+  "joint_names": [
+   "left_hip_pitch_joint",
+   "left_hip_roll_joint",
+   "left_hip_yaw_joint",
+   "left_knee_joint",
+   "left_ankle_pitch_joint",
+   "left_ankle_roll_joint",
+   "right_hip_pitch_joint",
+   "right_hip_roll_joint",
+   "right_hip_yaw_joint",
+   "right_knee_joint",
+   "right_ankle_pitch_joint",
+   "right_ankle_roll_joint",
+   "waist_yaw_joint",
+   "waist_roll_joint",
+   "waist_pitch_joint",
+   "left_shoulder_pitch_joint",
+   "left_shoulder_roll_joint",
+   "left_shoulder_yaw_joint",
+   "left_elbow_joint",
+   "left_wrist_roll_joint",
+   "left_wrist_pitch_joint",
+   "left_wrist_yaw_joint",
+   "right_shoulder_pitch_joint",
+   "right_shoulder_roll_joint",
+   "right_shoulder_yaw_joint",
+   "right_elbow_joint",
+   "right_wrist_roll_joint",
+   "right_wrist_pitch_joint",
+   "right_wrist_yaw_joint"
+  ],
+  "default_pose": [
+   -0.312,
+   0.0,
+   0.0,
+   0.669,
+   -0.363,
+   0.0,
+   -0.312,
+   0.0,
+   0.0,
+   0.669,
+   -0.363,
+   0.0,
+   0.0,
+   0.0,
+   0.073,
+   0.2,
+   0.2,
+   0.0,
+   0.6,
+   0.0,
+   0.0,
+   0.0,
+   0.2,
+   -0.2,
+   0.0,
+   0.6,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "default_pose_keyframe": "knees_bent",
+  "reset_base_height_m": 0.755,
+  "actuator": "MuJoCo position actuator: torque = kp * (q_target - q), clipped to force_limit, plus passive joint damping -kd * qdot. q_target is clipped to the joint range.",
+  "kp": [
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   20.0,
+   2.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   20.0,
+   2.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   2.0,
+   2.0,
+   2.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "kd_joint_damping": [
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   1.0,
+   0.2,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   1.0,
+   0.2,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.2,
+   0.2,
+   0.2,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.2,
+   0.2,
+   0.2
+  ],
+  "armature": [
+   0.01017752004,
+   0.025101925,
+   0.01017752004,
+   0.025101925,
+   0.00721945,
+   0.00721945,
+   0.01017752004,
+   0.025101925,
+   0.01017752004,
+   0.025101925,
+   0.00721945,
+   0.00721945,
+   0.01017752004,
+   0.00721945,
+   0.00721945,
+   0.003609725,
+   0.003609725,
+   0.003609725,
+   0.003609725,
+   0.003609725,
+   0.00425,
+   0.00425,
+   0.003609725,
+   0.003609725,
+   0.003609725,
+   0.003609725,
+   0.003609725,
+   0.00425,
+   0.00425
+  ],
+  "frictionloss": [
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "force_limit": [
+   [
+    -88.0,
+    88.0
+   ],
+   [
+    -139.0,
+    139.0
+   ],
+   [
+    -88.0,
+    88.0
+   ],
+   [
+    -139.0,
+    139.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -88.0,
+    88.0
+   ],
+   [
+    -139.0,
+    139.0
+   ],
+   [
+    -88.0,
+    88.0
+   ],
+   [
+    -139.0,
+    139.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -88.0,
+    88.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -5.0,
+    5.0
+   ],
+   [
+    -5.0,
+    5.0
+   ]
+  ],
+  "joint_range": [
+   [
+    -2.5307,
+    2.8798
+   ],
+   [
+    -0.5236,
+    2.9671
+   ],
+   [
+    -2.7576,
+    2.7576
+   ],
+   [
+    -0.087267,
+    2.8798
+   ],
+   [
+    -0.87267,
+    0.5236
+   ],
+   [
+    -0.2618,
+    0.2618
+   ],
+   [
+    -2.5307,
+    2.8798
+   ],
+   [
+    -0.5236,
+    2.9671
+   ],
+   [
+    -2.7576,
+    2.7576
+   ],
+   [
+    -0.087267,
+    2.8798
+   ],
+   [
+    -0.87267,
+    0.5236
+   ],
+   [
+    -0.2618,
+    0.2618
+   ],
+   [
+    -2.618,
+    2.618
+   ],
+   [
+    -0.52,
+    0.52
+   ],
+   [
+    -0.52,
+    0.52
+   ],
+   [
+    -3.0892,
+    2.6704
+   ],
+   [
+    -1.5882,
+    2.2515
+   ],
+   [
+    -2.618,
+    2.618
+   ],
+   [
+    -1.0472,
+    2.0944
+   ],
+   [
+    -1.97222,
+    1.97222
+   ],
+   [
+    -1.61443,
+    1.61443
+   ],
+   [
+    -1.61443,
+    1.61443
+   ],
+   [
+    -3.0892,
+    2.6704
+   ],
+   [
+    -2.2515,
+    1.5882
+   ],
+   [
+    -2.618,
+    2.618
+   ],
+   [
+    -1.0472,
+    2.0944
+   ],
+   [
+    -1.97222,
+    1.97222
+   ],
+   [
+    -1.61443,
+    1.61443
+   ],
+   [
+    -1.61443,
+    1.61443
+   ]
+  ],
+  "total_mass_kg": 33.341142000000005,
+  "imu_site_in_pelvis_frame_m": [
+   0.04525,
+   0.0,
+   -0.08339
+  ],
+  "foot_floor_pair_friction_default": 0.6,
+  "friction_cone": "pyramidal",
+  "solver": {
+   "timestep": 0.002,
+   "integrator": 0,
+   "iterations": 3,
+   "ls_iterations": 5
+  },
+  "config": {
+   "ctrl_dt": 0.02,
+   "sim_dt": 0.002,
+   "action_scale": 0.5,
+   "lin_vel_x": [
+    -1.0,
+    1.0
+   ],
+   "lin_vel_y": [
+    -0.5,
+    0.5
+   ],
+   "ang_vel_yaw": [
+    -1.0,
+    1.0
+   ],
+   "obs_noise_level": 1.0,
+   "obs_noise_scales": {
+    "gravity": 0.05,
+    "gyro": 0.2,
+    "joint_pos": 0.03,
+    "joint_vel": 1.5,
+    "linvel": 0.1
+   }
+  }
+ },
+ "checks": {
+  "action_size_matches_model": true,
+  "observation_fields_sum_to_obs_size": true,
+  "numpy_vs_brax_max_abs_diff": 7.450580596923828e-07,
+  "numpy_matches_brax": true,
+  "onnx_written": true,
+  "onnx_vs_numpy_max_abs_diff": 9.927898645401e-07,
+  "onnx_matches_numpy": true
+ }
+}

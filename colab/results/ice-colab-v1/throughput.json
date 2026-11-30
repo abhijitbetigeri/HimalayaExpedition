@@ -1,0 +1,23 @@
+{
+ "gpu": "NVIDIA L4",
+ "num_envs": 8192,
+ "steps_per_second": 54993,
+ "all_epoch_sps": [
+  24961,
+  40837,
+  69150
+ ],
+ "eval_and_checkpoint_s_per_epoch": 18.1,
+ "startup_s_per_training_call": 95.5,
+ "measurement_wall_s": 229.1,
+ "measured_utc": "2026-11-30T04:42:51Z",
+ "estimate_for": {
+  "total_timesteps": 200000000,
+  "recipe": "curriculum_plain",
+  "budget_h": 20.0,
+  "hours_training_only": 1.01,
+  "hours_including_evaluation": 1.19,
+  "sessions_at_budget": 1,
+  "hours_if_split_over_sessions": 1.19
+ }
+}

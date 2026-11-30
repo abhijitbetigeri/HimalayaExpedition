@@ -1,0 +1,203 @@
+{
+ "run_name": "ice-colab-v1",
+ "target_timesteps": 200000000,
+ "steps_done": 200540160,
+ "fraction": 1.0027,
+ "finished": true,
+ "curriculum": true,
+ "checkpoint_steps": 10526315,
+ "num_envs": 8192,
+ "updated_utc": "2026-11-30T05:38:04Z",
+ "note": "complete",
+ "history": [
+  {
+   "steps": 0,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": false,
+   "reward": -7.192284107208252,
+   "sps": null,
+   "segment_wall_s": 51.8
+  },
+  {
+   "steps": 11141120,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": true,
+   "reward": -4.46926212310791,
+   "sps": 59690.78005077237,
+   "segment_wall_s": 271.0
+  },
+  {
+   "steps": 22282240,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": true,
+   "reward": -4.383665084838867,
+   "sps": 67326.47959597765,
+   "segment_wall_s": 461.2
+  },
+  {
+   "steps": 33423360,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": true,
+   "reward": -5.942770481109619,
+   "sps": 73159.1728804188,
+   "segment_wall_s": 621.6
+  },
+  {
+   "steps": 44564480,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": true,
+   "reward": -5.440363883972168,
+   "sps": 71952.12531551125,
+   "segment_wall_s": 784.5
+  },
+  {
+   "steps": 55705600,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": true,
+   "reward": -5.16407585144043,
+   "sps": 72156.00939987044,
+   "segment_wall_s": 947.0
+  },
+  {
+   "steps": 66846720,
+   "segment": "seg000_from000000000000",
+   "floor": 0.4,
+   "saved": true,
+   "reward": -6.01357364654541,
+   "sps": 72338.80837804136,
+   "segment_wall_s": 1109.1
+  },
+  {
+   "steps": 66846720,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": false,
+   "reward": -4.929588317871094,
+   "sps": null,
+   "segment_wall_s": 41.2
+  },
+  {
+   "steps": 77987840,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": true,
+   "reward": -6.063295841217041,
+   "sps": 65274.18479333999,
+   "segment_wall_s": 244.3
+  },
+  {
+   "steps": 89128960,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": true,
+   "reward": -5.935472011566162,
+   "sps": 65576.36942900559,
+   "segment_wall_s": 440.3
+  },
+  {
+   "steps": 100270080,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": true,
+   "reward": -6.537268161773682,
+   "sps": 71685.93739038878,
+   "segment_wall_s": 603.8
+  },
+  {
+   "steps": 111411200,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": true,
+   "reward": -5.9816436767578125,
+   "sps": 71701.56617270573,
+   "segment_wall_s": 767.2
+  },
+  {
+   "steps": 122552320,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": true,
+   "reward": -4.625444412231445,
+   "sps": 71762.84121328463,
+   "segment_wall_s": 930.5
+  },
+  {
+   "steps": 133693440,
+   "segment": "seg001_from000066846720",
+   "floor": 0.15,
+   "saved": true,
+   "reward": -6.492938995361328,
+   "sps": 71668.16571371796,
+   "segment_wall_s": 1094.0
+  },
+  {
+   "steps": 133693440,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": false,
+   "reward": -5.4305009841918945,
+   "sps": null,
+   "segment_wall_s": 40.2
+  },
+  {
+   "steps": 144834560,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": true,
+   "reward": -5.678380012512207,
+   "sps": 64720.74563205669,
+   "segment_wall_s": 244.8
+  },
+  {
+   "steps": 155975680,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": true,
+   "reward": -5.86055326461792,
+   "sps": 64951.024322339246,
+   "segment_wall_s": 441.8
+  },
+  {
+   "steps": 167116800,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": true,
+   "reward": -6.5964460372924805,
+   "sps": 70839.09507393837,
+   "segment_wall_s": 607.1
+  },
+  {
+   "steps": 178257920,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": true,
+   "reward": -5.56417179107666,
+   "sps": 70780.56151259426,
+   "segment_wall_s": 772.6
+  },
+  {
+   "steps": 189399040,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": true,
+   "reward": -6.259942054748535,
+   "sps": 70775.74549440875,
+   "segment_wall_s": 938.1
+  },
+  {
+   "steps": 200540160,
+   "segment": "seg002_from000133693440",
+   "floor": 0.05,
+   "saved": true,
+   "reward": -7.3033037185668945,
+   "sps": 70677.34895590678,
+   "segment_wall_s": 1103.8
+  }
+ ]
+}
