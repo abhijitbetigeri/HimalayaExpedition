@@ -87,6 +87,15 @@ DIG_RADIUS = 1.1  # dig positions sit on a ring this far from the burial point
 ASSEMBLED_WITHIN = 1.7  # a robot this close to the true beacon and holding counts as on the dig team
 TEAM_SIZE = 3
 HAZARD_RADIUS = 1.3  # how much ground one bad experience condemns
+# One reflex event maps TWO such discs, this far either side of the line the
+# robot was walking. A single disc centred straight ahead of the alarm left ice
+# outside it whenever the robot met a patch near one end of an edge or at an
+# angle (patches are up to 2 m a side, the disc's zone reaches 1.57 m along the
+# edge, and a pelvis on the zone's rim puts a foot 0.15 m inside it). In
+# missions that gap was where alarms on already-mapped ice happened: the
+# straight leg the planner chose ran within a foot's width of ice it did not
+# know about.
+HAZARD_SPREAD = 0.5
 HEARTBEAT = POLICY_HZ // 5
 LOST_AFTER = int(1.5 * POLICY_HZ)  # a heartbeat older than this is too stale to pace against
 # Silence this long means a teammate is gone. It was 1.5 s, the same as the
@@ -857,10 +866,15 @@ class RobotAgent:
             # direction the robot was walking (it backs straight out, so its
             # heading still points at the ice). Centre the hazard there: a disc
             # on the edge condemns as much good snow as ice.
+            # One alarm says nothing about how far the patch runs to either
+            # side, so the hazard is two discs side by side (HAZARD_SPREAD).
             hx = ice_event["x"] + 0.6 * HAZARD_RADIUS * math.cos(me[2])
             hy = ice_event["y"] + 0.6 * HAZARD_RADIUS * math.sin(me[2])
-            self._add_hazard(hx, hy)
-            out.append({"type": "HAZARD", "x": hx, "y": hy})
+            lx, ly = -math.sin(me[2]), math.cos(me[2])
+            for side in (1.0, -1.0):
+                px, py = hx + side * HAZARD_SPREAD * lx, hy + side * HAZARD_SPREAD * ly
+                self._add_hazard(px, py)
+                out.append({"type": "HAZARD", "x": px, "y": py})
 
         if reading is not None:
             rng_meas, est = reading

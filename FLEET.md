@@ -270,7 +270,9 @@ evaluator's run on the same seeds:
   significant alone.
 - **One realistic mission now fails with nobody lost** (seed 637): the beacon
   was located at 40.6 s and no dig team formed in the 59 s left. On the older
-  code it assembled at 80.8 s. Not yet traced. **Open.**
+  code it assembled at 80.8 s. Traced since: two alarms on ice the team had
+  already mapped closed the short way in. The mapped-ice change assembles it at
+  58.9 s ("Walking back onto mapped ice"; one mission).
 
 **A stress test this file did not have: ice friction**, seeds 640-659, twenty
 missions per row, same seeds, reflex and radio on:
@@ -309,7 +311,9 @@ missions per row, same seeds, reflex and radio on:
    realistic one were on a patch the team had already reported, almost always
    the same robot coming at it from another side. The 1.3 m hazard disc is
    smaller than a 2 m patch. A quarter of alarms came from helpers crossing
-   unswept ground to the dig. An agent is working on this.
+   unswept ground to the dig. Mapped-ice alarms are now down by about two
+   thirds; robots lost are not ("Walking back onto mapped ice"). The back-out
+   is still open.
 4. **Missing raw data.** Added under `results/raw/`.
 5. **Sweep holes plus a thin clock.** The second pass rescued 1 of 40 default
    missions and 1 of 40 realistic ones, the latter at 90.6 s of 100. Fresh
@@ -1265,6 +1269,86 @@ Seeds 280-299, n = 20 per cell, the same seeds in each arm:
   stale-waypoint exposure.
 - **Not verified**: teams of five or six (unit test only), and whether the
   "position taken" rule has fired in any mission.
+
+## Walking back onto mapped ice
+
+The independent evaluation found that about one alarm in eight was on ice the
+team had already reported. An agent counted causes before changing anything,
+then made one change. Rows are in `results/fleet_mapice.json`.
+
+**Causes, on the code before the change** (commit 5f8b8a3, seeds 400-439 and
+0-39, n = 80 missions per setup):
+
+| Cause | Default | Realistic |
+|---|---|---|
+| Reflex events | 145 | 152 |
+| On already-mapped ice | 13 | 21 |
+| ... the planned leg ran within 0.15 m of ice no disc covered | 13 | 20 |
+| ... the robot walked off a clear leg onto the ice | 0 | 1 |
+| ... the target was inside a shrunk disc | 0 | 0 |
+| ... a teammate's hazard had not arrived yet | 0 | 0 |
+| Robots lost | 4 | 6 |
+| ... in the back-out after first contact with a patch | 4 | 5 |
+
+- **The disc was in the wrong place, not too small.** It is centred 0.78 m
+  straight ahead of the alarm. A robot that meets a patch near one end of an
+  edge, or at an angle, leaves ice outside it. Offline, over 887 first
+  contacts, the old disc left ice more than 0.3 m outside it in 41 % of
+  contacts and 77 % of oblique ones.
+- **Most robots are lost on first contact, not on mapped ice**: 9 of 10. That
+  is the reflex's back-out (`fleet_reflex.py`), which this change does not
+  touch.
+
+**The change.** One alarm maps two discs of the usual 1.3 m radius, 0.5 m
+either side of the line the robot was walking, and broadcasts both
+(`HAZARD_SPREAD`). Tried and dropped: wider clearance (fewer mapped alarms but
+more alarms starting inside a zone, and slower), turning before walking near a
+hazard, a third disc, shifting the pair toward the foot that slid, and spreads
+of 0.35 and 0.65 m. `test_fleet_route.py` gained one case: an alarm 0.2 m from
+the end of a 2 m edge. The old code fails it.
+
+**Fresh seeds 380-399**, scored once, n = 20 per cell, before → after:
+
+| | Realistic | Default | Realistic, beacon out of reach |
+|---|---|---|---|
+| Assembled | 20/20 → 20/20 | 20/20 → 20/20 | (not placed) |
+| Robots lost | 0 → 1 | 0 → 0 | 1 → 0 |
+| Reflex events | 35 → 36 | 36 → 34 | 54 → 47 |
+| Events on mapped ice | 5 → 2 | 5 → 1 | 8 → 2 |
+| Median s to assemble | 54.4 → 53.2 | 39.3 → 40.5 | |
+| Ground never searched, mean m² | 16.6 → 16.5 | 16.4 → 16.5 | 0.0 → 0.0 |
+
+- **Mapped-ice alarms fall by about two thirds**: 18 → 5 over the 60 fresh
+  missions, fewer in 15 and more in 3, sign test p = 0.0075. No single cell is
+  significant at n = 20. On the development seeds, 34 → 12 (p = 0.0005).
+- **It does not show that robots are saved.** Lost robots are 1 → 1 on fresh
+  seeds and 10 → 13 on development seeds (p = 0.375). Falls after a
+  mapped-ice alarm went 1 → 4 on development seeds. The alarms that remain
+  are mostly helpers coming at a patch at an angle after a back-out, which is
+  the dangerous case.
+- **What it costs.** 0.4 to 1.0 s more to assemble (default cell: slower on
+  12 seeds, faster on 3, p = 0.035). About 13 m² of field inside hazard discs
+  instead of 9 to 10. On development seeds, robot-robot contact in 3
+  realistic missions instead of 0: on seed 414 the wider hazard closed one
+  route and two helpers took the same ring waypoints side by side for 13.6 s.
+  No contact on the fresh seeds. On seed 384 a dig position fell inside the
+  larger zone; that robot was the one lost in the realistic cell.
+- **Seed 637**, the realistic stall the independent evaluation left open:
+  two robots met patches they had mapped, the second oblique, and its disc
+  closed the short way in. Both remaining helpers took the long way round and
+  were still walking at 100 s. With the change neither repeat alarm happens
+  and the team assembles at 58.9 s. One mission, used only for this trace.
+- **Fault found outside the change.** The back-out goes 0.6 m back along the
+  robot's own path, not 0.6 m away from the ice. On seeds 11 and 384 it
+  released a robot with a foot still 0.61 and 0.10 m inside the patch, and
+  each fell within a second, before the slip detector re-arms. 2 times in 120
+  fresh missions, 7 in 160 development missions after the change, 5 before.
+  **Open.**
+- **Checked on the merged code**, seeds 200-219 and 20-39, default setup,
+  against commit 5f8b8a3: 40/40 assembled and 3 robots lost in both, the same
+  robots on the same seeds. The dig team stands later on 19 seeds and sooner
+  on 6 (p = 0.015), mean +0.55 s; medians 32.5 → 33.1 s and 43.7 → 46.6 s.
+  The cost in time is real.
 
 ## What went wrong on the way, and what it taught
 

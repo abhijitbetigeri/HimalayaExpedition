@@ -235,6 +235,17 @@ def main() -> int:
     good = reached and worst < 0.05
     ok &= good
     print(f"{'boxed in inside three zones':<46} {good!s:<6} reached {reached} in {took:.0f} s, {worst:.3f} m deeper {'' if good else 'FAIL'}")
+    # A reflex alarm 0.2 m from one end of a patch edge 2 m long (patch 2.0 x 1.4 m, met square-on). The
+    # hazard must reach every point of the patch to within a foot's width of its keep-out rim (0.45 - 0.15 m),
+    # or the planner can lay a leg along the rim with a foot on ice. One disc straight ahead did not.
+    a = RobotAgent(0, 4, 5.0, True)
+    _cmd, sent = a.step(0, (5.0, 5.0, math.pi / 2), False, None, [], {"robot": 0, "type": "ice", "x": 5.1, "y": 5.35, "t": 0})
+    told = [(m["x"], m["y"]) for m in sent if m["type"] == "HAZARD"]
+    gx, gy = np.meshgrid(np.linspace(4.9, 6.9, 41), np.linspace(5.35, 6.75, 29))
+    gap = max(min(math.hypot(x - hx, y - hy) - hr for hx, hy, hr in a.hazards) for x, y in zip(gx.ravel(), gy.ravel()))
+    good = gap < 0.3 and sorted(told) == sorted((hx, hy) for hx, hy, _ in a.hazards)
+    ok &= good
+    print(f"{'alarm near the end of a 2 m edge: hazard reach':<46} {good!s:<6} {len(a.hazards)} discs, ice at most {gap:.2f} m outside one {'' if good else 'FAIL'}")
     print("\nall passed" if ok else "\nFAILED")
     return 0 if ok else 1
 

@@ -15,4 +15,4 @@ by any script here: they are a record.
 | `farend.json` | The lane split at the far end |
 | `first_pass.json` | Where the first pass loses time (paired tables) |
 | `dig.json` | The dig phase, checked for collisions (the 180 missions before any change, the burned first scoring, the hand-built layouts) |
-| `merge_checks.json` | Every "checked on the merged code" statement: the 40-mission regressions run at each merge, seed 214 on commit b58b212, the fresh-seed check of the dig merge |
+| `merge_checks.json` | Every "checked on the merged code" statement: the 40-mission regressions run at each merge (including the mapped-ice merge, `mapicemerge/`), seed 214 on commit b58b212, the fresh-seed check of the dig merge |
