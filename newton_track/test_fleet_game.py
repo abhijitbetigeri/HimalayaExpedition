@@ -2,16 +2,21 @@
 
     npy newton_track/test_fleet_game.py
 
-Five groups:
+Six groups:
 
-  scoring      the points, and the referee's dig rule (three, holding, 1.7 m, five seconds running)
+  scoring      the points under both sets of rules, and the referee's dig rule: the SAME three
+               robots, each with the beacon as its task, each holding still within 1.7 m for the
+               whole dig; the staged cases the evaluation found the old referee too lenient on
   level        beacon placement, and that a level is fleet_search's field for the same seed
   transceiver  every beacon in range, none beyond, none that is rescued, no names, same noise
+  paths        `path_len`: the planner's own route round mapped ice, as a distance
   allocation   `allocate` on hand-built tables: who goes where with 6, 5, 4, 3 standing, ties,
-               stickiness, swaps, losses; and that robots computing it independently agree
-  agents       `GameAgent`: filing reports under beacons, the referee's notice, and whole rounds on
-               point robots (`KinematicSim`) in which every robot's allocation is compared with
-               every other's at every tick
+               stickiness, swaps, losses; mapped ice in the way; a member that says it is not
+               getting there; `near3`; and that robots computing it independently agree
+  agents       `GameAgent`: filing reports under beacons, the referee's notice, the shared map of
+               reported ice, and whole rounds on point robots (`KinematicSim`) in which every
+               robot's allocation is compared with every other's at every tick, including a round
+               with a robot that cannot move, a round on the hard rules, and a round on a 5 m radio
 
 The last group moves robots, but with no physics: it tests the rules, not the walking.
 """
@@ -29,7 +34,7 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fleet_game as fg  # noqa: E402
 import fleet_search as fs  # noqa: E402
-from fleet_game import ASSOC, SWAP, Game, GameAgent, GameScenario, MultiTransceiver, Said, allocate  # noqa: E402
+from fleet_game import ASSOC, SWAP, Game, GameAgent, GameScenario, MultiTransceiver, Said, Track, allocate, path_len  # noqa: E402
 from fleet_search import POLICY_HZ, SENSE_RANGE  # noqa: E402
 
 RESULTS = []
@@ -43,19 +48,30 @@ def check(name: str, ok, detail: str = ""):
 # -- scoring ------------------------------------------------------------------
 
 
-def staged(n=6, seed=500, clock=180.0) -> Game:
+def staged(n=6, seed=500, clock=None, rules="classic", mode="team") -> Game:
     """A game on point robots with everybody parked far from every beacon."""
-    g = Game(seed, "team", n, clock, kinematic=True)
+    g = Game(seed, mode, n, clock, kinematic=True, rules=rules)
     for r in range(n):
-        g.sim._p[r] = (-20.0 - r, -20.0, 0.0)
-        g.agents[r].role = "sweep"
+        away(g, r)
     return g
 
 
-def put(g: Game, r: int, beacon: int, d: float, bearing: float = 0.0, role: str = "hold"):
+def put(g: Game, r: int, beacon: int, d: float, bearing: float = 0.0, role: str = "hold", task="same"):
+    """Stand robot `r` at distance `d` from a beacon, with that beacon as its task (or `task`: another beacon's index, or None).
+    It is placed, not walked there, so it has no history of moving."""
     b = g.scenario.beacons[beacon]
     g.sim._p[r] = (b[0] + d * math.cos(bearing), b[1] + d * math.sin(bearing), 0.0)
     g.agents[r].role = role
+    k = beacon if task == "same" else task
+    g.agents[r].task = None if k is None else Track(*g.scenario.beacons[k], 0.0, r, 0, r, found=True)
+    g._xy[r].clear()
+
+
+def away(g: Game, r: int):
+    g.sim._p[r] = (-20.0 - r, -20.0, 0.0)
+    g.agents[r].role = "sweep"
+    g.agents[r].task = None
+    g._xy[r].clear()
 
 
 def referee(g: Game, ticks: int):
@@ -147,6 +163,98 @@ def test_scoring():
     referee(g, 1)
     check("the clock ends the round", not done_early and g.done and g.ended == "clock")
 
+    print("scoring: what counts as a dig (the cases the old referee accepted)")
+    g = staged()
+    for r in (0, 1, 2):
+        put(g, r, 0, 1.0, 2.1 * r)
+    referee(g, 125)
+    away(g, 2), put(g, 3, 0, 1.0, 4.2)  # robot 2 walks off and robot 3 parks, on the same tick
+    referee(g, 60)
+    away(g, 1), put(g, 4, 0, 1.0, 2.1)
+    referee(g, 65)
+    check("always three holding for 5 s, but not the same three (0,1,2 then 0,1,3 then 0,3,4): no rescue", g.t_rescued[0] is None)
+    referee(g, dig - 65 - 1)
+    not_yet = g.t_rescued[0] is None
+    referee(g, 1)
+    check("...rescued when the last three have each held for 5 s, and credited to them", not_yet and g.t_rescued[0] == 185 + dig and g.rescued_by[0] == [0, 3, 4], f"{g.t_rescued[0]} {g.rescued_by[0]}")
+
+    g = staged()
+    for r in (0, 1, 2):
+        put(g, r, 0, 1.0, 2.1 * r, task=None)
+    referee(g, dig + 5)
+    check("three robots standing on a beacon they know nothing of are not digging", g.t_rescued[0] is None)
+    g = staged()
+    put(g, 0, 0, 1.0), put(g, 1, 0, 1.0, 2.1), put(g, 2, 0, 1.0, 4.2, task=1)
+    referee(g, dig + 5)
+    check("nor is a robot whose task is another beacon", g.t_rescued[0] is None)
+
+    g = staged(mode="swarm")
+    for r in (3, 4, 5):
+        put(g, r, 0, 1.2, 1.05 * r)
+    referee(g, 100)
+    for r in (0, 1, 2):
+        put(g, r, 0, 1.2, 1.05 * r)
+    referee(g, dig - 100)
+    check("six holding at one beacon: the dig is the three that have held longest", g.rescued_by[0] == [3, 4, 5], str(g.rescued_by[0]))
+    check("...and only those three are told", [r for r in range(6) if g._notice[r]] == [3, 4, 5], str(g._notice))
+    g = staged(mode="swarm")
+    for r in range(6):
+        put(g, r, 0, 1.2, 1.05 * r)
+    referee(g, dig)
+    check("six that parked on the same tick: three are told, the lower ids", [r for r in range(6) if g._notice[r]] == [0, 1, 2], str(g._notice))
+
+    def pacing(speed: float, ticks: int) -> Game:
+        g = staged()
+        for r in (0, 1, 2):
+            put(g, r, 0, 0.5, 2.1 * r)
+        for _ in range(ticks):
+            g.sim._p[0][0] += speed / POLICY_HZ * (1 if (g.t // 50) % 2 == 0 else -1)  # to and fro, turning every second
+            g.t += 1
+            g._referee()
+        return g
+
+    check("a robot labelled 'hold' that paces at 1 m/s inside the circle is not holding", pacing(1.0, 3 * dig).t_rescued[0] is None)
+    check("...nor at walking pace, 0.41 m/s", pacing(0.41, 3 * dig).t_rescued[0] is None)
+    check("...one stepping back to its mark at 0.1 m/s is", pacing(0.1, dig).t_rescued[0] == dig)
+    check("the line is HOLD_STEP in half a second", 0.1 * 0.5 < fg.HOLD_STEP < 0.41 * 0.5, f"{fg.HOLD_STEP} m")
+    g = staged()
+    for r in (0, 1, 2):
+        put(g, r, 0, 1.0, 2.1 * r)
+    g._cmd[0] = (0.5, 0.0, 0.0)
+    referee(g, dig + 5)
+    check("a robot labelled 'hold' whose legs are told to walk is not holding", g.t_rescued[0] is None)
+    g._cmd[0] = (fg.HOLD_CMD, 0.0, 0.0)
+    referee(g, dig)
+    check("...the station-keeping crawl is allowed", g.t_rescued[0] is not None)
+
+    print("scoring: the hard rules")
+    g = staged(rules="hard")
+    hard_dig = g.dig_ticks
+    check("a dig is 25 s; four victims; the 180 s clock as before", hard_dig == 1250 and g.nb == 4 and g.clock_s == 180.0, f"{hard_dig} {g.nb} {g.clock_s}")
+    for r in range(3):
+        put(g, r, 0, 1.0, 2.1 * r)
+    referee(g, hard_dig - 1)
+    not_yet = g.t_rescued[0] is None
+    referee(g, 1)
+    check("three holding for 24.98 s: not yet; for 25 s: rescued", not_yet and g.t_rescued[0] == hard_dig)
+    check("a rescue at 25 s of 180 is worth 86.1", g.score() == {"score": 86.1, "rescues": 1, "time_bonus": 0, "robots_lost": 0, "rescue_points": [86.1]}, str(g.score()))
+    check("100 at once, 50 at half time, nothing at the clock or after", [fg.rescue_points(t, 180.0) for t in (0, 90, 180, 200)] == [100.0, 50.0, 0.0, 0.0])
+    g = staged(rules="hard")
+    g.t_rescued = [30 * 50, 90 * 50, 60 * 50, 135 * 50]
+    check("rescues at 30, 60, 90 and 135 s: 83.3 + 66.7 + 50 + 25, and no bonus for finishing", g.score()["score"] == 225.0 and g.score()["time_bonus"] == 0, str(g.score()))
+    g.sim.down[4] = True
+    check("...less 30 for a robot lost", g.score()["score"] == 195.0)
+    late = staged(rules="hard")
+    late.t_rescued = [30 * 50, 120 * 50, 90 * 50, 135 * 50]
+    check("every rescue's time counts, not only the last: the second a minute later costs 33.3", abs(g.score()["score"] + 30 - late.score()["score"] - 33.3) < 0.11, str(late.score()))
+    g = staged(rules="hard")
+    g.t_rescued = [30 * 50, None, None, None]
+    check("a victim left buried is worth nothing", g.score()["score"] == 83.3)
+    g = staged()
+    g.t_rescued = [30 * 50, 60 * 50, 90 * 50]
+    check("the classic rules are untouched: the same round scores 300 + 90", g.score() == {"score": 390, "rescues": 3, "time_bonus": 90, "robots_lost": 0}, str(g.score()))
+    check("...and its dig is 5 s", g.dig_ticks == 250 and g.rules.name == "classic")
+
 
 # -- the level ----------------------------------------------------------------
 
@@ -174,6 +282,18 @@ def test_level():
     a, b = GameScenario.sample(507, 6), GameScenario.sample(507, 4)
     check("the level does not depend on team size (only the start line does)", a.beacons == b.beacons and a.patches == b.patches and len(b.starts) == 4)
     check("the same seed gives the same level", GameScenario.sample(507, 6).beacons == a.beacons)
+    four_ok, prefix, redrawn = True, 0, []
+    for seed in list(range(500, 600)) + list(range(700, 720)) + list(range(800, 840)):
+        g3, g4 = GameScenario.sample(seed, 6, 3), GameScenario.sample(seed, 6, 4)
+        four_ok &= len(g4.beacons) == 4 and all(math.hypot(a2[0] - b2[0], a2[1] - b2[1]) >= 4.0 for a2, b2 in itertools.combinations(g4.beacons, 2))
+        four_ok &= all(not p.contains(*b2, margin=fg.BEACON_ICE_MARGIN) for b2 in g4.beacons for p in g4.patches) and g4.patches == g3.patches
+        if g4.beacons[:3] == g3.beacons:
+            prefix += 1
+        else:
+            redrawn.append(seed)
+    check("hard rules: four beacons on every level 500-599, 700-719, 800-839, 4 m apart, off ice, same ice", four_ok)
+    check("...the first three are the classic level's, except where the fourth had no room and beacons 2-4 were drawn again",
+          prefix + len(redrawn) == 160 and all(GameScenario.sample(s2, 6, 4).beacons[0] == GameScenario.sample(s2, 6, 3).beacons[0] for s2 in redrawn), f"redrawn on {redrawn}")
 
 
 # -- the transceiver ----------------------------------------------------------
@@ -232,9 +352,60 @@ def test_transceiver():
     check("3000 pairs of worst-case estimates of TWO beacons 4 m apart are not", other_min > ASSOC, f"closest {other_min:.2f} m")
 
 
+# -- path length ----------------------------------------------------------------
+
+
+def test_paths():
+    print("paths: how far a robot has to walk")
+    ice = [(5.0, 5.0, fs.HAZARD_RADIUS)]
+    check("nothing mapped: the straight line", path_len((0.0, 0.0), (3.0, 4.0)) == 5.0)
+    check("ice mapped off the line: the straight line", abs(path_len((0.0, 0.0), (0.0, 10.0), ice) - 10.0) < 1e-9)
+    d = path_len((5.0, 0.0), (5.0, 10.0), ice)
+    check("ice on the line: further than the straight line", 10.3 < d < 13.0, f"{d:.2f} m for 10 m")
+    planned = fs.plan_path((5.0, 0.0), (5.0, 10.0), fs.keep_out_discs((5.0, 10.0), ice))
+    legs = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip([(5.0, 0.0)] + planned, planned))
+    check("...by exactly the planner's own route", abs(d - legs) < 1e-9 and len(planned) > 1, f"{len(planned)} legs")
+    check("...whose first leg is where route() sends the robot", fs.route((5.0, 0.0), (5.0, 10.0), ice) == planned[0])
+    check("the same answer with and without the cache", path_len((5.0, 0.0), (5.0, 10.0), ice, cached=False) == d)
+    beside = path_len((5.0, 0.0), (5.0, 6.6), ice)  # a beacon 1.6 m from the hazard's centre, inside its keep-out zone
+    check("a beacon beside mapped ice can be walked to", 6.6 < beside < 12.0, f"{beside:.2f} m")
+    ring = [(5.0 + 2.2 * math.cos(a), 5.0 + 2.2 * math.sin(a), fs.HAZARD_RADIUS) for a in np.arange(8) * math.pi / 4]
+    boxed = path_len((5.0, 5.0), (5.0, 12.0), ring)
+    check("no way out through the mapped ice: the straight line plus NO_WAY_M", abs(boxed - 7.0 - fg.NO_WAY_M) < 1e-9, f"{boxed:.1f}")
+
+
 # -- the allocation rule ------------------------------------------------------
 
 LINE = {r: Said(1.0 + 2.0 * r, 6.0) for r in range(6)}  # six robots abreast in their lanes at y = 6
+
+
+def near3_reference(robots: dict, beacons: list) -> dict:
+    """The evaluator's baseline as it wrote it (evaluator/run_baseline.py), to hold `allocate(..., "near3")` to."""
+    ids = sorted(robots)
+    nb = len(beacons)
+    saying = {k: [r for r in ids if robots[r].task == k] for k in range(nb)}
+    rank = sorted(range(nb), key=lambda k: (-min(len(saying[k]), 3), k))
+    teams, taken = {}, set()
+    for k in rank[: len(ids) // 3]:
+        near = lambda r: (math.hypot(robots[r].x - beacons[k][0], robots[r].y - beacons[k][1]), r)  # noqa: E731
+        team = sorted((r for r in saying[k] if r not in taken), key=near)[:3]
+        free = sorted((r for r in ids if r not in taken and r not in team and robots[r].task is None), key=near)
+        team += free[: 3 - len(team)]
+        if len(team) < 3:
+            other = sorted((r for r in ids if r not in taken and r not in team), key=near)
+            team += other[: 3 - len(team)]
+        teams[k] = team
+        taken.update(team)
+    out = {r: (None, False) for r in robots}
+    for k, members in teams.items():
+        if not members:
+            continue
+        near = lambda r: (math.hypot(robots[r].x - beacons[k][0], robots[r].y - beacons[k][1]), r)  # noqa: E731
+        leading = [r for r in members if robots[r].lead and robots[r].task == k]
+        lead = min(leading) if leading else min(members, key=near)
+        for r in members:
+            out[r] = (k, r == lead)
+    return out
 
 
 def teams_of(alloc: dict) -> dict:
@@ -251,7 +422,7 @@ def lead_of(alloc: dict, k: int):
 
 def said(alloc: dict, table: dict, parked=()) -> dict:
     """The table after every robot has announced what `alloc` gave it."""
-    return {r: Said(table[r].x, table[r].y, alloc[r][0], alloc[r][1], r in parked) for r in table}
+    return {r: Said(table[r].x, table[r].y, alloc[r][0], alloc[r][1], r in parked, table[r].blocked) for r in table}
 
 
 def test_allocation():
@@ -361,6 +532,65 @@ def test_allocation():
     a20 = allocate(crowd, [A], False)
     check("four robots answered one call: the parked and the nearer stay", teams_of(a20)[0] == [0, 1, 2], str(teams_of(a20)))
 
+    print("allocation: mapped ice in the way")
+    T = {0: Said(6.0, 6.5), 1: Said(5.0, 11.0), 2: Said(7.0, 11.0), 3: Said(9.9, 10.0), 4: Said(1.0, 1.0), 5: Said(11.0, 1.0)}
+    G = [(6.0, 10.0)]
+    wall = [(6.0, 8.2, fs.HAZARD_RADIUS)]  # between robot 0 and the beacon
+    walk0, walk3 = path_len((6.0, 6.5), G[0], wall), path_len((9.9, 10.0), G[0], wall)
+    h0 = allocate(T, G, False)
+    check("no ice mapped: robot 0, 3.5 m below the beacon, is on the team", teams_of(h0)[0] == [0, 1, 2], str(teams_of(h0)))
+    h1 = allocate(T, G, False, hazards=wall)
+    check(f"ice mapped between them: its walk is {walk0:.1f} m, and robot 3 with {walk3:.1f} m of clear snow goes instead",
+          walk0 > walk3 + SWAP and teams_of(h1)[0] == [1, 2, 3], str(teams_of(h1)))  # fmt: skip
+    going = said(h0, T)
+    h2 = allocate(going, G, False, hazards=wall)
+    check("...also when robot 0 was already on its way and the ice has only now been reported", teams_of(h2)[0] == [1, 2, 3], str(teams_of(h2)))
+    h3 = allocate(said(h2, going), G, False, hazards=wall)
+    check("...and the new team stays", teams_of(h3) == teams_of(h2))
+    check("ice that is nowhere near changes nothing", allocate(T, G, False, hazards=[(2.0, 3.0, fs.HAZARD_RADIUS)]) == h0)
+    check("`swarm` and `near3` do not look at the map", allocate(T, G, False, "near3", hazards=wall) == allocate(T, G, False, "near3")
+          and allocate(T, G, False, "swarm", hazards=wall) == allocate(T, G, False, "swarm"))  # fmt: skip
+
+    print("allocation: a member that is not getting there")
+    # Level 599 at 50 s, as the evaluator traced it. Robots 2 and 3 are parked at the last beacon; robot 5 turns to and
+    # fro between two mapped hazards 5 m from it; robots 0, 1 and 4 have nothing to do and none is a metre nearer.
+    B599 = [(5.07, 12.81)]
+    H599 = [(9.15, 8.25, fs.HAZARD_RADIUS), (8.74, 11.83, fs.HAZARD_RADIUS)]
+    T599 = {0: Said(1.1, 9.2), 1: Said(2.7, 8.3), 2: Said(4.0, 12.1, 0, False, True), 3: Said(5.0, 12.6, 0, True, True), 4: Said(7.6, 7.2), 5: Said(9.5, 10.1, 0)}
+    s0 = allocate(T599, B599, True, hazards=H599)
+    check("level 599: by distance alone the stuck robot keeps its place (nobody is a metre nearer)", teams_of(s0)[0] == [2, 3, 5], str(teams_of(s0)))
+    stuck = dict(T599)
+    stuck[5] = Said(9.5, 10.1, 0, False, False, frozenset({0}))
+    s1 = allocate(stuck, B599, True, hazards=H599)
+    check("...once it says it is not getting there, the nearest idle robot takes its place", teams_of(s1) == {0: [1, 2, 3], None: [0, 4, 5]}, str(teams_of(s1)))
+    s2 = allocate(said(s1, stuck, parked=(2, 3)), B599, True, hazards=H599)
+    check("...and the dig is not handed back to it", teams_of(s2) == teams_of(s1), str(teams_of(s2)))
+    moved = said(s1, stuck, parked=(2, 3))
+    moved[1] = Said(4.5, 11.0, 0)  # the replacement is nearly there; the blocked robot is still nearer than robot 0 or 4
+    check("...nor when the replacement arrives", teams_of(allocate(moved, B599, True, hazards=H599))[0] == [1, 2, 3])
+    only = {r: stuck[r] for r in (2, 3, 5)}
+    check("with nobody else standing it is still the third digger", teams_of(allocate(only, B599, True, hazards=H599)) == {0: [2, 3, 5]})
+    two = dict(stuck)
+    two[5] = Said(9.5, 10.1, None, False, False, frozenset({0}))
+    s3 = allocate(two, [B599[0], (10.5, 6.0)], True, hazards=H599)
+    check("blocked from one beacon, it is still picked for another", 5 in teams_of(s3)[1] and 5 not in teams_of(s3)[0], str(teams_of(s3)))
+    check("`near3` has no such rule: a robot that said it is on a beacon stays on it", teams_of(allocate(stuck, B599, True, "near3"))[0] == [2, 3, 5])
+
+    print("allocation: near3, the simple baseline")
+    n1 = allocate(LINE, [A], False, "near3")
+    check("one beacon: the three nearest dig, three search; the nearest leads", teams_of(n1) == {0: [0, 1, 2], None: [3, 4, 5]} and lead_of(n1, 0) == 1, str(teams_of(n1)))
+    n2 = allocate(LINE, close, False, "near3")
+    check("two beacons that want the same robots: the older takes its three nearest, the other gets what is left",
+          teams_of(n2) == {0: [1, 2, 3], 1: [0, 4, 5]}, str(teams_of(n2)))  # fmt: skip
+    n3 = allocate(moved_free := {**said(n1, LINE), 3: Said(4.5, 7.8), 0: Said(0.2, 5.0, 0)}, [A], False, "near3")
+    check("a member still walking is not swapped for a free robot that is nearer", teams_of(n3)[0] == [0, 1, 2] and teams_of(allocate(moved_free, [A], False))[0] == [1, 2, 3])
+    n4 = allocate({r: LINE[r] for r in range(5)}, [A, B], True, "near3")
+    check("five standing, all beacons known: one dig, and the spare two do not go and wait at the next", teams_of(n4) == {0: [0, 1, 2], None: [3, 4]}, str(teams_of(n4)))
+    n5 = allocate(LINE, [A, B, C], True, "near3")
+    check("three beacons, six robots: two digs", sorted(len(v) for k, v in teams_of(n5).items() if k is not None) == [3, 3])
+    short = {r: v for r, v in said(n1, LINE).items() if r != 1}
+    check("a robot lost from the dig: the nearest free robot fills in", teams_of(allocate(short, [A], False, "near3"))[0] == [0, 2, 3])
+
     print("allocation: ties and agreement")
     tie = {0: Said(2.0, 5.0), 1: Said(6.0, 5.0), 2: Said(4.0, 3.0), 3: Said(4.0, 7.0), 4: Said(4.0, 1.0), 5: Said(4.0, 9.0)}
     a21 = allocate(tie, [(4.0, 5.0)], False)
@@ -369,20 +599,28 @@ def test_allocation():
     check("the answer does not depend on the order the table is held in", allocate(shuffled, [A, B], False) == a2)
 
     rng = random.Random(4)
-    fixed = total = one_job = 0
-    for _ in range(300):
+    fixed = total = one_job = order = same_near3 = 0
+    for i in range(300):
         n = rng.choice((3, 4, 5, 6))
         beacons = [(rng.uniform(1, 11), rng.uniform(5, 13)) for _ in range(rng.choice((1, 2, 3)))]
         table = {r: Said(rng.uniform(0, 12), rng.uniform(0, 14), rng.choice((None, None, 0, 1, 2)), rng.random() < 0.3, rng.random() < 0.3) for r in range(n)}
+        ice = []
+        if i >= 100:  # the last 200 with mapped ice, and with robots that say they cannot get to a beacon
+            ice = [(rng.uniform(1, 11), rng.uniform(3, 13), fs.HAZARD_RADIUS) for _ in range(rng.choice((1, 2, 3)))]
+            table = {r: Said(v.x, v.y, v.task, v.lead, v.parked and rng.random() < 0.8, frozenset(k for k in range(3) if rng.random() < 0.15)) for r, v in table.items()}
         known = rng.random() < 0.5
-        first = allocate(table, beacons, known)
-        again = allocate(said(first, table, parked={r for r in table if table[r].parked}), beacons, known)
+        first = allocate(table, beacons, known, hazards=ice)
+        again = allocate(said(first, table, parked={r for r in table if table[r].parked}), beacons, known, hazards=ice)
         total += 1
         fixed += again == first
+        order += allocate(dict(reversed(list(table.items()))), beacons, known, hazards=tuple(ice)) == first
         sizes = [len(v) for k, v in teams_of(first).items() if k is not None]
         one_job += all(s <= 3 for s in sizes) and sum(s == 3 for s in sizes) <= n // 3 and all(isinstance(lead_of(first, k), int) for k in teams_of(first) if k is not None)
-    check("300 random tables: announcing the answer and asking again gives the same answer", fixed == total, f"{fixed}/{total}")
+        same_near3 += allocate(table, beacons, known, "near3", hazards=ice) == near3_reference(table, beacons)
+    check("300 random tables, 200 of them with mapped ice and blocked robots: announcing the answer and asking again gives the same answer", fixed == total, f"{fixed}/{total}")
     check("...no team over three, no more full teams than robots allow, one lead each", one_job == total, f"{one_job}/{total}")
+    check("...the same answer whatever order the table is held in", order == total, f"{order}/{total}")
+    check("...and `near3` is the evaluator's baseline, table for table", same_near3 == total, f"{same_near3}/{total}")
 
     sw = allocate(LINE, [B, A], False, "swarm")
     check("swarm: every robot to the oldest beacon, nearest leads", teams_of(sw) == {0: [0, 1, 2, 3, 4, 5]} and lead_of(sw, 0) == 4, str(teams_of(sw)))
@@ -486,10 +724,29 @@ def test_agents():
     c.step(51, (7.0, 6.0, 1.57), False, [(1.6, (7.1, 7.6))], [], None)
     check("...then it takes the beacon and leads", c.task is not None and c.lead and c.role == "locate", f"{c.role}")
 
+    print("agents: the map of reported ice that the allocation uses")
+    a, b = GameAgent(0, 6, 1.0), GameAgent(1, 6, 3.0)
+    _cmd, out = a.step(100, (4.0, 7.0, 1.57), False, [], [], {"x": 4.0, "y": 7.2})  # robot 0's own reflex reports ice
+    mine = [m for m in out if m["type"] == "HAZARD"]
+    # One alarm maps two discs side by side (fleet_search.HAZARD_SPREAD), so the robot says two HAZARDs.
+    check("a robot that meets ice walks by it at once, and says so", len(mine) == 2 and len(a.hazards) == 2)
+    check("...but allocates by it a tick later, when the team has it too", a.said_hazards == [])
+    other = {"type": "HAZARD", "x": mine[0]["x"] + 0.4, "y": mine[0]["y"], "from": 2}  # robot 2 reports the same patch, 0.4 m off, on the same tick
+    a.step(101, (4.0, 7.0, 1.57), False, [], [other], None)
+    b.step(101, (6.0, 7.0, 1.57), False, [], [other] + [{**m, "from": 0} for m in mine], None)  # robot 1 hears all three, robot 2's first
+    mine_xy = [(m["x"], m["y"]) for m in mine]
+    check("two reports of one patch on one tick: both robots file the same ones, whoever heard which first",
+          a.said_hazards == b.said_hazards and [h[:2] for h in a.said_hazards] == mine_xy, f"{a.said_hazards} {b.said_hazards}")  # fmt: skip
+    relay = {"type": "POSE", "x": 9.0, "y": 9.0, "role": "sweep", "slot": None, "hazards": mine_xy + [(9.0, 11.0)], "from": 3}
+    a.step(102, (4.0, 7.0, 1.57), False, [], [relay], None)
+    check("ice relayed on a heartbeat is filed too, once", [h[:2] for h in a.said_hazards] == mine_xy + [(9.0, 11.0)], str(a.said_hazards))
+
     print("agents: whole rounds on point robots, every robot's allocation compared every tick")
-    for seed, n, mode in ((500, 6, "team"), (503, 6, "team"), (505, 4, "team"), (501, 6, "swarm"), (506, 5, "team")):
-        g = Game(seed, mode, n, kinematic=True)
-        ticks = disagree = own_wrong = phantom = over_three = 0
+    for seed, n, mode, rules in ((500, 6, "team", "classic"), (503, 6, "team", "classic"), (505, 4, "team", "classic"), (501, 6, "swarm", "classic"),
+                                 (506, 5, "team", "classic"), (504, 6, "near3", "classic"), (507, 6, "team-resplit", "classic"), (502, 6, "team", "hard"),
+                                 (502, 6, "near3", "hard")):  # fmt: skip
+        g = Game(seed, mode, n, kinematic=True, rules=rules)
+        ticks = disagree = own_wrong = phantom = over_three = maps_differ = early = 0
         while not g.done:
             g.tick()
             if g.t <= 2 * fs.HEARTBEAT:
@@ -498,12 +755,13 @@ def test_agents():
             views = [g.agents[r].team_view for r in up]
             ticks += 1
             disagree += any(v != views[0] for v in views)
+            maps_differ += any(g.agents[r].said_hazards != g.agents[up[0]].said_hazards for r in up)
             for r in up:
                 a = g.agents[r]
                 mine = views[0].get(r, (None, False))
                 own_wrong += mine != (None if a.task is None else a.task.age_key(), a.lead)
-                phantom += len(a.tracks) > 3 or any(min(math.hypot(t.x - b[0], t.y - b[1]) for b in g.scenario.beacons) > 1.2 for t in a.tracks)
-            if mode == "team":
+                phantom += len(a.tracks) > g.nb or any(min(math.hypot(t.x - b[0], t.y - b[1]) for b in g.scenario.beacons) > 1.2 for t in a.tracks)
+            if mode != "swarm":
                 sizes = {}
                 for r in up:
                     if g.agents[r].task is not None:
@@ -511,13 +769,20 @@ def test_agents():
                         sizes[key] = sizes.get(key, 0) + 1
                 over_three += any(v > 3 for v in sizes.values())
         res = g.result()
-        check(f"seed {seed}, {n} robots, {mode}: all tables agree on all {ticks} ticks", disagree == 0, f"{disagree} ticks differ")
+        name = f"seed {seed}, {n} robots, {mode}" + ("" if rules == "classic" else f", {rules} rules")
+        check(f"{name}: all tables agree on all {ticks} ticks", disagree == 0 and res["probe"]["disagree_ticks"] == 0, f"{disagree} ticks differ")
+        check(f"  all robots hold the same map of reported ice ({len(g.agents[0].said_hazards)} hazards at the end)", maps_differ == 0, f"{maps_differ} ticks differ")
         check("  each robot does what the others think it does", own_wrong == 0, f"{own_wrong} robot-ticks")
         check("  no beacon invented, none counted twice", phantom == 0, f"{phantom}")
-        if mode == "team":
-            check("  never more than three on one beacon", over_three == 0, f"{over_three} ticks")
+        if mode != "swarm":
+            check("  never more than three on one beacon", over_three == 0 and res["probe"]["max_on_one_beacon"] <= 3, f"{over_three} ticks")
+        if rules == "hard":
+            waits = [round(b - a, 1) for a, b in zip(res["t_heard_s"], res["t_rescued_s"]) if b is not None]
+            check("  no victim is out sooner than 25 s after it was first heard", all(w >= 25.0 for w in waits), str(waits))
+            pts = round(sum(fg.rescue_points(t, 180.0) for t in res["t_rescues_s"]), 1)
+            check(f"  the score is the rescues' worth ({res['score']})", res["score"] == pts and res["robots_lost"] == 0, f"{res['score']} vs {pts}")
         check("  nobody commanded faster than V_SWEEP", res["v_over_limit_ticks"] == 0 and res["v_cmd_max"] <= fs.V_SWEEP + 1e-9, f"max {res['v_cmd_max']}")
-        check(f"  the round finishes ({res['rescues']} rescued, {res['round_s']} s, {res['ended']})", res["rescues"] == 3 or res["ended"] in ("clock", "stalled"))
+        check(f"  the round finishes ({res['rescues']} rescued, {res['round_s']} s, {res['ended']})", res["rescues"] == g.nb or res["ended"] in ("clock", "stalled"))
 
     # losses: with no reflex a point robot that steps on ice is gone, so these rounds re-plan with 5, 4 and 3 standing
     lost_seen, agree, never_over, finished = set(), True, True, True
@@ -544,6 +809,110 @@ def test_agents():
     check("  never more than three on one beacon", never_over)
     check("  all three rescued whenever three robots are left, and the round is over when they are not", finished)
 
+    print("agents: am I getting to my beacon (the progress check, one agent, hand-fed poses)")
+
+    def walker(hazards=()):
+        a = GameAgent(0, 6, 1.0, "team")
+        a.task = Track(6.0, 8.0, 0.0, 0, 0, 0, found=True)
+        a.role = "converge"
+        a.hazards = list(hazards)
+        return a
+
+    def feed(a, poses, t0=0, reflex_at=()):
+        for i, (x, y) in enumerate(poses):
+            t = t0 + i
+            a._getting_there(t, (x, y, 0.0), t in reflex_at)
+        return [g[0] for g in a.gave_up]
+
+    hz = [(6.0, 5.5, fs.HAZARD_RADIUS)]  # mapped ice between the start and the beacon
+    route_pts = fs.plan_path((6.0, 3.0), (6.0, 8.0), fs.keep_out_discs((6.0, 8.0), hz))
+    poly = [(6.0, 3.0)] + route_pts
+    walk = []
+    for (ax, ay), (bx, by) in zip(poly, poly[1:]):
+        n = max(1, int(math.hypot(bx - ax, by - ay) / (0.41 / POLICY_HZ)))
+        walk += [(ax + (bx - ax) * i / n, ay + (by - ay) * i / n) for i in range(n)]
+    a = walker(hz)
+    line = [math.hypot(6.0 - x, 8.0 - y) for x, y in walk]
+    check(f"a robot walking the planner's way round mapped ice ({len(walk) / POLICY_HZ:.0f} s, straight-line distance growing for "
+          f"{sum(b > a2 for a2, b in zip(line, line[1:])) / POLICY_HZ:.0f} s of it) is getting there", feed(a, walk) == [])  # fmt: skip
+    a = walker()
+    dither = [(6.0 + 0.1 * math.sin(i / 25.0), 3.0) for i in range(int(20 * POLICY_HZ))]
+    gave = feed(a, dither)
+    check(f"one turning on the spot 5 m out says so after {fg.STUCK_S:.0f} s", len(gave) == 1 and abs(gave[0] - fg.STUCK_S * POLICY_HZ) <= fs.HEARTBEAT, str(gave))
+    a = walker()
+    first = feed(a, dither[: int(4 * POLICY_HZ)])
+    a.hazards.append((1.0, 12.0, fs.HAZARD_RADIUS))  # ice reported far away halfway through: the count goes on
+    gave = feed(a, dither[int(4 * POLICY_HZ):], t0=int(4 * POLICY_HZ))
+    check("...and a hazard reported elsewhere on the field meanwhile does not restart the count", not first and len(gave) == 1 and abs(gave[0] - fg.STUCK_S * POLICY_HZ) <= fs.HEARTBEAT, str(gave))
+    a = walker()
+    gave = feed(a, dither, reflex_at=range(int(5 * POLICY_HZ), int(6 * POLICY_HZ)))
+    check("a spell in the slip reflex restarts it", len(gave) == 1 and gave[0] >= 14 * POLICY_HZ - fs.HEARTBEAT, str(gave))
+    a = walker()
+    a.role = "hold"
+    check("a robot parked where it means to stand is never flagged", feed(a, dither) == [])
+    a = GameAgent(0, 6, 1.0, "near3")
+    a.task, a.role = Track(6.0, 8.0, 0.0, 0, 0, 0, found=True), "converge"
+    check("near3 does not keep count", feed(a, dither) == [])
+
+    print("agents: a member of a dig team that cannot move")
+
+    def frozen_round(mode: str):
+        """Seed 503 on point robots. The first robot that is called to a dig from more than 3 m away has its legs stop
+        for the rest of the round: it is told to walk and goes nowhere, as on level 599."""
+        g = Game(503, mode, 6, kinematic=True)
+        who = t_frozen = beacon = None
+        disagree = 0
+        while not g.done:
+            g.tick()
+            up = [r for r in range(6) if not g.sim.down[r]]
+            views = [g.agents[r].team_view for r in up]
+            disagree += g.t > 2 * fs.HEARTBEAT and any(v != views[0] for v in views)
+            if who is None:
+                for r in up:
+                    a = g.agents[r]
+                    if a.task is not None and a.role == "converge" and math.hypot(a.task.x - g.sim.pose(r)[0], a.task.y - g.sim.pose(r)[1]) > 3.0:
+                        who, t_frozen, beacon = r, g.t, g._beacon_of(a.task)
+                        g.sim.frozen[r] = True
+                        break
+        return g, who, t_frozen, beacon, disagree
+
+    g, who, t_frozen, beacon, disagree = frozen_round("team")
+    res = g.result()
+    gave = [e for e in res["gave_up"] if e["robot"] == who]
+    check(f"team: robot {who}, frozen at {t_frozen / 50:.1f} s on its way to beacon {beacon}, says it is not getting there",
+          bool(gave) and gave[0]["beacon"] == beacon, str(res["gave_up"]))  # fmt: skip
+    wait = gave[0]["t_s"] - t_frozen / 50 if gave else math.nan
+    check(f"...after {fg.STUCK_S:.0f} s without {fg.PROGRESS_M} m of progress, not sooner, though hazards were reported meanwhile",
+          fg.STUCK_S - fs.HEARTBEAT / POLICY_HZ - 0.05 <= wait <= fg.STUCK_S + 2 * fs.HEARTBEAT / POLICY_HZ, f"{wait:.2f} s")  # fmt: skip  (heartbeat sampling, times rounded to 0.1 s)
+    later = [e for e in gave[1:] if e["beacon"] == beacon]
+    check("...gives that beacon up once (it is not offered back), and any other beacon it is sent to later it gives up the same way",
+          not later and all(e["t_s"] > gave[0]["t_s"] for e in gave[1:]), str(gave))  # fmt: skip
+    check("...is replaced, and the victim is dug out by three others", res["t_rescued_s"][beacon] is not None and who not in res["rescued_by"][beacon], str(res["rescued_by"]))
+    check("...all three victims are out", res["rescues"] == 3, f"{res['rescues']} at {res['t_rescues_s']}")
+    check("...every robot computed the same allocation on every tick, the tick it changed included", disagree == 0, f"{disagree} ticks differ")
+    # The probe also counts spare robots: with one beacon left, robots outside the dig team carry it as their task.
+    # What matters is that no robot of the team that dug a victim out was stuck on the way to it.
+    stuck_diggers = [e for e in res["probe"]["stuck"] if e["robot"] in (res["rescued_by"][e["beacon"]] or ())]
+    check("...and no dig waited more than 10 s for a robot that was not coming", not stuck_diggers, str(res["probe"]["stuck"]))
+    g3, who3, t3, beacon3, _ = frozen_round("near3")
+    res3 = g3.result()
+    check(f"near3, the same round (robot {who3} frozen at {t3 / 50:.1f} s): it keeps its place and that victim stays buried",
+          res3["t_rescued_s"][beacon3] is None and res3["ended"] == "clock" and res3["probe"]["stuck_episodes"] >= 1,
+          f"{res3['rescues']} rescued, ended {res3['ended']}, stuck {[(e['robot'], e['stuck_s']) for e in res3['probe']['stuck']]}")  # fmt: skip
+
+    print("agents: the radio option")
+    clean = Game(500, "team", kinematic=True)
+    short = Game(500, "team", kinematic=True, radio_range=5.0)
+    check("no option: the plain bus; a range: the radio study's bus with that range", type(clean.bus) is fs.Bus and type(short.bus).__name__ == "LossyBus" and short.bus.range_m == 5.0)
+    while not short.done:
+        short.tick()
+    res = short.result()
+    check("a round on a 5 m radio is played to the end, and the robots do disagree on who digs", res["ended"] in ("all rescued", "clock", "stalled") and res["probe"]["disagree_share"] > 0.05,
+          f"{res['rescues']} rescued, disagree on {100 * res['probe']['disagree_share']:.0f} % of ticks, up to {res['probe']['max_on_one_beacon']} on one beacon")  # fmt: skip
+    check("...and the result says which radio it was", res["radio_range"] == 5.0 and clean.result()["radio_range"] is None)
+    lossy = Game(500, "team", kinematic=True, radio_loss=0.5)
+    check("loss alone also takes the lossy bus; solo has no radio whatever is asked", lossy.bus.loss == 0.5 and type(Game(500, "solo", kinematic=True, radio_range=5.0).bus) is fs.Bus)
+
     r1 = fg.run(504, "team", kinematic=True)
     r2 = fg.run(504, "team", kinematic=True)
     for r in (r1, r2):
@@ -557,6 +926,7 @@ def main() -> int:
     test_scoring()
     test_level()
     test_transceiver()
+    test_paths()
     test_allocation()
     test_agents()
     bad = RESULTS.count(False)

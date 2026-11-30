@@ -28,8 +28,8 @@ from fleet_search import ASSEMBLED_WITHIN, FIELD  # noqa: E402
 COLORS = ["#d1495b", "#edae49", "#00798c", "#30638e", "#6a4c93", "#3a7d44"]
 
 
-def play(seed: int, mode: str, robots: int):
-    game = fg.Game(seed, mode, robots)
+def play(seed: int, mode: str, robots: int, rules: str = "classic", radio_range: float | None = None):
+    game = fg.Game(seed, mode, robots, rules=rules, radio_range=radio_range)
     track, shots = [], []  # track: per 0.2 s, per robot (x, y, down); shots: (label, len(track), rescued so far)
     rescued = 0
     while not game.done:
@@ -72,9 +72,11 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=540)
     ap.add_argument("--mode", default="team", choices=fg.MODES)
     ap.add_argument("--robots", type=int, default=fg.N_ROBOTS)
+    ap.add_argument("--rules", default="classic", choices=tuple(fg.RULES))
+    ap.add_argument("--radio-range", type=float, default=None, metavar="M")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
-    game, track, shots = play(args.seed, args.mode, args.robots)
+    game, track, shots = play(args.seed, args.mode, args.robots, args.rules, args.radio_range)
     res = game.result()
     panels = [("10 s in: the sweep", min(len(track), 50), [False] * game.nb)] + shots
     if len(panels) < 4:
@@ -83,13 +85,15 @@ def main() -> int:
     for ax, (title, upto, rescued) in zip(axes, panels):
         draw(ax, game, track, upto, rescued, title)
     fig.suptitle(
-        f"Snowfield Rescue, level {args.seed}, strategy '{args.mode}', {game.n} robots: score {res['score']}  "
+        f"Snowfield Rescue, level {args.seed}, strategy '{args.mode}', {game.n} robots"
+        + ("" if args.rules == "classic" else f", {args.rules} rules") + ("" if args.radio_range is None else f", {args.radio_range:g} m radio")
+        + f": score {res['score']}  "
         f"({res['rescues']} rescued, {res['robots_lost']} lost, {res['round_s']:.0f} s)\n"
         "stars: buried beacons (green once rescued)   blue: ice the robots cannot see   lines: each robot's track   X: fallen",
         fontsize=12,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    out = pathlib.Path(args.out or f"demo/newton_game_seed{args.seed}_{args.mode}.png")
+    out = pathlib.Path(args.out or f"demo/newton_game_seed{args.seed}_{args.mode}" + ("" if args.rules == "classic" else f"_{args.rules}") + ".png")
     out.parent.mkdir(exist_ok=True)
     fig.savefig(out, dpi=110)
     print(f"wrote {out}  score {res['score']}")

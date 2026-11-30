@@ -9,7 +9,7 @@ victims and a dig that takes exactly three robots, who goes where.
 
 ![One round, strategy "team"](demo/newton_game_seed540_team.png)
 
-Level 540, six robots, on the current code. The line sweeps up the field, two
+Level 540, six robots, on the code of commit 4a8dd57. The line sweeps up the field, two
 beacons are heard within seconds of each other and the team splits three and
 three (rescues at 39 s and 41 s), then three robots walk to the last beacon
 (59 s). The stars are beacons, the blue squares are ice the robots cannot see,
@@ -39,6 +39,38 @@ Score for a round:
 One level is one seed. The ice and the first beacon are the ones
 `fleet_search.py` draws for that seed.
 
+Those are the **classic** rules, the default. **`--rules hard`** changes three
+things and nothing else:
+
+| | Classic | Hard |
+|---|---|---|
+| Victims | 3 | 4 (where four will not fit 4 m apart, beacons 2-4 are drawn again) |
+| Dig | 5 s | 25 s |
+| Each rescue | +100, plus 1 per second left if all are out | 100 at t = 0, falling in a straight line to 0 at 180 s; no finishing bonus |
+| Each robot lost | -30 | -30 |
+
+The hard rules exist because the classic score cannot see whether the team
+agrees on who digs (see the independent evaluation below). They were chosen
+on point-robot rounds on levels 500-519 by asking one question: how much does
+a 5 m radio, on which robots disagree most of the time, cost the team?
+
+| Candidate rules | Cost of a 5 m radio, mean points | Levels worse / better | p |
+|---|---|---|---|
+| dig 5 s, 3 victims | 4.8 | 14 / 6 | 0.12 |
+| dig 25 s, 3 victims | 6.0 | 13 / 7 | 0.26 |
+| dig 5 s, 4 victims | 7.9 | 15 / 4 | 0.02 |
+| dig 25 s, 4 victims | 17.3 | 16 / 3 | 0.004 |
+
+The longer dig and the fourth victim only matter together. The decaying score
+is needed too: the same rounds scored the classic way show +10.3 (p = 0.06).
+
+**What counts as a dig** (both rule sets): the same three robots for the
+whole dig. Each must be standing, have that beacon as its own task, and be
+holding by its own controller: commanded at 0.2 m/s or less and moved no more
+than 0.15 m in half a second. Parked robots were measured moving at most
+0.12 m in half a second; walking at sweep pace is 0.21 m. Only those three are
+told the beacon has gone silent.
+
 ## What an agent knows
 
 There is no central planner. Each robot decides its own walking command from:
@@ -50,18 +82,21 @@ There is no central planner. Each robot decides its own walking command from:
 - the rules, including that there are three victims.
 
 The referee knows where the beacons and the ice are. It tells the robots one
-thing: "the beacon you are standing on has gone silent". Every robot holding
-within range of that beacon is told, which in a swarm is often four to six
-robots, not only three. They pass it on by radio. A beacon has no identity for the agents
+thing: "the beacon you are standing on has gone silent", and only the three
+that dug it out. They pass it on by radio. A beacon has no identity for the agents
 beyond where it is: two position estimates within 2 m are the same burial.
 
-## The three strategies
+## The strategies
 
 The same levels are played by each. This is the league.
 
 - **team**: three robots dig, the rest keep searching. Every robot evaluates
   the same rule on what has been said on the radio and reads off its own row,
   so the team agrees without a leader.
+- **near3**: the baseline `team` has to beat. Same capacity and the same order
+  of beacons, but each beacon simply takes its three nearest free robots. It
+  was the independent evaluator's twenty-line baseline and is now in the
+  league.
 - **swarm**: radio on, simplest allocation. Every robot that hears of a
   beacon goes to it; when it is out, everyone goes back to searching.
 - **solo**: radio off. Each robot stands on the first beacon it hears.
@@ -74,10 +109,17 @@ The `team` rule, in order:
    oldest. Work in progress is never dropped for a newer signal.
 3. **Who.** A dig starts when its third robot arrives. Of every way to give
    each chosen beacon three robots, take the one where the farthest members
-   have the least to walk.
-4. **Stick.** The announced split is kept unless a better one is more than
+   have the least to walk. "To walk" is the length of the route the robot's
+   own planner would take round the ice reported on the radio, not a straight
+   line. Every robot files reported ice in the same order, so all hold the
+   same map.
+4. **Replace a member that is not getting there.** A robot on its way to a dig
+   that has not come 0.5 m nearer, by route, in 8 s says so on its heartbeat.
+   Every robot then counts it 30 m further from that beacon, and a free robot
+   takes its place. A spell in the slip reflex restarts the count.
+5. **Stick.** The announced split is kept unless a better one is more than
    1 m shorter. A parked robot never moves.
-5. **Everyone else searches.** A robot that leaves the line for a dig keeps
+6. **Everyone else searches.** A robot that leaves the line for a dig keeps
    its lane, so the sweepers do not re-split the field.
 
 ## Results
@@ -222,18 +264,95 @@ each:
 5. **Several claims in this file were overstated or wrong.** They are
    corrected above.
 
+## Version 2: the faults fixed, and rules that can see coordination
+
+A second builder agent took problems 1 to 3. The changes are the route-length
+allocation and the replacement of a member that is not getting there (under
+"The strategies"), the stricter referee, `near3` in the league, and the hard
+rules (under "The rules"). Rows for everything below are in
+`newton_track/results/fleet_game_v2_from800.json`.
+
+**The fault the evaluator traced**, before → after, one round each (n = 1,
+illustrations only):
+
+| Level | Before | After |
+|---|---|---|
+| 599 | 200 points: a robot stuck 139.6 s, the third victim lost | 404: all out, the third at 75.0 s. The route-length allocation never picked that robot |
+| 592 | 408: beacon 2 out at 71.5 s | 426: out at 52.6 s. When a robot hit ice the split was redone at once |
+
+**Levels 800-819, twenty rounds per row.** The builder froze the code and
+scored these once. While it worked, the fleet's mapped-ice change ("Walking
+back onto mapped ice" in FLEET.md) was merged underneath it. The game is built
+on that fleet code, so the same levels were replayed on the merged code. The
+replay is the current code. It is not a fresh score: these levels had been
+looked at.
+
+| Strategy | Classic, as scored | Classic, merged | Hard, as scored | Hard, merged |
+|---|---|---|---|---|
+| team | 420.2 | 414.1 | 213.4 | 220.6 |
+| near3 | 416.1 | 397.1 | 209.6 | 216.9 |
+| swarm | 401.6 | 399.2 | 145.3 | 138.5 |
+| team as first built | 417.1 | 412.6 | | |
+| team, 5 m radio | | | 178.4 | 181.0 |
+
+| Paired on the same levels | As scored | Merged |
+|---|---|---|
+| Classic: team against near3 | 10 / 0 / 10, p = 0.002, +4.0 | 9 / 2 / 9, p = 0.065, +16.9 |
+| Classic: team against swarm | 19 / 1, p = 0.00004 | 17 / 3, p = 0.003 |
+| Classic: team against team as first built | 8 / 7 / 5, p = 1.0 | 5 / 9 / 6, p = 0.42 |
+| Hard: team against near3 | 9 / 2 / 9, p = 0.065, +3.8 | 10 / 4 / 6, p = 0.18, +3.6 |
+| Hard: team against swarm | 19 / 1, p = 0.00004, +68.1 | 20 / 0, +82.0 |
+| Hard: team clean against a 5 m radio | 16 / 4, p = 0.012, +35.0 | 20 / 0, +39.5 |
+
+Higher / lower / tie, sign test, mean difference in points.
+
+What holds on both:
+
+- **The hard score sees disagreement.** A 5 m radio, on which the robots
+  disagree on who digs about 70 % of the time, costs the team 35 to 40
+  points. Classic scoring saw nothing (the evaluation above). Under the hard
+  rules a swarm also leaves victims buried: 69 of 80 rescued, against 80 of
+  80 for team.
+- **Only three go** still beats everyone going: team and near3 both beat
+  swarm under both rule sets.
+
+What does not hold:
+
+- **"team beats near3 under classic rules"** was significant as scored
+  (p = 0.002) and is not on the merged code (p = 0.065). Of the merged
+  +16.9, one level gives 14.5: on level 810 near3 lost two robots and a
+  victim. Without it the gap is 2.5 points. **The allocation rule is still not shown to matter** under
+  either rule set.
+- **The new team is not separable from the team as first built** on score,
+  on either code.
+
+What the fleet's mapped-ice change did to the game:
+
+- **Walk-ons to ice already on the robot's own map fell in every cell**: 83
+  → 42 summed over the eight cells. No score moved significantly.
+- **It added robot-to-robot contact near the beacons**: levels 800, 804 and
+  819 went from no contact to 18 to 26 s in team, near3 and team as first
+  built, the same levels in all three. The wider hazards close a route and
+  helpers share waypoints round the dig, as on fleet seed 414. On level 800
+  the second rescue came at 71.6 s instead of 44.8 s. **Open.**
+- **Point-robot round 503** in the tests (a frozen digger): the rescues came
+  at 74.5 and 89.1 s instead of 68.6 and 83.3 s.
+
+Levels 820-839, the reserve, have not been used.
+
 ## Running it
 
 `npy` is `~/projects/newton-sandbox/.venv/bin/python`. A six-robot round takes
 two to three minutes on a laptop CPU.
 
 ```bash
-npy newton_track/fleet_game.py --seeds 20 --seed-start 540          # the league: team, swarm, solo
+npy newton_track/fleet_game.py --seeds 20 --seed-start 540          # the league: team, near3, swarm, solo
 npy newton_track/fleet_game.py --seeds 5 --seed-start 500 --mode team --robots 4
+npy newton_track/fleet_game.py --rules hard --mode team --radio-range 5   # the hard rules on a radio that reaches 5 m
 npy newton_track/fleet_game.py --flush --sweep-speed 0.35 --mode team   # ice level with the snow, at its safe speed
 npy newton_track/plot_game.py --seed 540 --mode team                # the picture above, no display needed
 npy newton_track/fleet_game.py --film 540 --out demo/game_540.mp4   # 3D clip, needs a display
-npy newton_track/test_fleet_game.py                                 # 126 rule checks, no physics, 40 s
+npy newton_track/test_fleet_game.py                                 # 239 rule checks, no physics, about a minute
 ```
 
 | File | What it is |
@@ -244,11 +363,14 @@ npy newton_track/test_fleet_game.py                                 # 126 rule c
 
 ## Known faults
 
-- **The allocation measures straight-line distance and does not see mapped
-  ice.** On level 546 it picked a robot with a hazard between it and the
-  beacon, which turned to and fro for 6 s and then went the long way round. A
-  robot 2 m away with a clear path was swapped in 17 s later. This is the one
-  level where team scored below swarm.
+- **Helpers touch near the beacon since the two-disc hazards** (levels 800,
+  804, 819; see Version 2).
+- **A robot can stand 28 s within 2.45 m of its beacon without arriving**
+  (level 811, classic, in both the new and the old `team`). Unexplained, and
+  the no-progress rule did not catch it.
+- **Robots walk onto ice already on their own map**: levels 592, 703 and 819
+  among the traced ones. This is the fleet's planner; FLEET.md, "Walking back
+  onto mapped ice", has the change made there.
 - **Two helpers released from one dig walk abreast to the next and rub
   shoulders**, 0.35 to 0.4 m apart. The give-way rule only looks ahead. Nobody
   fell from it.
@@ -262,8 +384,11 @@ npy newton_track/test_fleet_game.py                                 # 126 rule c
 
 ## What is NOT claimed
 
-- **That the allocation rule is what wins.** See the evaluation.
-- **That the score measures coordination.** See the evaluation.
+- **That the allocation rule is what wins.** Not under either rule set on the
+  current code (Version 2).
+- **That the classic score measures coordination.** It does not; the hard
+  score responds to a radio on which the robots disagree (Version 2). Whether
+  it responds to other kinds of coordination failure was not tested.
 - **The builder's table is from mission code at commit ed9062e.** The
   evaluator replayed its levels on the current code and got the same means to
   within 3 points; the evaluator's own table is on the current code.
