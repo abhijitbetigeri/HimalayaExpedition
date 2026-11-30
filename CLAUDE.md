@@ -404,13 +404,45 @@ its Himalayan number beats 122, the approach works. If the flat control is still
 Restore-between-stages is verified on cpu-basic, including brax's
 `KERNEL_INITIALIZER[None]` bug, which `patch_checkpoint_load()` shims.
 
+## Colab Pro run `ice-colab-v1` (2026-11-30)
+
+Recipe `curriculum_plain` (`--curriculum --no-wind --no-patches`), 200.5M
+steps, seed 0, one L4, 8192 envs, 1.2 h. Notebook `colab/train_ice_colab.ipynb`
+at commit 7be3b31; summary in `colab/results/ice-colab-v1/summary.txt`,
+everything else in the user's Drive at `MyDrive/himalaya/ice-colab-v1/`.
+
+| 16 rollouts, 501 steps | ice-colab-v1 (curriculum) | ice-v4 (ice, no curriculum) | ice-v4-baseline (stock range) |
+|---|---|---|---|
+| Flat control, mean | **488.9** (13/16 reach 501) | 43.2 | 454.9 |
+| Himalayan eval, mean ± std | 174.4 ± 164.6 (median 85) | 39.9 ± 15.2 | 122.1 ± 144.6 |
+
+- **The curriculum fixes "never learns to walk".** 489 against 43 on flat
+  ground is far outside the ±35 run-to-run spread, so it survives the
+  separate-jobs caveat. The friction distribution was the problem; the thesis
+  stands.
+- **"Better on ice than stock" is NOT shown.** 174 vs 122 is three separate
+  jobs on different hardware (Colab L4 vs HF L4), the difference (52) is below
+  one standard error (~55) before the ±35 spread is added, and the median is
+  85. The Himalayan eval also has wind and ice bands on, which this recipe never
+  trained with. Needs both policies evaluated paired, in one job, on the same
+  seeds, with more than 16 rollouts.
+- **Slip-reflex probe** (the fleet's brake / back 0.25 m/s / sidestep, replayed
+  in Playground, 8 trials per friction): falls 1/8 on snow (0.4), 1/8 at 0.12,
+  0/8 at 0.08, 3/8 at 0.05, all but one in the back-out. No stock arm in the
+  same probe, so no comparison yet. Walking backwards is the weak move, the same
+  phase that loses robots in the Newton fleet.
+- **The export is sound**: numpy, brax and ONNX agree to 1e-6. Using it in the
+  Newton fleet still needs an observation/action adapter (Playground 29-DOF
+  feetonly vs the Newton 43-joint model).
+
 ## Status
 
 Built and verified: per-foot ice friction, compliant ground, wind, mid-episode
 rock→ice patches, fixed-line ascent, and the training pipeline.
 
-No policy yet walks on ice. Do not put ice survival numbers in a deck until
-`ice-v4` reports with error bars.
+The friction curriculum learns to walk (`ice-colab-v1`, flat control 489/501).
+Whether it walks on ice better than the stock-range policy is not shown: do not
+put ice survival numbers in a deck until both are evaluated paired in one job.
 
 Open: crevasse hfield for the eval video; longer runs; the curriculum question
 above.
