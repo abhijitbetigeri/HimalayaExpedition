@@ -1,0 +1,21 @@
+
+$ /content/hxenv/bin/python train_ice.py --resume --eval-only --no-video --run-name ice-colab-v1 --seed 0 --num-envs 8192 --num-timesteps 200000000 --curriculum --no-wind --no-patches   [2026-11-30 05:38:08]
+jax: 0.11.1 devices: [CudaDevice(id=0)]
+brax/jax compat: shimmed
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA L4" (22 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.16.0
+train env : PatchyIceJoystick
+eval env  : PatchyIceJoystick (full stack, always)
+randomizer: ice_randomize
+evaluating the checkpoint at 200,540,160 steps
+rendering eval rollout...
+eval, 16 rollouts each:
+  [himalayan: ice+wind+patches] survived 174.4 +/- 164.6 of 501 (median 85, best 501)
+  [control: stock flat terrain] survived 488.9 +/- 26.5 of 501 (median 501, best 501)
+eval over 16 rollouts: survived 174.4 +/- 164.6 of 501 steps (median 85, best 501), min foot friction 0.050
+wrote /content/hx/out/runs/ice-colab-v1/eval.json

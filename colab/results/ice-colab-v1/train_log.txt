@@ -1,0 +1,43 @@
+
+$ /content/hxenv/bin/python train_ice.py --resume --run-name ice-colab-v1 --seed 0 --num-envs 8192 --num-timesteps 200000000 --time-budget-min 1200 --curriculum --no-wind --no-patches   [2026-11-30 04:42:51]
+jax: 0.11.1 devices: [CudaDevice(id=0)]
+brax/jax compat: shimmed
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA L4" (22 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.16.0
+train env : PatchyIceJoystick
+eval env  : PatchyIceJoystick (full stack, always)
+randomizer: ice_randomize
+resume: 0 of 200,000,000 steps already on disk, starting from scratch
+
+=== segment seg000_from000000000000: 66,666,666 steps in 6 epoch(s), friction floor 0.4, restore=None ===
+[     52s] step            0  reward    -7.19
+[    271s] step   11,141,120  reward    -4.47
+[    461s] step   22,282,240  reward    -4.38
+[    622s] step   33,423,360  reward    -5.94
+[    785s] step   44,564,480  reward    -5.44
+[    947s] step   55,705,600  reward    -5.16
+[   1109s] step   66,846,720  reward    -6.01
+
+=== segment seg001_from000066846720: 66,486,612 steps in 6 epoch(s), friction floor 0.15, restore=/content/hx/train-scratch/segments/seg000_from000000000000/000066846720 ===
+[   1151s] step   66,846,720  reward    -4.93
+[   1354s] step   77,987,840  reward    -6.06
+[   1550s] step   89,128,960  reward    -5.94
+[   1714s] step  100,270,080  reward    -6.54
+[   1877s] step  111,411,200  reward    -5.98
+[   2040s] step  122,552,320  reward    -4.63
+[   2204s] step  133,693,440  reward    -6.49
+
+=== segment seg002_from000133693440: 66,306,560 steps in 6 epoch(s), friction floor 0.05, restore=/content/hx/train-scratch/segments/seg001_from000066846720/000066846720 ===
+[   2245s] step  133,693,440  reward    -5.43
+[   2449s] step  144,834,560  reward    -5.68
+[   2646s] step  155,975,680  reward    -5.86
+[   2811s] step  167,116,800  reward    -6.60
+[   2977s] step  178,257,920  reward    -5.56
+[   3142s] step  189,399,040  reward    -6.26
+[   3308s] step  200,540,160  reward    -7.30
+TRAINING COMPLETE: 200,540,160 of 200,000,000 steps

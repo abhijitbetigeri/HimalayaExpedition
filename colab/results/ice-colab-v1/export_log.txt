@@ -1,0 +1,13 @@
+
+$ /content/hxenv/bin/python /content/hx/export_policy.py --checkpoint /content/hx/ck-200540160 --out /content/hx/export --steps 200540160 --note recipe curriculum_plain, flags --curriculum --no-wind --no-patches, seed 0, run ice-colab-v1   [2026-11-30 05:53:15]
+policy: obs 103 -> [512, 256, 128, 58] (silu), action 29
+{
+ "action_size_matches_model": true,
+ "observation_fields_sum_to_obs_size": true,
+ "numpy_vs_brax_max_abs_diff": 7.450580596923828e-07,
+ "numpy_matches_brax": true,
+ "onnx_written": true,
+ "onnx_vs_numpy_max_abs_diff": 9.927898645401e-07,
+ "onnx_matches_numpy": true
+}
+EXPORT OK -> /content/hx/export

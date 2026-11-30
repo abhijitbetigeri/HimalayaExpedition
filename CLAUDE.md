@@ -441,7 +441,8 @@ everything else in the user's Drive at `MyDrive/himalaya/ice-colab-v1/`.
   which has ice, wind and patches on throughout (see "The A/B, and a shape
   trap").
 - **The export is sound**: numpy, brax and ONNX agree to 1e-6. It is in
-  `colab/results/ice-colab-v1/export/` with its observation layout. Using it in the
+  `colab/results/ice-colab-v1/export/` with its observation layout. The three clips are not in git (videos never
+  are here): Drive, and `demo/colab_ice_v1_*.mp4` on the Mac. Using it in the
   Newton fleet still needs an observation/action adapter (Playground 29-DOF
   feetonly vs the Newton 43-joint model).
 
