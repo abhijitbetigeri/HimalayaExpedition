@@ -1,0 +1,342 @@
+--- a/train_ice.py
++++ b/train_ice.py
+@@ -58,11 +58,14 @@
+ # `mediapy` in the dependency list is not enough. Without it a run trains all the
+ # way through, renders every frame, and then dies on write_video with the whole
+ # GPU spend already sunk (this happened to ice-v1 at 52.9M steps).
+-subprocess.run(
+-    "apt-get update -qq && apt-get install -y -qq --no-install-recommends "
+-    "libegl1 libgl1 libglvnd0 libosmesa6 libglib2.0-0 ffmpeg",
+-    shell=True, check=False,
+-)
++# HIMALAYA_SKIP_APT=1 skips it where the caller has already installed these (the
++# Colab notebook calls this script several times a session). Unset = unchanged.
++if os.environ.get("HIMALAYA_SKIP_APT") != "1":
++    subprocess.run(
++        "apt-get update -qq && apt-get install -y -qq --no-install-recommends "
++        "libegl1 libgl1 libglvnd0 libosmesa6 libglib2.0-0 ffmpeg",
++        shell=True, check=False,
++    )
+ os.environ.setdefault("MUJOCO_GL", "egl")
+ os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+ 
+@@ -160,6 +163,225 @@
+         networks.KERNEL_INITIALIZER[None] = None
+ 
+ 
++# --- resumable mode (--resume) ------------------------------------------------
++# For machines that end without warning (Colab). Nothing below runs unless
++# --resume is passed, so the HF-job path is exactly what it was.
++#
++# What brax can and cannot do. `save_checkpoint_path` writes (normalizer, policy,
++# value) params once per eval epoch (ppo/train.py:837-846) and NOTHING else: no
++# optimizer state, no environment state, no step counter, no rng.
++# `restore_checkpoint_path` puts those three back into a fresh TrainingState
++# (train.py:725-733) whose env_steps starts again at zero. So ppo.train cannot
++# resume itself. --resume does the closest thing: one new ppo.train call for the
++# REMAINING steps of the current stage, restoring the newest checkpoint. A resume
++# therefore costs: Adam's moments start from zero, every env starts a new
++# episode, the jit compile is paid again, and whatever was trained since the last
++# checkpoint is lost. The weights and the observation normaliser carry over.
++#
++# Epoch length is held at the stock value. The G1 config has
++# num_resets_per_eval=1, so brax fully resets every env once per eval epoch
++# (train.py:809-823). A stock 200M run has 19 epochs of 10.5M steps: 1285 control
++# steps per env between resets at 8192 envs. Checkpointing more often would mean
++# resetting more often and training on the first seconds of an episode only, so
++# the checkpoint interval is that same 10.5M steps whatever the run length.
++STOCK_EPOCH_STEPS = 200_000_000 // 19
++
++
++class BudgetReached(Exception):
++    """Raised from the progress callback, after a checkpoint is safe, to stop."""
++
++
++def _copy_tree(src: pathlib.Path, dst: pathlib.Path, skip=()):
++    """Contents-only copy. No chmod/utime: network mounts reject them."""
++    import shutil
++    for p in sorted(src.rglob("*")):
++        if p.is_file() and p.name not in skip:
++            q = dst / p.relative_to(src)
++            q.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(p, q)
++
++
++def mirror_checkpoint(src: pathlib.Path, dst: pathlib.Path, attempts: int = 4) -> bool:
++    """Copy one finished brax checkpoint to the durable folder, marker LAST.
++
++    brax writes to local disk; this puts a plain copy on the mount. `_COMPLETE`
++    holds every file's size and is written after the files, so a copy cut off by
++    a dying session is never mistaken for a checkpoint.
++    """
++    manifest = {str(p.relative_to(src)): p.stat().st_size
++                for p in sorted(src.rglob("*")) if p.is_file()}
++    for i in range(attempts):
++        try:
++            _copy_tree(src, dst)
++            (dst / "_COMPLETE").write_text(json.dumps(manifest))
++            return True
++        except OSError as e:
++            print(f"WARN: mirror {src.name} -> {dst} failed ({e}), "
++                  f"try {i + 1}/{attempts}", flush=True)
++            time.sleep(2.0 + 2 * i)
++    return False
++
++
++def scan_checkpoints(out: pathlib.Path):
++    """[(global_step, dir)] newest first: mirrored checkpoints whose marker and
++    file sizes check out. Segment dirs are named seg<k>_from<global start>, so
++    the global step is recoverable from the tree alone, without progress.json."""
++    found = []
++    seg_root = out / "segments"
++    if not seg_root.exists():
++        return found
++    for seg in seg_root.iterdir():
++        if not seg.is_dir() or "_from" not in seg.name:
++            continue
++        try:
++            start = int(seg.name.split("_from")[1])
++        except ValueError:
++            continue
++        for d in seg.iterdir():
++            if not (d.is_dir() and d.name.isdigit()):
++                continue
++            try:
++                manifest = json.loads((d / "_COMPLETE").read_text())
++                ok = bool(manifest) and all(
++                    (d / rel).is_file() and (d / rel).stat().st_size == size
++                    for rel, size in manifest.items())
++            except (OSError, ValueError):
++                ok = False
++            if ok:
++                found.append((start + int(d.name), d))
++    return sorted(found, key=lambda t: t[0], reverse=True)
++
++
++def newest_loadable(out: pathlib.Path, scratch: pathlib.Path):
++    """(global_step, local_copy) of the newest checkpoint brax can actually read,
++    or (0, None). Copies off the mount first; falls back to older ones."""
++    from brax.training.agents.ppo import checkpoint as ppo_checkpoint
++    for step, d in scan_checkpoints(out):
++        local = scratch / "restore" / f"{step:012d}"
++        try:
++            if not local.exists():
++                _copy_tree(d, local, skip=("_COMPLETE",))
++            ppo_checkpoint.load(str(local))
++            return step, local
++        except Exception as e:  # unreadable for any reason: try the one before
++            print(f"WARN: checkpoint at step {step:,} unreadable ({e}); "
++                  f"trying an older one", flush=True)
++    return 0, None
++
++
++def train_resumable(args, out, train_fn, train_env, eval_env, randomization_fn,
++                    total_steps, log):
++    """Train the remaining steps in restorable segments. Returns True if the run
++    reached `total_steps`, False if it stopped at the time budget."""
++    import tempfile
++    scratch = pathlib.Path(os.environ.get("HIMALAYA_SCRATCH")
++                           or tempfile.mkdtemp(prefix="himalaya-scratch-"))
++    ckpt_steps = args.checkpoint_steps or (4096 if args.dry_run
++                                           else STOCK_EPOCH_STEPS)
++    t_start = time.time()
++
++    if args.curriculum:
++        import ice_randomize as _ir
++        per_stage = total_steps // len(CURRICULUM_FLOORS)
++        stages = [(None if i == len(CURRICULUM_FLOORS) - 1 else (i + 1) * per_stage,
++                   floor, _ir.make_domain_randomize(floor))
++                  for i, floor in enumerate(CURRICULUM_FLOORS)]
++    else:
++        stages = [(None, None, randomization_fn)]
++
++    steps_done, restore = newest_loadable(out, scratch)
++    print(f"resume: {steps_done:,} of {total_steps:,} steps already on disk"
++          + (f", restoring {restore}" if restore else ", starting from scratch"),
++          flush=True)
++
++    history = []
++    try:
++        history = json.loads((out / "progress.json").read_text()).get("history", [])
++    except (OSError, ValueError):
++        pass
++
++    def write_progress(finished, note=""):
++        robust_write(out / "progress.json", json.dumps({
++            "run_name": out.name,
++            "target_timesteps": int(total_steps),
++            "steps_done": int(steps_done),
++            "fraction": round(steps_done / max(total_steps, 1), 4),
++            "finished": bool(finished),
++            "curriculum": bool(args.curriculum),
++            "checkpoint_steps": int(ckpt_steps),
++            "num_envs": int(args.num_envs),
++            "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
++            "note": note,
++            "history": history[-400:],
++        }, indent=1))
++
++    stopped = False
++    while steps_done < total_steps and not stopped:
++        end, floor, rfn = next(s for s in stages
++                               if s[0] is None or steps_done < s[0])
++        end = total_steps if end is None else end
++        remaining = end - steps_done
++        epochs = max(1, round(remaining / ckpt_steps))
++        n_seg = len(list((out / "segments").glob("seg*"))) \
++            if (out / "segments").exists() else 0
++        seg = f"seg{n_seg:03d}_from{steps_done:012d}"
++        local = scratch / "segments" / seg
++        seg_start, seg_t0 = steps_done, time.time()
++        print(f"\n=== segment {seg}: {remaining:,} steps in {epochs} epoch(s)"
++              + (f", friction floor {floor}" if floor is not None else "")
++              + f", restore={restore} ===", flush=True)
++
++        def progress(step, metrics):
++            nonlocal steps_done
++            log(seg_start + int(step), metrics)
++            saved = False
++            if step > 0:
++                src = local / f"{int(step):012d}"
++                saved = src.exists() and mirror_checkpoint(
++                    src, out / "segments" / seg / src.name)
++                if saved:
++                    steps_done = seg_start + int(step)
++                else:
++                    print(f"WARN: no durable checkpoint for step {step}",
++                          flush=True)
++            def num(key):  # JSON has no NaN: missing or non-finite -> null
++                v = float(metrics.get(key, float("nan")))
++                return v if np.isfinite(v) else None
++            history.append({
++                "steps": seg_start + int(step), "segment": seg,
++                "floor": floor, "saved": bool(saved),
++                "reward": num("eval/episode_reward"),
++                "sps": num("training/sps"),
++                "segment_wall_s": round(time.time() - seg_t0, 1),
++            })
++            write_progress(False)
++            if (saved and args.time_budget_min is not None
++                    and time.time() - t_start >= args.time_budget_min * 60):
++                raise BudgetReached()
++
++        try:
++            train_fn(environment=train_env, eval_env=eval_env,
++                     num_timesteps=int(remaining), num_evals=epochs + 1,
++                     randomization_fn=rfn, save_checkpoint_path=str(local),
++                     restore_checkpoint_path=(str(restore) if restore else None),
++                     progress_fn=progress)
++        except BudgetReached:
++            stopped = True
++            print(f"time budget of {args.time_budget_min} min reached at "
++                  f"{steps_done:,} steps; stopping at this checkpoint", flush=True)
++        if steps_done <= seg_start:
++            # Nothing durable came out of a whole segment: stop rather than loop.
++            write_progress(False, note="segment produced no durable checkpoint")
++            raise RuntimeError(f"segment {seg} wrote no usable checkpoint")
++        restore = local / f"{steps_done - seg_start:012d}"
++
++    finished = steps_done >= total_steps
++    write_progress(finished, note="complete" if finished else "stopped at budget")
++    print(("TRAINING COMPLETE" if finished else "TRAINING PAUSED")
++          + f": {steps_done:,} of {total_steps:,} steps", flush=True)
++    return finished
++
++
+ def parse_args():
+     p = argparse.ArgumentParser()
+     p.add_argument("--run-name", default=None, help="defaults to a timestamp")
+@@ -186,6 +408,24 @@
+                         "ppo.train: an env-only check misses version breaks "
+                         "inside brax, which is exactly how the "
+                         "device_put_replicated failure reached a GPU job.")
++    p.add_argument("--resume", action="store_true",
++                   help="resumable mode for machines that die without warning "
++                        "(Colab): train the REMAINING steps, restoring the "
++                        "newest checkpoint under <run>/segments, and keep "
++                        "<run>/progress.json current. Trains only; run "
++                        "--resume --eval-only afterwards for eval.json.")
++    p.add_argument("--eval-only", action="store_true",
++                   help="with --resume: train nothing, load the newest "
++                        "checkpoint and run the final evaluation")
++    p.add_argument("--time-budget-min", type=float, default=None,
++                   help="with --resume: stop at the first checkpoint written "
++                        "after this many minutes")
++    p.add_argument("--checkpoint-steps", type=int, default=None,
++                   help="with --resume: env steps per eval epoch (= per "
++                        "checkpoint AND per full env reset). Default is the "
++                        "stock 200M/19; see STOCK_EPOCH_STEPS before lowering")
++    p.add_argument("--no-video", action="store_true",
++                   help="stop after eval.json; render nothing")
+     return p.parse_args()
+ 
+ 
+@@ -350,7 +590,37 @@
+             save_checkpoint_path=str(out / "checkpoints"),
+         )
+ 
+-    if args.curriculum:
++    if args.resume:
++        patch_checkpoint_load()
++        if not args.eval_only:
++            train_resumable(args, out, train_fn, train_env, eval_env,
++                            randomization_fn, ppo_params.num_timesteps, progress)
++            if run:
++                run.finish()
++            return
++        # Evaluation of whatever is newest on disk, finished or not. A ppo.train
++        # call with num_timesteps=0 returns right after the restore
++        # (train.py:745-754), which hands back the same (make_inference_fn,
++        # params) pair the code below already expects.
++        import tempfile
++        eval_step, ck = newest_loadable(out, pathlib.Path(
++            os.environ.get("HIMALAYA_SCRATCH")
++            or tempfile.mkdtemp(prefix="himalaya-scratch-")))
++        if ck is None:
++            sys.exit(f"--eval-only: no usable checkpoint under {out / 'segments'}")
++        print(f"evaluating the checkpoint at {eval_step:,} steps", flush=True)
++        make_inference_fn, params, _ = train_fn(
++            environment=train_env, eval_env=eval_env, num_timesteps=0,
++            num_envs=16, randomization_fn=randomization_fn,
++            save_checkpoint_path=None, restore_checkpoint_path=str(ck))
++        # Same layout the HF path leaves behind (<run>/checkpoints/<step>), so
++        # gpu_view.py, local_view.py and stream_sim.py find the evaluated policy.
++        _copy_tree(ck, out / "checkpoints" / f"{eval_step:012d}")
++        robust_write(out / "eval_checkpoint.json", json.dumps(
++            {"evaluated_steps": int(eval_step),
++             "target_timesteps": int(ppo_params.num_timesteps),
++             "checkpoint": f"checkpoints/{eval_step:012d}"}, indent=2))
++    elif args.curriculum:
+         patch_checkpoint_load()
+         import ice_randomize as _ir
+         per_stage = ppo_params.num_timesteps // len(CURRICULUM_FLOORS)
+@@ -379,7 +649,7 @@
+             environment=train_env, eval_env=eval_env)
+         print(f"training done in {(time.time()-t0)/60:.1f} min", flush=True)
+ 
+-    if args.dry_run:
++    if args.dry_run and not args.eval_only:
+         print("DRY RUN OK -- ppo.train completed end to end", flush=True)
+         print("wrote", out / "config.json", flush=True)
+         return
+@@ -394,7 +664,7 @@
+     # policies that both fall over in about a second -- pure noise dressed up
+     # as a result. Survival time on ice is high variance; one sample cannot
+     # distinguish two policies.
+-    N_EVAL = 16
++    N_EVAL = int(os.environ.get("HIMALAYA_N_EVAL", "16"))
+ 
+     def run_eval(e, label):
+         r_, s_ = jax.jit(e.reset), jax.jit(e.step)
+@@ -460,6 +730,11 @@
+                               if easy_surv is not None else None)}, indent=2))
+     print("wrote", out / "eval.json", flush=True)
+ 
++    if args.no_video:
++        if run:
++            run.finish()
++        return
++
+     try:
+         import mediapy
+         frames = eval_env.render(traj[::2], height=480, width=640)
